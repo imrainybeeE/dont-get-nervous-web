@@ -1,0 +1,267 @@
+@import "../glass/tinted.css";
+
+/* The workspace (app/prototypes/look-v2): the quiet desk, the sidebar left, the coach right, one raised slab between
+   them. The frame coordinator writes --side and --ai (0 closed, 1 open) on .app every frame the panels move; every
+   edge below follows from those two numbers, so the WebGL slab and the DOM stay in step. */
+
+/* overflow: clip, not hidden: the frame never scrolls, even when focus or scrollIntoView lands near an edge. */
+.app { position: fixed; z-index: var(--z-base); inset: 0; overflow: clip; --side: 1; --ai: 1; }
+
+/* ---------------------------------------------------------------- Sidebar (left, on the desk) */
+.sidebar {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  overflow: clip;
+}
+.sb-in { width: var(--sidebar-w); height: 100%; padding: var(--space-panel-top) var(--space-sidebar-r) var(--space-panel-bottom) var(--space-panel-x); display: flex; flex-direction: column; }
+.sb-top { position: relative; display: flex; align-items: center; height: 40px; }
+.logo {
+  position: relative; display: inline-flex; font-size: var(--text-logo); font-weight: 650; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.logo > span { display: inline-flex; align-items: baseline; }
+.logo .lx { display: inline-block; overflow: hidden; width: calc(var(--w, 0px) * var(--logo, 0)); }
+.logo .lx i { display: inline-block; font-style: normal; white-space: pre; opacity: var(--logo, 0); }
+.logo::before { content: ""; position: absolute; inset: var(--space-logo-hit); border-radius: var(--radius-row); }
+.account { position: absolute; z-index: var(--z-glass); right: var(--space-2); top: var(--space-account-top); transform: translateX(calc(var(--logo, 0) * 90px)); }
+/* The document's title: a heading over its tabs, not a row like them */
+.doc-name { margin: var(--space-doc-name); font-size: var(--text-doc-title); font-weight: var(--weight-strong); letter-spacing: -0.01em; color: var(--ink); cursor: default; }
+.tabs { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-row-gap); }
+.tab {
+  position: relative; z-index: var(--z-row); display: block; width: 100%; height: var(--tap); line-height: var(--leading-row);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 var(--space-3); border: 0;
+  border-radius: var(--radius-row); background: transparent; font-size: var(--text-sm); text-align: left; color: var(--ink-2);
+  transition: color var(--duration-quick) var(--ease-out);
+}
+.tab[aria-current] { color: var(--ink); font-weight: var(--weight-medium); }
+@media (hover: hover) and (pointer: fine) { .tab:not([aria-current]):hover { color: var(--ink); } }
+.tabs > .lens { left: 0; right: 0; top: 0; height: var(--lh, 40px); transform: translateY(var(--lt, 0px)); transition: transform var(--duration-spring-lens) var(--ease-spring-lens); }
+/* Dragging a tab: the held row lifts and follows the pointer; the others slide aside to show where it lands */
+.tab { -webkit-touch-callout: none; user-select: none; }
+.tabs[data-dragging] > li { transition: transform var(--duration-quick) var(--ease-out); }
+.tabs[data-dragging] > .lens { opacity: 0; }
+.tabs > li[data-dragging] { position: relative; z-index: var(--z-glass); transition: none; }
+.tabs > li[data-dragging] .tab { background: var(--slab); color: var(--ink); box-shadow: var(--glass-shadow); cursor: grabbing; }
+.tab.renaming { display: flex; align-items: center; overflow: visible; }
+.tab input {
+  width: 100%; height: 30px; margin: 0 calc(-1 * var(--space-tab-field)); padding: 0 var(--space-tab-field); border: 0;
+  border-radius: var(--radius-small); background: var(--hover); font: inherit; color: var(--ink); outline: none;
+}
+.add-tab {
+  display: flex; align-items: center; gap: var(--space-2); height: var(--tap); margin-top: var(--space-row-gap); padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-row); background: transparent; color: var(--ink-3); font-size: var(--text-sm); text-align: left;
+}
+.add-tab .icon { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .add-tab:hover { color: var(--ink); } }
+.glass.sb-close, .glass.co-close { display: none; z-index: var(--z-glass); }
+
+/* ---------------------------------------------------------------- Coach (right, on the desk; same as the sidebar) */
+.coach { position: absolute; right: 0; top: 0; bottom: 0; overflow: clip; }
+.co-in {
+  position: absolute; right: 0; top: 0; bottom: 0; width: var(--coach-w);
+  padding: var(--space-panel-top) var(--space-panel-x) var(--space-panel-bottom) var(--space-coach-l);
+  display: flex; flex-direction: column;
+}
+/* The conversation starts below Close's 44 px hit box, or touch targeting picks it */
+.co-top { display: flex; align-items: center; gap: var(--space-coach-top-gap); height: 40px; flex: none; margin-bottom: var(--space-coach-top-after); }
+.co-top h2 { margin: 0 0 0 var(--space-hairline-2); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.coach .composer { position: absolute; left: var(--space-panel-x); right: var(--space-panel-x); bottom: var(--space-panel-x); }
+
+/* ---------------------------------------------------------------- The slab */
+.app > .slab { z-index: var(--z-slab); }
+
+.toolbar {
+  position: absolute; z-index: var(--z-glass);
+  display: flex; align-items: center; gap: var(--space-toolbar-gap); height: calc(var(--tap) + 8px); padding: var(--space-1);
+  border-radius: var(--radius-toolbar); color: var(--ink); touch-action: none; -webkit-user-select: none; user-select: none;
+}
+.toolbar .seg {
+  max-width: 180px;
+  transition: color var(--duration-quick) var(--ease-out), opacity var(--duration-morph-fade) var(--ease-out),
+    max-width var(--duration-morph) var(--ease-morph), min-width var(--duration-morph) var(--ease-morph),
+    padding var(--duration-morph) var(--ease-morph), margin var(--duration-morph) var(--ease-morph);
+}
+#rehearse.glass--tint {
+  --tint: var(--accent);
+  --tint-strength: var(--tint-light);
+  --tint-ink: var(--ink);
+}
+#rehearse.glass--tint[data-down] {
+  --tint-active: min(100%, calc(var(--tint-strength) + var(--tint-press-step)));
+}
+.toolbar .seg .icon { transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
+.toolbar .seg[aria-expanded="true"]:not(#more) { color: var(--ink); }
+.toolbar .seg[data-down] .icon { transform: scale(0.9); transition-duration: var(--duration-press); }
+/* Rehearse and Stop share one reserved box and crossfade; the other buttons fold away as the bar narrows */
+.swap { display: inline-grid; place-items: center; }
+.swap > * { grid-area: 1 / 1; transition: opacity var(--duration-swap) var(--ease-out); }
+.toolbar .seg .swap > .icon { transition: opacity var(--duration-swap) var(--ease-out), transform var(--duration-spring-pop) var(--ease-spring-pop); }
+#rehearse .stop, #rehearse .stop-label { opacity: 0; }
+[data-mode="rehearse"] #rehearse .stop, [data-mode="rehearse"] #rehearse .stop-label { opacity: 1; }
+[data-mode="rehearse"] #rehearse .mic, [data-mode="rehearse"] #rehearse .start-label { opacity: 0; }
+[data-mode="rehearse"] .toolbar .seg:not(#rehearse) { opacity: 0; pointer-events: none; max-width: 0; min-width: 0; padding: 0; margin-left: calc(-1 * var(--space-toolbar-gap)); overflow: hidden; }
+/* The press lens: swells under the finger, as in the Axcel tab bar (position, width and scale come from springs) */
+.press-lens {
+  position: absolute; z-index: 0; top: var(--space-1); left: 0; height: var(--tap); width: var(--pw, 40px); border-radius: var(--radius-press-lens);
+  transform: translateX(var(--px, 0px)) scale(var(--ps, 0.6)); opacity: var(--po, 0); background: var(--lens-press);
+  box-shadow: var(--shadow-press-lens); pointer-events: none; transition: opacity var(--duration-quick) var(--ease-out);
+}
+
+/* The listening strip, top left of the slab while rehearsing */
+.listening {
+  position: absolute; z-index: var(--z-glass);
+  display: inline-flex; align-items: center; gap: var(--space-listening-gap); height: 48px; padding: 0 var(--space-listening-r) 0 var(--space-4);
+  border-radius: var(--radius-glass); color: var(--ink); font-size: var(--text-label); font-weight: var(--weight-medium);
+}
+.listening[hidden] { display: none; }
+.listening .rec { width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--accent); box-shadow: var(--shadow-rec); }
+.listening .meter { display: inline-flex; align-items: center; gap: var(--space-meter-gap); height: 16px; }
+.listening .meter i { width: 3px; height: calc(4px + var(--lv, 0) * 12px); border-radius: var(--radius-meter); background: var(--ink-2); transition: height var(--duration-meter) var(--ease-out); }
+.listening .time { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 2.6em; }
+.listening .ls-pace { color: var(--ink-2); white-space: nowrap; }
+.listening .ls-pace[hidden] { display: none; }
+/* Pause sits at the strip's end: a full-height target, icon only (Space does the same) */
+.listening .ls-pause {
+  display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); margin-inline: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
+  padding: 0; border: 0; border-radius: var(--radius-round); background: transparent; color: var(--ink); cursor: pointer;
+}
+.listening .ls-pause .swap { display: grid; }
+.listening .ls-pause .icon { grid-area: 1 / 1; }
+.listening .ls-pause .play, .listening .ls-pause[data-paused] .pause { visibility: hidden; }
+.listening .ls-pause[data-paused] .play { visibility: visible; }
+.listening .ls-pause:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: calc(-1 * var(--focus-width)); }
+@media (hover: hover) and (pointer: fine) { .listening .ls-pause:hover { background: var(--hover); } }
+/* Paused: the dot goes quiet and the meter lies flat */
+.listening.paused .rec { background: var(--ink-3); box-shadow: none; animation: none; }
+.listening.paused .meter i { background: var(--ink-3); }
+
+.script {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  -webkit-mask-image: var(--mask-script-edge); mask-image: var(--mask-script-edge);
+}
+.col { position: relative; max-width: var(--script-measure); margin: 0 auto; font-size: var(--text-script); }
+.col h3 { margin: 0 0 var(--space-heading-after); font-size: var(--text-label); font-weight: var(--weight-strong); color: var(--ink-2); }
+.col p { margin: var(--space-paragraph-after); line-height: var(--leading-script); color: var(--ink); }
+/* Reads as about 8 px more than a paragraph break once line spacing is counted */
+.col p + h3 { margin-top: var(--space-section-before); }
+.empty-note { color: var(--ink-3); }
+/* The keyboard's way into the editor: out of sight until the keyboard reaches it, like a skip link */
+.script-edit {
+  position: absolute; z-index: var(--z-glass); top: var(--space-5); left: var(--space-5);
+  padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-row);
+  background: var(--slab); color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  box-shadow: var(--glass-shadow);
+}
+.script-edit:not(:focus-visible) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- iPad and small laptops */
+@media (max-width: 1279px) { :root { --script-size: 28px; } }
+
+/* ---------------------------------------------------------------- Phone: the slab is full width; the panels lie under
+   it and show where it has slid off them */
+@media (max-width: 700px) {
+  :root { --sidebar-w: min(280px, 78vw); --coach-w: min(340px, 88vw); --script-size: 24px; }
+  /* The open coach's message box spans the bottom of the screen: notices rest above it */
+  :root:has(#coach:not([inert])) { --space-toast-bottom: calc(var(--space-panel-x) + var(--space-composer-height) + var(--space-2)); }
+  .glass.sb-close, .glass.co-close { display: inline-grid; }
+  .co-close { margin-left: auto; width: 40px; height: 40px; }
+  .sb-close { position: absolute; right: var(--space-sb-close-r); width: 40px; height: 40px; }
+  .sb-in { position: relative; }
+  /* On Stop the bar widens only once the listening strip has faded (colour, opacity, then geometry) */
+  .toolbar .seg { transition-delay: var(--duration-zero), var(--duration-quick), var(--duration-quick), var(--duration-quick), var(--duration-quick), var(--duration-quick); }
+  [data-mode="rehearse"] .toolbar .seg { transition-delay: var(--duration-zero); }
+}
+/* Narrow tablets (iPad mini): a slimmer coach and less padding keep the script column readable */
+@media (min-width: 701px) and (max-width: 900px) {
+  :root { --coach-w: 300px; }
+}
+/* Phones: the strip's Pause button needs the room, so its items sit a little closer */
+@media (max-width: 700px) {
+  .listening { gap: var(--space-2); }
+  /* A timed run shows its pace in place of the target and the meter ("0:42  3 s behind"; the dot still shows it is
+     listening); the status word is left to screen readers */
+  .listening .ls-target { display: none; }
+  .listening:has(.ls-pace:not([hidden])) .ls-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .listening:has(.ls-pace:not([hidden])) .meter { display: none; }
+}
+/* Small phones: the bar takes its room from padding, never from the 44 px targets */
+@media (max-width: 380px) {
+  .toolbar { gap: 0; }
+  .listening { gap: var(--space-2); padding: 0 var(--space-listening-small) 0 var(--space-listening-small); }
+  .listening .ls-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* ...and a timed run shows its pace alone, which already says where the take stands against the target */
+  .listening:has(.ls-pace:not([hidden])) .time { display: none; }
+  .toolbar .seg { padding: 0 var(--space-seg-small); }
+  .toolbar .seg.wide { padding: 0 var(--space-wide-small-r) 0 var(--space-seg-small); gap: var(--space-seg-small); }
+  [data-mode="rehearse"] .toolbar .seg:not(#rehearse) { margin-left: 0; }
+}
+
+/* ---------------------------------------------------------------- Reduced motion: things change in place, at most with
+   a short fade */
+@media (prefers-reduced-motion: reduce) {
+  .tabs > .lens { transition: none; }
+  .toolbar .seg, .toolbar .seg .icon, .swap > *, .toolbar .seg .swap > .icon { transition: none; }
+  .press-lens { transition: opacity var(--duration-fade) var(--ease-linear); }
+  .listening .meter i { transition: none; }
+}
+:root[data-motion="calm"] :is(.tabs > .lens, .toolbar .seg, .toolbar .seg .icon, .swap > *, .listening .meter i) { transition: none; }
+:root[data-motion="calm"] .press-lens { transition: opacity var(--duration-fade) var(--ease-linear); }
+
+/* ---------------------------------------------------------------- The account menu's glass morph (glassMorph.ts):
+   one frosted layer clipped to the button-and-droplet outline; the button's and the menu's own glass step aside */
+.glass-morph { position: absolute; z-index: var(--z-menu); pointer-events: none; }
+.glass-morph[hidden] { display: none; }
+.glass-morph > * { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.app .menu.glass, .glass-morph-glass { --glass-dense: var(--glass-menu); }
+.glass-morph-glass { background: var(--glass-dense); -webkit-backdrop-filter: var(--glass-blur-dense); backdrop-filter: var(--glass-blur-dense); }
+@media (prefers-reduced-transparency: reduce) { .glass-morph-glass { background: var(--glass-solid); } }
+.glass-morph-shadow { fill: var(--morph-shadow); stroke: none; filter: var(--filter-morph-shadow); translate: 0 var(--space-hairline-2); }
+.glass-morph-rim { fill: none; stroke: var(--morph-rim); stroke-width: var(--hairline); }
+.menu.morphing, .glass.round.morphing {
+  background: transparent !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.menu.morphing::after, .glass.round.morphing::after { display: none; }
+.glass.round.morph-held { opacity: 0; }
+.glass.round.morphing:focus-visible { outline-color: transparent; }
+.glass.round.morphing { color: color-mix(in srgb, var(--ink) calc(var(--morph-label, 1) * 100%), transparent); }
+
+/* Decorative coach character and pending reply. */
+.co-top .coach-mascot { width: calc(var(--space-5) + var(--space-1)); height: calc(var(--space-5) + var(--space-1)); flex: none; }
+.co-top button.coach-mascot { padding: 0; border: 0; background: transparent; border-radius: var(--radius-round); cursor: pointer; }
+/* A 44 px touch target around the 28 px buddy (its ::after is the focus ring) */
+.co-top button.coach-mascot::before { content: ""; position: absolute; inset: var(--space-buddy-hit); border-radius: var(--radius-round); }
+.co-top h2 { margin: 0; }
+.coach-thinking { display: flex; align-items: center; gap: var(--space-coach-top-gap); color: var(--ink-3); font-size: var(--text-sm); }
+.coach-thinking[hidden] { display: none; }
+.thinking-mascot { width: var(--space-panel-x); height: var(--space-panel-x); flex: none; }
+.thinking-verb { position: relative; }
+.thinking-ghost { position: absolute; inset: 0; white-space: nowrap; pointer-events: none; }
+.coach .send {
+  --tint: var(--accent);
+  --tint-strength: var(--tint-medium);
+  --tint-ink: var(--ink);
+}
+.coach .send { transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
+.coach .send:active { transform: scale(.92); transition-duration: var(--duration-press); transition-timing-function: var(--ease-out); }
+:root[data-motion="calm"] .coach .send { transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .coach .send { transition: none; transform: none; } }
+
+/* Earlier notices (an Undo or question still running when a new notice came) stack on top of the current one. */
+.toast-earlier-stack {
+  position: fixed; z-index: var(--z-toast); left: var(--space-3); right: var(--space-3); pointer-events: none;
+  bottom: calc(max(var(--space-toast-bottom), var(--space-notice-clear) + var(--space-2)) + var(--space-toast-height) + var(--space-2));
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+}
+.toast-earlier-stack .toast.toast-earlier { position: static; pointer-events: auto; }
+/* Stacked, the notices share one width, so their edges and buttons line up. */
+.toast-earlier-stack .toast.toast-earlier { width: min(var(--toast-stack-width), 100%); }
+.toast-earlier-stack ~ .toast { width: min(var(--toast-stack-width), 100% - 2 * var(--space-3)); }
+:is(.toast-earlier-stack .toast, .toast-earlier-stack ~ .toast) { text-align: start; }
+:is(.toast-earlier-stack .toast, .toast-earlier-stack ~ .toast) > button:first-of-type { margin-inline-start: auto; }
+
+/* Account menu: who is signed in, Settings, and the colour scheme (plan 4.9). */
+#account-menu .menu-note { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); color: var(--ink-2); overflow-wrap: anywhere; }
+#account-menu .menu-note b { display: block; color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+
+/* Focus rests on the script after leaving the editor; the whole slab needs no ring. */
+#script:focus { outline: none; }

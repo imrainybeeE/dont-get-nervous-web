@@ -1,0 +1,16 @@
+/* The interrupted-take question, above the script: a scrap of the slab, like the coach's proposals. */
+.recovery {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  /* The column's measure is in the script's font; take that size for the width, the UI size for the text. */
+  max-width: var(--script-measure); margin: 0 auto var(--space-5); padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);
+  border-radius: var(--radius-bubble); border: var(--hairline) solid var(--report-edge); background: var(--slab);
+  font: var(--script-size) / var(--leading-body) var(--font-ui); color: var(--ink-2);
+}
+.recovery > * { font-size: var(--text-sm); }
+.recovery p { margin: 0; }
+.recovery .recovery-title { color: var(--ink); font-weight: var(--weight-strong); }
+.recovery-actions { display: flex; justify-content: flex-end; gap: var(--space-1); }
+.recovery-actions .seg { border-radius: var(--radius-row); padding: 0 var(--space-4); }
+.recovery-actions .glass--tint { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); color: var(--ink); }
+.recovery-error { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .recovery-actions .seg:not(.glass--tint):not(:disabled):hover { background: var(--hover); } }

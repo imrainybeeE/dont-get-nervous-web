@@ -1,0 +1,17 @@
+/* While rehearsing, the bar is one button: Stop, in red-tinted glass (the recording colour). The colour arrives with
+   the bar's narrowing, so the bar visibly turns into the button. */
+.slab > .toolbar.glass { transition: background-color var(--duration-morph) var(--ease-morph), box-shadow var(--duration-morph) var(--ease-morph), scale var(--duration-spring-pop) var(--ease-spring-pop); }
+[data-mode="rehearse"] .slab > .toolbar.glass {
+  --tint: var(--wrong);
+  --tint-strength: var(--tint-stop);
+  --tint-ink: var(--ink);
+}
+[data-mode="rehearse"] #rehearse { color: var(--tint-ink); }
+[data-mode="rehearse"] #rehearse:focus-visible { outline-color: var(--wrong); outline-offset: var(--focus-offset-stop); }
+[data-mode="rehearse"] .press-lens { display: none; }   /* the whole button answers instead of a lens inside it */
+[data-mode="rehearse"] .slab > .toolbar.glass:has(#rehearse[data-down]) {
+  --tint-active: min(100%, calc(var(--tint-strength) + var(--tint-press-step)));
+  scale: var(--scale-press-stop);
+}
+@media (prefers-reduced-motion: reduce) { .slab > .toolbar.glass { transition: none; } }
+:root[data-motion="calm"] .slab > .toolbar.glass { transition: none; }

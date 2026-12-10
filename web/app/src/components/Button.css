@@ -1,0 +1,26 @@
+.dgn-button, .dgn-control { appearance: none; font: inherit; font-weight: var(--weight-medium); color: var(--ink); min-height: var(--touch); min-width: var(--touch); max-width: 100%; border: 0; border-radius: var(--radius-control); cursor: pointer; touch-action: manipulation; }
+/* Standalone buttons are rounded rectangles like rows and menu items; only toolbar segments are capsules. */
+.dgn-button { border-radius: var(--radius-row); }
+.dgn-button { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: var(--space-2) var(--space-4); gap: var(--space-2); }
+.dgn-control, .dgn-button[data-variant="quiet"] { background: transparent; color: var(--ink-2); }
+.dgn-button[data-size="small"] { font-size: var(--text-xs); padding-inline: var(--space-3); }
+.dgn-button[data-size="large"] { font-size: var(--text-md); padding: var(--space-3) var(--space-5); }
+/* A label wraps between words; a word breaks only when it can't fit a line of its own, so a row of buttons that runs
+   out of room wraps whole buttons instead of splitting their words ("Sa/ve"). */
+.dgn-button-label { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-width: 0; overflow-wrap: break-word; text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  /* A main button is tinted glass, as Rehearse is, and keeps its tint on hover (glass/tinted.css). */
+  .dgn-button:not(.glass--tint):not(:disabled):not([aria-busy="true"]):hover, .dgn-control:not(:disabled):hover { background: var(--hover); color: var(--ink); }
+  .dgn-button.glass:not(.glass--tint):not(:disabled):hover { background: var(--glass-solid); }
+}
+.dgn-button.dgn-preview-hover:not(:disabled), .dgn-control.dgn-preview-hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.dgn-button:not(:disabled):not([aria-busy="true"]):active, .dgn-button.dgn-preview-pressed:not(:disabled), .dgn-control:not(:disabled):active, .dgn-control.dgn-preview-pressed:not(:disabled) { background: var(--lens-press); color: var(--ink); }
+.dgn-button:focus-visible, .dgn-control:focus-visible, .dgn-preview-focused:is(.dgn-button,.dgn-control) { outline: var(--focus-width) solid var(--accent); outline-offset: var(--space-1); }
+.dgn-button:disabled, .dgn-control:disabled { cursor: default; opacity: .5; }
+.dgn-button[aria-busy="true"] { cursor: progress; }
+.dgn-button-label[data-busy="true"] { opacity: 0; }
+.dgn-spinner { position: absolute; width: var(--icon); height: var(--icon); border: var(--hairline) solid currentColor; border-inline-end-color: transparent; border-radius: var(--radius-round); animation: dgn-spin calc(var(--duration-spring-lens) * 2) var(--ease-linear) infinite; }
+@keyframes dgn-spin { to { transform: rotate(360deg); } }
+:root[data-motion="calm"] .dgn-spinner { animation: none; }
+@media (prefers-reduced-motion: reduce) { .dgn-spinner { animation: none; } }
+@media (forced-colors: active) { .dgn-button, .dgn-control { border: var(--hairline) solid ButtonText; box-shadow: none; } }

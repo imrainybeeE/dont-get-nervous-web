@@ -1,0 +1,22 @@
+.script-editor { display: grid; gap: var(--space-2); }
+/* Matches the reading view (#col h3, #col p in script/words.css) so entering and leaving editing moves nothing. */
+.script-editor-field {
+  position: relative;
+  min-height: 60vh;
+  outline: none;
+  color: var(--ink);
+  caret-color: var(--accent);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font: var(--weight-regular) var(--script-size) / var(--leading-script) var(--font-script);
+}
+/* No text-wrap: pretty here or in the reading view: Safari wraps the reading view's inline-block words and this plain
+   text differently under it, so the lines would move when editing starts. */
+.script-editor-field .ed-heading { font-size: var(--text-label); font-weight: var(--weight-strong); color: var(--ink-2); }
+/* A blank line is the paragraph break, as tall as the reading view's; after a heading, the heading's own gap. */
+.script-editor-field .ed-blank { line-height: var(--leading-paragraph-break); }
+.script-editor-field .ed-heading + .ed-blank { font-size: var(--text-label); line-height: var(--leading-heading-break); }
+.script-editor-field .ed-heading + .ed-text { margin-top: var(--space-heading-after); }
+.script-editor-field .ed-blank + .ed-heading { margin-top: var(--space-editor-section); }
+.script-editor-field.is-empty::before { content: attr(data-placeholder); position: absolute; color: var(--ink-3); pointer-events: none; }
+.script-editor-problem { margin: 0; color: var(--ink-2); font: var(--text-sm) / 1.4 var(--font-ui); }

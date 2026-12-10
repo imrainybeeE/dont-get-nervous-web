@@ -1,0 +1,9 @@
+.dgn-menu { display: inline-block; max-width: 100%; }
+.dgn-menu-position { position: fixed; z-index: var(--z-menu); width: max-content; max-width: calc(100vw - var(--space-4)); }
+.dgn-menu-surface.menu { position: relative; min-width: min(220px, calc(100vw - var(--space-4))); max-width: min(340px, calc(100vw - var(--space-4))); max-height: calc(100dvh - var(--space-4)); overflow: auto; display: grid; gap: var(--space-1); transform-origin: top left; }
+.dgn-menu-surface .dgn-menu-item { min-height: var(--touch); height: auto; min-width: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-row); color: var(--ink); overflow-wrap: anywhere; }
+.dgn-menu-item span:last-child { min-width: 0; }
+.dgn-menu-item:focus-visible, .dgn-menu-item.dgn-preview-focused { outline: var(--focus-width) solid var(--accent); outline-offset: -2px; background: var(--lens); }
+.dgn-menu-item:active:not(:disabled), .dgn-menu-item.dgn-preview-pressed { background: var(--lens-press); }
+.dgn-menu-item.dgn-preview-hover { background: var(--hover); }
+.dgn-menu-item:disabled { color: var(--ink-3); cursor: default; opacity: .5; }

@@ -1,0 +1,42 @@
+/* The screen under Settings keeps its own layout. */
+.route-under { display: contents; }
+
+/* Moving between Home and a speech (routeTransition.ts). While a transition is drawn, the script's page takes part as
+   one flat sheet with its own colour, corners and shadow, so it can grow out of (or back into) the card; the WebGL slab
+   under it comes back, in the same place, when the transition ends. */
+:root:is([data-route-motion="open"], [data-route-motion="close"]) #slab {
+  view-transition-name: dgn-speech;
+  background: var(--slab);
+  box-shadow: var(--shadow-slab);
+}
+:root:is([data-route-motion="open"], [data-route-motion="close"]) .slab-renderer { visibility: hidden; }
+/* The card takes part as its blank surface, so its text never lies over the page's; it comes back once the page has
+   closed into it. The logo and the account circle move between their places on the two screens instead of showing twice. */
+:root:is([data-route-motion="open"], [data-route-motion="close"]) [data-route-card] > * { visibility: hidden; }
+:root:is([data-route-motion="open"], [data-route-motion="close"]) #logo { view-transition-name: dgn-logo; }
+:root:is([data-route-motion="open"], [data-route-motion="close"]) #account { view-transition-name: dgn-account; }
+::view-transition-group(dgn-logo), ::view-transition-group(dgn-account) {
+  animation-duration: var(--duration-spring-logo);
+  animation-timing-function: var(--ease-spring-logo);
+}
+
+::view-transition-group(dgn-speech) {
+  overflow: clip;
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  animation-duration: var(--duration-spring-logo);
+  animation-timing-function: var(--ease-spring-logo);
+}
+/* Each pair crossfades on one timing: the browser adds the two faces together, so they must always sum to one. The card's
+   face gives way early in the growth; the page's face carries the rest. */
+::view-transition-old(dgn-speech), ::view-transition-new(dgn-speech) { animation-duration: var(--duration-morph-fade); animation-timing-function: var(--ease-out); }
+/* Closing to a Home whose card isn't drawn yet: the page settles back and fades. */
+::view-transition-old(dgn-speech):only-child { animation: var(--duration-morph-fade) var(--ease-out) both dgn-route-recede; }
+@keyframes dgn-route-recede { to { opacity: 0; transform: translateY(var(--space-6)) scale(.96); } }
+
+/* The root group's own (empty) animation would otherwise hold the transition, and input with it, for the default 250 ms. */
+:root[data-route-motion]::view-transition-group(root),
+:root[data-route-motion]::view-transition-old(root),
+:root[data-route-motion]::view-transition-new(root) { animation-duration: var(--duration-morph-fade); animation-timing-function: var(--ease-out); }
+:root[data-route-motion="calm"]::view-transition-group(root),
+:root[data-route-motion="calm"]::view-transition-old(root),
+:root[data-route-motion="calm"]::view-transition-new(root) { animation-duration: var(--duration-fade); animation-timing-function: var(--ease-linear); }

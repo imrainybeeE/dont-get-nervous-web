@@ -1,0 +1,51 @@
+/* The demo's stand-in for the workspace sheet, in the app's own tokens. */
+.bo-demo {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--space-blackout-demo-top) var(--space-blackout-edge) 0;
+  background: var(--desk);
+  color: var(--ink);
+}
+.bo-demo-bar {
+  width: min(820px, 100%);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-blackout-edge);
+  margin-bottom: var(--space-blackout-edge);
+}
+.bo-demo-title { font-weight: 500; font-size: var(--text-doc-title); color: var(--ink-2); }
+.bo-demo-kbd {
+  margin-left: var(--space-blackout-demo-key-gap);
+  font: 500 12px/1 var(--font-ui);
+  min-width: 22px; padding: var(--space-blackout-demo-key-padding); border-radius: var(--radius-blackout-demo-key);
+  background: var(--blackout-demo-key-wash);
+}
+.bo-demo-sheet {
+  width: min(820px, 100%);
+  flex: 1;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  border-radius: var(--radius-blackout-demo-sheet) var(--radius-blackout-demo-sheet) 0 0;
+  padding: var(--space-blackout-demo-sheet-top) var(--space-blackout-demo-sheet-x);
+  box-shadow: var(--sheet-shadow-rest);
+  font-family: var(--font-script);
+  font-size: var(--text-lg); line-height: var(--leading-blackout-demo-script);
+  overflow: auto;
+}
+.bo-demo-sheet h2 { font-size: var(--text-blackout-chrome); font-weight: 600; color: var(--sheet-ink-2); margin: 0 0 var(--space-1); }
+.bo-demo-sheet p { margin: 0 0 var(--space-blackout-demo-paragraph); max-width: 62ch; }
+.bo-demo-sheet .bo-demo-summary { font-size: var(--text-blackout-chrome); line-height: var(--leading-script); color: var(--sheet-ink-2); margin: calc(-1 * var(--space-5)) 0 var(--space-blackout-demo-paragraph); }
+.bo-demo-tok {
+  border-radius: var(--radius-blackout-demo-mark);
+  text-decoration: line-through 2px transparent;
+  transition: background-color var(--blackout-sheet-mark) ease-out, color var(--blackout-sheet-mark) ease-out, box-shadow var(--blackout-sheet-mark) ease-out, text-decoration-color var(--blackout-sheet-mark) ease-out;
+}
+.bo-demo-tok.miss {
+  color: var(--wrong);
+  background: color-mix(in srgb, var(--wrong) 12%, transparent);
+  box-shadow: var(--blackout-demo-miss-shadow);
+}
+.bo-demo-tok.skip { color: var(--skipped); text-decoration-color: currentColor; }
+
+@media (max-width: 600px) {
+  .bo-demo-sheet { padding: var(--space-6) var(--space-5); font-size: var(--text-logo); border-radius: var(--radius-glass) var(--radius-glass) 0 0; }
+  .bo-demo-title { font-size: var(--text-blackout-chrome); }
+}

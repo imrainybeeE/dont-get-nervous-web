@@ -1,0 +1,4 @@
+.dgn-tile { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; text-align: start; gap: var(--space-3); padding: var(--space-4); height: auto; min-height: var(--touch); width: 100%; border-radius: var(--radius-row); overflow-wrap: anywhere; }
+.dgn-tile-icon { display: grid; place-items: center; flex: none; color: var(--ink-2); }
+.dgn-tile-icon svg { width: var(--icon); height: var(--icon); stroke-width: var(--icon-stroke); }
+@media (hover: hover) and (pointer: fine) { .dgn-tile:not(:disabled):hover .dgn-tile-icon { color: var(--ink); } }

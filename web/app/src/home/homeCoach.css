@@ -1,0 +1,17 @@
+.home-coach { display: flex; flex-direction: column; gap: var(--space-3); min-height: 0; height: 100%; }
+.home-coach .thread { flex: 1; min-height: var(--home-coach-thread-min); padding-inline: var(--space-1); }
+.home-coach .composer { flex: none; }
+.home-coach .said-coach { max-width: var(--home-coach-reply-max); }
+/* In the buddy's column on a wide Home: the buddy moves to the top of its own conversation. */
+.home-companion[data-coach] { place-items: stretch; align-content: stretch; padding-inline-start: var(--space-6); }
+.home-coach-column { display: flex; flex-direction: column; gap: var(--space-3); min-height: 0; height: 100%; }
+.home-coach-top { flex: none; display: flex; align-items: center; gap: var(--space-3); }
+.home-coach-top h2 { flex: 1; margin: 0; color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.home-coach-buddy { width: var(--home-coach-buddy); height: var(--home-coach-buddy); flex: none; padding: 0; border: 0; background: transparent; border-radius: var(--radius-round); }
+/* As a sheet (first run, portrait and phones): the buddy at the top, as in the column, and a fixed height once the
+   conversation starts, so it scrolls inside; before that the sheet is only as tall as its opening note. */
+.home-coach-sheet-content { display: flex; flex-direction: column; gap: var(--space-3); height: var(--home-coach-sheet-height); max-width: var(--sheet-content-max); margin: 0 auto; padding: 0 var(--space-6) var(--space-4); }
+.home-coach-sheet-content:not(:has(.said-me, .said-coach, .coach-error, .coach-offer)) { height: auto; }
+.home-coach-sheet-content:not(:has(.said-me, .said-coach, .coach-error, .coach-offer)) .thread { flex: none; min-height: 0; }
+.home-coach-sheet-content h2 { margin: 0; color: var(--ink); font-size: var(--text-sheet-heading); font-weight: var(--weight-strong); }
+@media (max-width: 700px) { .home-coach-sheet-content { padding-inline: var(--space-4); } }

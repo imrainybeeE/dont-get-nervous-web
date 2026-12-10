@@ -1,0 +1,2 @@
+.dgn-textarea textarea { resize: none; overflow: hidden; min-height: calc(var(--touch) + var(--space-5)); }
+@supports (field-sizing: content) { .dgn-textarea textarea { field-sizing: content; } }

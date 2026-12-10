@@ -1,0 +1,22 @@
+/* Rounded shoulder in CSS when the slab renderer is unavailable. */
+html[data-scheme="light"] {
+  --slab-lit: rgb(255 255 255 / 0.70);
+  --slab-shoulder-shade: rgb(var(--shade) / 0.08);
+  --slab-shaded: rgb(var(--shade) / 0.20);
+  --slab-cast: rgb(var(--shade) / 0.16);
+}
+html[data-scheme="dark"] {
+  --slab-lit: rgb(255 255 255 / 0.10);
+  --slab-shoulder-shade: rgb(var(--shade) / 0.36);
+  --slab-shaded: rgb(var(--shade) / 0.32);
+  --slab-cast: rgb(var(--shade) / 0.36);
+}
+.slab {
+  background: var(--slab);
+  box-shadow:
+    inset 2px 2px 8px var(--slab-shoulder-shade),
+    inset 7px 7px 12px var(--slab-lit),
+    inset -5px -5px 12px var(--slab-shaded),
+    4px 6px 18px var(--slab-cast);
+}
+[data-engine="3d"] .slab { background: transparent; box-shadow: none; }

@@ -1,0 +1,53 @@
+{
+  "themes": [
+    {
+      "id": "look-v2",
+      "name": "Quiet desk",
+      "light": {
+        "desk": "#e4e8e1",
+        "slab": "#f3f4f0",
+        "paper": "#f3f4f0",
+        "ink": "#1b2620",
+        "ink2": "#4a544d",
+        "ink3": "#5d6761",
+        "plastic": "#eef1ec",
+        "plasticInk": "#1b2620",
+        "clip": "#e9e1cc",
+        "clipLight": "#f6f1e5",
+        "clipShade": "#cfc3a4",
+        "clipInk": "#2b281d",
+        "controlEdge": "#66706a",
+        "accent": "#1d6b3e",
+        "accentInk": "#ffffff",
+        "said": "#1b2620",
+        "live": "#1d6b3e",
+        "wrong": "#b3202d",
+        "skipped": "#5d6761",
+        "cue": "#5d6761"
+      },
+      "dark": {
+        "desk": "#0f110f",
+        "slab": "#1e211e",
+        "paper": "#1e211e",
+        "ink": "#ebf0ea",
+        "ink2": "#b3beb6",
+        "ink3": "#8c988f",
+        "plastic": "#2b322e",
+        "plasticInk": "#ebf0ea",
+        "clip": "#d8ccae",
+        "clipLight": "#ece3cc",
+        "clipShade": "#a99c79",
+        "clipInk": "#1e1c15",
+        "controlEdge": "#7d8a81",
+        "accent": "#7dffb3",
+        "accentInk": "#0e1f15",
+        "said": "#ebf0ea",
+        "live": "#7dffb3",
+        "wrong": "#ff7a82",
+        "skipped": "#8c988f",
+        "cue": "#8c988f"
+      }
+    }
+  ],
+  "studies": {}
+}

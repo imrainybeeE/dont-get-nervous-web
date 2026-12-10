@@ -1,0 +1,123 @@
+/* Paper adaptation of Blackout's word/letter and miss styles. The words are
+   unbound DOM; no ancestor of a 3D mesh is animated here. */
+#col {
+  --word-hot: var(--live, var(--accent, #1c9a52));
+  --word-held: var(--ink-3, #7f8a83);
+  /* The wash is part of the text's background, so the paper-only error
+     token needs extra contrast here. Keep these overrides local to words. */
+  --wrong: #b91e30;
+  --wrong-wash: rgb(220 48 60 / .12);
+}
+[data-scheme="dark"] #col {
+  --wrong: #ff9da4;
+  --wrong-wash: rgb(255 79 90 / .12);
+}
+#col .w { position: relative; display: inline-block; margin: 0; color: inherit; transition: color 240ms ease-out; border-radius: 0.12em; }
+#col .w .l, .bo-scene .l { display: inline-block; white-space: pre; }
+[data-mode="rehearse"] #col .w { color: var(--ink-3, #7f8a83); }
+[data-mode="rehearse"] #col .w.said, [data-mode="rehearse"] #col .w.live { color: var(--ink, #1d2a22); }
+[data-mode="rehearse"] #col .w.held { color: var(--word-held); }
+#col .w.miss, [data-mode="rehearse"] #col .w.miss {
+  color: var(--wrong, #cf2f3b); background: transparent; box-shadow: none;
+}
+#col .w::before, .bo-scene .w::before {
+  content: ""; position: absolute; inset: 0.1em -0.13em 0.04em;
+  border-radius: 0.12em; opacity: 0; transition: opacity 200ms ease-out;
+  z-index: -1; pointer-events: none;
+}
+#col .w { isolation: isolate; }
+#col .w::before { background: var(--wrong-wash, rgba(220, 48, 60, .12)); box-shadow: none; }
+#col .w.miss::before, .bo-scene .w.miss::before { opacity: 1; }
+#col .heard, .bo-scene .heard {
+  position: absolute; left: 50%; translate: -50% 0;
+  white-space: nowrap; pointer-events: none; line-height: 1.25;
+  font-weight: 450; letter-spacing: .01em; transition: opacity 200ms ease-out;
+}
+#col .heard { bottom: 100%; margin-bottom: .04em; font-size: max(12px, .38em); color: var(--wrong, #cf2f3b); z-index: 1; left: calc(50% + var(--tag-shift, 0px)); }
+#col .heard::after, .bo-scene .heard::after { content: attr(data-heard); }
+#col .ul, .bo-scene .ul {
+  position: absolute; left: 0; right: 0; bottom: .08em; height: .045em;
+  min-height: 2px; border-radius: 2px; transform-origin: 0 50%;
+  background: var(--wrong, #cf2f3b); pointer-events: none;
+}
+#col .caret {
+  position: absolute; left: 0; top: 0; width: .055em; min-width: 3px; height: 1em;
+  border-radius: 3px; background: var(--live, var(--accent, #1c9a52));
+  transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0);
+  opacity: 0; transition: opacity 160ms ease-out; pointer-events: none;
+  z-index: 2;
+}
+[data-mode="rehearse"] #col .caret { opacity: 0; }
+[data-mode="rehearse"] #col .caret.word-caret-active { opacity: 1; }
+[data-mode="rehearse"] #col .word-cue { color: var(--cue, var(--ink-3, #7f8a83)); }
+
+/* Rehearsal-only workspace chrome. Shared toolbar/mesh geometry and the
+   coordinator's --workspace-controls and --paper-shake remain A1's contract. */
+.listening {
+  position: absolute; left: 50%; top: 0; height: 40px;
+  display: inline-flex; align-items: center; gap: 10px; padding: 0 16px 0 14px;
+  border-radius: 20px; color: var(--ink); font-size: 14px; font-weight: 500;
+  transform: translateX(-50%);
+}
+.listening[hidden] { display: none; }
+.listening .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.listening .meter { display: inline-flex; align-items: center; gap: 2px; height: 16px; }
+.listening .meter i { width: 3px; height: calc(4px + var(--lv, 0) * 12px); border-radius: 2px; background: var(--ink-2); transition: height 90ms ease-out; }
+.listening .time { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 2.6em; }
+
+/* Blackout reference palette and proportions deliberately independent of paper. */
+.bo-scene {
+  --void: #000; --word: #f3f5f2; --unsure: #7f8a83; --hot: #7dffb3;
+  --caret: #57e895; --wrong: #ff4f5a; --wrong-ink: #ff6d75;
+  --wrong-fill: rgba(255,79,90,.2); --wrong-soft: rgba(255,140,146,.9);
+  --line-size: clamp(44px, 6.4vw, 108px); --bo-gap: .3em;
+  position: fixed; inset: 0; z-index: 2147483647; overflow: hidden;
+  background: var(--void); color: var(--word); outline: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  font-family: var(--font, "Lexend", "PingFang SC", sans-serif);
+  -webkit-font-smoothing: antialiased; cursor: pointer;
+}
+.bo-stage { position: absolute; inset: 0; will-change: transform; }
+.bo-line {
+  position: absolute; left: 0; right: 0; top: 43%;
+  height: calc(var(--line-size) * 3.4); transform: translateY(-50%);
+  font-size: var(--line-size); line-height: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 100%);
+}
+.bo-track {
+  position: absolute; left: 0; top: 50%; margin-top: -.6em; height: 1.2em;
+  white-space: nowrap; will-change: transform; font-weight: 460; letter-spacing: -.012em;
+}
+.bo-track.zh { letter-spacing: .02em; }
+.bo-scene .w {
+  position: relative; display: inline-block; margin-right: var(--bo-gap); line-height: 1.2em;
+  color: var(--word); isolation: isolate;
+  transition: opacity 420ms cubic-bezier(.4,0,.2,1), color 240ms ease-out;
+}
+.bo-track.zh .w { margin-right: .04em; }
+.bo-track.mixed .w.bo-han { letter-spacing: .02em; }
+.bo-track.mixed .w.bo-tight { margin-right: .04em; }
+.bo-scene .w.held { color: var(--unsure); }
+.bo-scene .w.miss { color: var(--wrong-ink); }
+.bo-scene .w::before { background: var(--wrong-fill); box-shadow: inset 0 0 0 1.5px rgba(255,79,90,.55); }
+.bo-scene .heard {
+  top: 100%; margin-top: .14em; font-size: .32em; color: var(--wrong-soft);
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+}
+.bo-caret {
+  position: absolute; left: 0; top: .12em; width: .055em; min-width: 3px; height: 1em;
+  border-radius: 3px; background: var(--caret); will-change: transform;
+}
+.bo-ripple { position: absolute; border-radius: .2em; box-shadow: 0 0 0 1.5px var(--wrong); pointer-events: none; opacity: 0; }
+.bo-flash {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  box-shadow: inset 0 0 0 2px rgba(255,79,90,.9), inset 0 0 16vmin 1vmin rgba(255,40,52,.55);
+}
+@media (max-width: 600px) {
+  .bo-line { top: 40%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #col .w, #col .w::before, #col .caret, .bo-scene .w, .bo-scene .w::before { transition: none !important; }
+  .listening .meter i { transition: none; }
+}

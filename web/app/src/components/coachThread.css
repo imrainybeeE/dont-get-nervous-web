@@ -1,0 +1,40 @@
+/* A coach conversation: the workspace coach panel and the coach on Home. */
+.thread {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--space-thread-gap);
+  padding: var(--space-3) 0 var(--space-thread-bottom); scrollbar-width: none;
+  /* Scrolled text fades under the header, as Settings and the report do, instead of stopping at a hard edge. */
+  -webkit-mask-image: var(--mask-scroll-edge); mask-image: var(--mask-scroll-edge);
+}
+/* The ring is drawn inside the edge, where the fade would hide its top. */
+.thread:focus-visible { outline-offset: calc(-1 * var(--focus-width)); border-radius: var(--radius-row); -webkit-mask-image: none; mask-image: none; }
+.thread p { margin: 0; font-size: var(--text-sm); line-height: var(--leading-script); overflow-wrap: anywhere; }
+.said-coach { display: flex; flex-direction: column; gap: var(--space-2); color: var(--ink); max-width: 30ch; }
+.said-coach b, .said-me b { font-weight: var(--weight-strong); }
+.said-coach :is(ul, ol) { margin: 0; padding-inline-start: var(--space-5); font-size: var(--text-sm); line-height: var(--leading-script); }
+.said-coach blockquote { margin: 0; padding-inline-start: var(--space-4); color: var(--ink-2); }
+.said-coach li + li { margin-top: var(--space-1); }
+/* While a reply is slow, the thinking line says so instead of its verbs. */
+.thinking-wait:empty, .thinking-wait:not(:empty) + .thinking-verb { display: none; }
+.said-me { align-self: flex-end; max-width: 26ch; padding: var(--space-bubble); border-radius: var(--radius-bubble); background: var(--me); color: var(--ink); }
+.thread .coach-note { max-width: 30ch; color: var(--ink-2); font-size: var(--text-xs); line-height: var(--leading-body); }
+/* A proposed edit is a scrap of the slab: what goes, what comes in, and the choice */
+.coach-proposal {
+  display: flex; flex-direction: column; gap: var(--space-2); max-width: 32ch; padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);
+  border-radius: var(--radius-bubble); background: var(--slab); border: var(--hairline) solid color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.thread .coach-proposal-reason { color: var(--ink-2); font-size: var(--text-xs); line-height: var(--leading-body); }
+.coach-proposal-change del, .coach-proposal-change ins { display: block; }
+.coach-proposal-change del { color: var(--ink-3); text-decoration-color: color-mix(in srgb, var(--ink-3) 70%, transparent); }
+.coach-proposal-change ins { margin-top: var(--space-1); color: var(--ink); text-decoration: none; }
+.coach-proposal-actions { display: flex; justify-content: flex-end; gap: var(--space-1); margin-inline-end: calc(-1 * var(--space-1)); }
+.coach-proposal-actions .seg { border-radius: var(--radius-row); }
+.coach-proposal-actions .glass--tint { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); padding: 0 var(--space-4); color: var(--ink); }
+/* A coach error reads as part of the conversation: the warning sign beside it (primitives.css), no red box */
+.coach-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); max-width: 30ch; }
+/* Turning on the free AI is the student's choice, not a failure: a calm note with its button. */
+.coach-offer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); max-width: 30ch; }
+.thread .coach-error p:not(.coach-note) { color: var(--ink); }
+:is(.coach-error, .coach-offer) .seg { margin-inline-start: calc(-1 * var(--space-3)); padding: 0 var(--space-3); color: var(--accent); font-weight: var(--weight-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .coach-proposal-actions .seg:not(.glass--tint):not(:disabled):hover, :is(.coach-error, .coach-offer) .seg:not(:disabled):hover { background: var(--hover); }
+}

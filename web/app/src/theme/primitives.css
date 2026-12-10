@@ -1,0 +1,197 @@
+/* Primitives v3: the reusable parts every screen is built from (app/prototypes/look-v2). Values come from tokens.css.
+   Hover lives inside (hover: hover) so touch never sticks; motion comes from the frame coordinator or the spring
+   curves in tokens.css, and reduced motion changes things in place. */
+
+/* ---------------------------------------------------------------- Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font: var(--weight-regular) var(--text-sm) / var(--leading-body) var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+:lang(zh) { font-family: var(--font-zh); letter-spacing: var(--tracking-zh); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+/* Focus a tap or swipe moved (into an opened panel, back to its toggle) draws no ring; the keyboard's own moves do. */
+[data-quiet-focus]:focus-visible { outline-color: transparent; }
+::selection { background: var(--accent-soft); }
+.icon {
+  width: var(--icon); height: var(--icon); flex: none;
+  fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round;
+}
+/* A problem is marked by the warning sign beside its first line, in the error colour, as the draft check marks its
+   warnings; never by a stripe down one side. */
+:is(.sheet-error, .sheet-footer-problem, .recovery-error, .newdoc-message:not(.newdoc-question), .coach-error, .dgn-field-error) {
+  position: relative; padding-inline-start: calc(var(--space-4) + var(--space-2));
+}
+:is(.sheet-error, .sheet-footer-problem, .recovery-error, .newdoc-message:not(.newdoc-question), .coach-error, .dgn-field-error)::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: calc((1lh - var(--space-4)) / 2); width: var(--space-4); height: var(--space-4);
+  background: var(--wrong); -webkit-mask: var(--icon-warning) center / contain no-repeat; mask: var(--icon-warning) center / contain no-repeat;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------------------------------------------------------------- Surfaces */
+/* The desk: the quiet ground the sidebar and the coach lie on. */
+.desk { background: var(--desk); color: var(--ink); }
+/* The slab: the one raised object. The WebGL renderer draws it behind this box (src/slab); without WebGL this box
+   paints the fallback (src/slab/slab.css). */
+/* clip, not hidden: focus and scrollIntoView must never scroll the slab itself (only its .script). */
+.slab { position: absolute; overflow: clip; color: var(--ink); }
+
+/* ---------------------------------------------------------------- Glass (the owner's, from the Axcel prototype) */
+/* Frosted without backdrop-filter support; liquid glass (src/glass) adds refraction in Chromium and marks [data-lg]. */
+.glass { position: relative; background: var(--glass-solid); box-shadow: var(--glass-rim), var(--glass-shadow); border: 0; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass { background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom)); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  /* Over the script and for things you read (menus, toasts) the glass stays dense enough that text can't show through */
+  .glass.glass--dense { background: var(--glass-dense); -webkit-backdrop-filter: var(--glass-blur-dense); backdrop-filter: var(--glass-blur-dense); }
+}
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--glass-sheen); mix-blend-mode: soft-light; }
+[data-lg].glass { background: var(--lg-tint); box-shadow: var(--lg-shadow); }
+[data-lg].glass.menu, [data-lg].glass.toast { background: var(--glass-dense); }
+[data-lg].glass::after { display: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .glass:is(*, .glass--dense, .menu, .toast, [data-lg].menu) { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Card and list menus are read over anything, so their surface is solid; the rim and the sheen keep the glass look. */
+.glass.menu:is(.home-card-menu, .dgn-menu-surface) { background: var(--menu-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* A round glass button: a 34 px circle with a 44 px hit area. */
+.glass.round {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: var(--radius-round);
+  font-size: 12px; font-weight: var(--weight-strong); letter-spacing: 0.02em; color: var(--ink);
+}
+/* Hit areas around smaller visible controls (.hit-44 on anything else that needs one) */
+.glass.round::before, .hit-44::before { content: ""; position: absolute; inset: -5px; border-radius: var(--radius-round); }
+
+/* A lens: the glass platter under the current row */
+.lens { position: absolute; z-index: 0; pointer-events: none; border-radius: var(--radius-row); }
+.lens.glass, [data-lg].lens.glass { background: var(--lens); box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.35), inset 0 0 0 0.5px rgb(var(--shade-rgb) / 0.06); }
+.lens.glass::after { display: none; }
+
+/* ---------------------------------------------------------------- Controls */
+/* A quiet segment: an icon or a short label inside a glass bar. No fill of its own; the bar's lens shows presses. */
+.seg {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-width: var(--tap); height: var(--tap); padding: 0 10px; border: 0; border-radius: var(--radius-control);
+  background: transparent; color: var(--ink-2); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  transition: color var(--duration-quick) var(--ease-out);
+}
+.seg:disabled { opacity: 0.4; cursor: default; }
+.seg.wide { padding: 0 16px 0 12px; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .seg:not(:disabled):hover { color: var(--ink); } }
+
+/* A row: tabs, menu items, list entries */
+.row {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; height: var(--tap); padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-row); background: transparent; font-size: var(--text-sm); text-align: left; color: var(--ink-2);
+}
+@media (hover: hover) and (pointer: fine) { .row:hover { color: var(--ink); } }
+
+/* A field inside glass: the message box */
+.composer { display: flex; align-items: center; gap: 6px; height: var(--space-composer-height); padding: 0 6px 0 18px; border-radius: 26px; }
+.composer input { flex: 1; min-width: 0; height: var(--touch); border: 0; background: transparent; outline: none; font-size: var(--text-sm); color: var(--ink); }
+.composer input::placeholder { color: var(--ink-3); opacity: 1; }
+.composer:focus-within { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+.send {
+  position: relative; display: grid; place-items: center; width: var(--touch); height: var(--touch); border: 0; border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink);
+}
+.send::before { content: ""; position: absolute; inset: -3px; border-radius: var(--radius-round); }
+
+/* ---------------------------------------------------------------- Menus and toasts */
+.menu { position: absolute; z-index: var(--z-menu); min-width: 220px; padding: 6px; border-radius: var(--radius-menu); color: var(--ink); }
+.menu[hidden] { display: none; }
+.menu:focus { outline: none; }
+.menu button { display: flex; align-items: center; gap: var(--space-3); width: 100%; height: var(--tap); padding: 0 var(--space-3); border: 0; border-radius: 14px; background: transparent; font-size: var(--text-sm); text-align: left; }
+.menu button .icon { color: var(--ink-2); }
+.menu button:disabled { color: var(--ink-3); opacity: 0.5; cursor: default; }
+.menu [role="separator"] { height: var(--hairline); margin: var(--space-1) var(--space-2); background: var(--menu-rule); }
+.menu button[data-destructive] { color: var(--wrong); }
+@media (hover: hover) and (pointer: fine) {
+  .menu button:not(:disabled):hover { background: var(--hover); }
+  .menu button[data-destructive]:not(:disabled):hover { background: var(--wrong-wash); }
+}
+.toast {
+  /* Clear of the update notice while it shows (--space-notice-clear). */
+  position: fixed; z-index: var(--z-toast); transform-origin: 50% 100%; left: 12px; right: 12px; bottom: max(var(--space-toast-bottom), var(--space-notice-clear) + var(--space-2));
+  width: fit-content; max-width: 560px; margin: 0 auto; min-height: 46px; display: flex; align-items: center;
+  padding: 12px 20px; border-radius: 23px; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  line-height: 1.4; text-align: center; text-wrap: balance; color: var(--ink);
+}
+.toast[hidden] { display: none; }
+/* Its buttons (Undo, then a quiet ×) sit at the end of the pill at full touch height. */
+.toast:has(button) { gap: var(--space-2); padding-inline-end: var(--space-2); }
+.toast .toast-action {
+  flex: none; min-height: var(--tap); margin-block: calc(-1 * var(--space-2)); padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-row); background: transparent;
+  color: var(--accent); font: inherit; font-weight: var(--weight-strong); white-space: nowrap; cursor: pointer;
+}
+.toast .toast-dismiss { flex: none; margin-block: calc(-1 * var(--space-2)); color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .toast .toast-action:hover { background: var(--hover); } }
+
+/* ---------------------------------------------------------------- Destructive confirmations
+   A dialog whose body holds a [data-destructive] element confirms with the wrong-word red over a dimmed page. Text on it
+   is the theme's slab colour, which the theme's contrast check already holds against --wrong in both schemes. */
+.dgn-dialog:has(.dgn-dialog-body [data-destructive])::backdrop { background: var(--dialog-dim); }
+.dgn-dialog:has(.dgn-dialog-body [data-destructive]) .dgn-dialog-actions .dgn-button[data-variant="primary"],
+.dgn-dialog:has(.dgn-dialog-body [data-destructive]) .dgn-dialog-actions .dgn-button[data-variant="primary"]:is(:hover, :active) { background: var(--wrong); color: var(--slab); }
+
+/* ---------------------------------------------------------------- Workspace geometry (src/workspace)
+   The frame coordinator writes --side and --ai (0 closed, 1 open) on .app; the panels, the slab and what floats on it
+   follow from those two numbers, so the WebGL slab and the DOM present the same frame. */
+.app > .sidebar { width: calc(var(--side) * var(--sidebar-w)); }   /* clipped at the slab's edge */
+.app > .coach { width: calc(var(--ai) * var(--coach-w)); }
+.app > .slab {
+  top: var(--slab-top);
+  bottom: calc(-1 * var(--radius-slab));
+  left: calc(var(--side) * var(--sidebar-w) - (1 - var(--side)) * (var(--bevel) + var(--radius-slab)));
+  right: calc(var(--ai) * var(--coach-w) - (1 - var(--ai)) * (var(--bevel) + var(--radius-slab)));
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  /* The visible face, inset from edges that are off screen */
+  --in-l: calc((1 - var(--side)) * (var(--bevel) + var(--radius-slab)) + var(--bevel));
+  --in-r: calc((1 - var(--ai)) * (var(--bevel) + var(--radius-slab)) + var(--bevel));
+  /* Where the visible face (bevel included) begins: sheets over the script line up with it */
+  --space-face-l: calc(var(--in-l) - var(--bevel));
+  --space-face-r: calc(var(--in-r) - var(--bevel));
+}
+.slab > .toolbar { top: var(--toolbar-top); right: calc(var(--in-r) + var(--space-toolbar-r)); }
+.slab > .listening { top: var(--toolbar-top); left: calc(var(--in-l) + var(--space-listening-l)); }
+.slab > .script { padding: var(--space-script-top) calc(var(--in-r) + var(--space-script-x)) var(--space-script-bottom) calc(var(--in-l) + var(--space-script-x)); }
+/* Nothing in the script reads these. Stopping them here keeps each frame of a panel slide from restyling every word
+   and letter of a long script. */
+.slab > .script > * { --side: initial; --ai: initial; --in-l: initial; --in-r: initial; --space-face-l: initial; --space-face-r: initial; }
+@media (max-width: 700px) {
+  /* Phone: the slab is full width; the panels lie under it and show where it has slid off them */
+  .app > .slab {
+    left: calc(var(--side) * var(--sidebar-w) - var(--ai) * var(--coach-w) - (1 - var(--side)) * (var(--bevel) + var(--radius-slab)));
+    right: calc(var(--ai) * var(--coach-w) - var(--side) * var(--sidebar-w) - (1 - var(--ai)) * (var(--bevel) + var(--radius-slab)));
+  }
+  .app > .sidebar { width: max(0px, calc(var(--side) * var(--sidebar-w) - var(--ai) * var(--coach-w))); }
+  .app > .coach { width: max(0px, calc(var(--ai) * var(--coach-w) - var(--side) * var(--sidebar-w))); }
+  .slab > .script { padding: var(--space-script-top-phone) calc(var(--in-r) + var(--space-script-x-phone)) var(--space-script-bottom-phone) calc(var(--in-l) + var(--space-script-x-phone)); }
+  /* The bar and the listening strip sit 12 px from the screen's edges (the face starts 20 px in) */
+  .slab > .toolbar { right: calc(var(--in-r) - var(--space-2)); }
+  .slab > .listening { left: calc(var(--in-l) - var(--space-2)); }
+  .sidebar .sb-close { top: calc(var(--slab-top) + 64px); }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  /* Narrow tablets (iPad mini): less padding keeps the script column readable */
+  .slab > .script { padding-left: calc(var(--in-l) + var(--space-5)); padding-right: calc(var(--in-r) + var(--space-5)); }
+}
+@media (max-width: 380px) {
+  /* Small phones: the bar takes its room from padding, never from the 44 px targets */
+  .slab > .toolbar { right: calc(var(--in-r) - var(--space-3)); }
+  .slab > .listening { left: calc(var(--in-l) - var(--space-3)); }
+  .slab > .script { padding-left: calc(var(--in-l) + var(--space-1)); padding-right: calc(var(--in-r) + var(--space-1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg { transition: none; }
+}
+:root[data-motion="calm"] .seg { transition: none; }

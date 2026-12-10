@@ -1,0 +1,3 @@
+.dgn-toast-viewport { position: fixed; z-index: var(--z-toast); inset-inline: var(--space-4); bottom: max(var(--space-4), env(safe-area-inset-bottom), var(--space-notice-clear) + var(--space-2)); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); pointer-events: none; }
+.dgn-toast.toast { position: relative; inset: auto; pointer-events: auto; }
+.dgn-toast-message { min-width: 0; overflow-wrap: anywhere; }

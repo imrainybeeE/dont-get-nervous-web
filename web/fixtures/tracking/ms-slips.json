@@ -1,0 +1,4936 @@
+{
+  "contentWords": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+  ],
+  "events": [
+    {
+      "at": 0.72,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        }
+      ]
+    },
+    {
+      "at": 0.96,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        }
+      ]
+    },
+    {
+      "at": 1.08,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        }
+      ]
+    },
+    {
+      "at": 1.44,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        }
+      ]
+    },
+    {
+      "at": 1.92,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        }
+      ]
+    },
+    {
+      "at": 2.4,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        }
+      ]
+    },
+    {
+      "at": 2.88,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        }
+      ]
+    },
+    {
+      "at": 3.6,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        }
+      ]
+    },
+    {
+      "at": 3.84,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        }
+      ]
+    },
+    {
+      "at": 5.52,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        }
+      ]
+    },
+    {
+      "at": 5.76,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        }
+      ]
+    },
+    {
+      "at": 6.18,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "Dih"
+        }
+      ]
+    },
+    {
+      "at": 6.72,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        }
+      ]
+    },
+    {
+      "at": 6.96,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        }
+      ]
+    },
+    {
+      "at": 7.2,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        }
+      ]
+    },
+    {
+      "at": 7.92,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        }
+      ]
+    },
+    {
+      "at": 8.4,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        }
+      ]
+    },
+    {
+      "at": 8.64,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        }
+      ]
+    },
+    {
+      "at": 8.88,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "dua"
+        }
+      ]
+    },
+    {
+      "at": 9.12,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2000"
+        }
+      ]
+    },
+    {
+      "at": 9.36,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2002"
+        }
+      ]
+    },
+    {
+      "at": 9.6,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2020"
+        }
+      ]
+    },
+    {
+      "at": 9.84,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        }
+      ]
+    },
+    {
+      "at": 10.8,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "empat"
+        }
+      ]
+    },
+    {
+      "at": 11.04,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "40"
+        }
+      ]
+    },
+    {
+      "at": 11.28,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42"
+        }
+      ]
+    },
+    {
+      "at": 11.76,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        }
+      ]
+    },
+    {
+      "at": 12,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        }
+      ]
+    },
+    {
+      "at": 12.72,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        }
+      ]
+    },
+    {
+      "at": 13.2,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        }
+      ]
+    },
+    {
+      "at": 13.68,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        }
+      ]
+    },
+    {
+      "at": 13.92,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        }
+      ]
+    },
+    {
+      "at": 14.64,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        },
+        {
+          "text": "ramai"
+        }
+      ]
+    },
+    {
+      "at": 15.24,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        },
+        {
+          "text": "ramai"
+        },
+        {
+          "text": "ialah"
+        }
+      ]
+    },
+    {
+      "at": 15.54,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        },
+        {
+          "text": "ramai"
+        },
+        {
+          "text": "ialah"
+        },
+        {
+          "text": "ketakut"
+        }
+      ]
+    },
+    {
+      "at": 16.08,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        },
+        {
+          "text": "ramai"
+        },
+        {
+          "text": "ialah"
+        },
+        {
+          "text": "ketakutan"
+        }
+      ]
+    },
+    {
+      "at": 16.5,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        },
+        {
+          "text": "ramai"
+        },
+        {
+          "text": "ialah"
+        },
+        {
+          "text": "ketakutan"
+        },
+        {
+          "text": "terbesar"
+        }
+      ]
+    },
+    {
+      "at": 16.8,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Hari"
+        },
+        {
+          "text": "ini"
+        },
+        {
+          "text": "saya"
+        },
+        {
+          "text": "ingin"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "tentang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "satu"
+        },
+        {
+          "text": "masalah"
+        },
+        {
+          "text": "yang"
+        },
+        {
+          "text": "dihadapi"
+        },
+        {
+          "text": "oleh"
+        },
+        {
+          "text": "setiap"
+        },
+        {
+          "text": "pelajar"
+        },
+        {
+          "text": "pada"
+        },
+        {
+          "text": "tahun"
+        },
+        {
+          "text": "2026"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "guru"
+        },
+        {
+          "text": "berkata"
+        },
+        {
+          "text": "bahawa"
+        },
+        {
+          "text": "bercakap"
+        },
+        {
+          "text": "di"
+        },
+        {
+          "text": "ramai"
+        },
+        {
+          "text": "ialah"
+        },
+        {
+          "text": "ketakutan"
+        },
+        {
+          "text": "terbesar"
+        },
+        {
+          "text": "mereka"
+        }
+      ]
+    },
+    {
+      "at": 16.804,
+      "kind": "final",
+      "words": [
+        {
+          "confidence": 0.6151804809570313,
+          "end": 0.27,
+          "start": 0,
+          "text": "Hari"
+        },
+        {
+          "confidence": 0.9578719482421875,
+          "end": 0.63,
+          "start": 0.27,
+          "text": "ini"
+        },
+        {
+          "confidence": 0.967935791015625,
+          "end": 0.99,
+          "start": 0.63,
+          "text": "saya"
+        },
+        {
+          "confidence": 0.9770350952148438,
+          "end": 1.26,
+          "start": 0.99,
+          "text": "ingin"
+        },
+        {
+          "confidence": 0.9554527587890626,
+          "end": 1.8,
+          "start": 1.26,
+          "text": "bercakap"
+        },
+        {
+          "confidence": 0.938153076171875,
+          "end": 2.19,
+          "start": 1.8,
+          "text": "tentang"
+        },
+        {
+          "confidence": 0.9731669921875,
+          "end": 2.55,
+          "start": 2.19,
+          "text": "satu"
+        },
+        {
+          "confidence": 0.9458567504882812,
+          "end": 3.24,
+          "start": 2.55,
+          "text": "masalah"
+        },
+        {
+          "confidence": 0.9372198486328125,
+          "end": 3.66,
+          "start": 3.24,
+          "text": "yang"
+        },
+        {
+          "confidence": 0.954840087890625,
+          "end": 4.89,
+          "start": 4.41,
+          "text": "satu"
+        },
+        {
+          "confidence": 0.9349461669921875,
+          "end": 5.52,
+          "start": 4.89,
+          "text": "masalah"
+        },
+        {
+          "confidence": 0.9574954833984375,
+          "end": 5.7,
+          "start": 5.52,
+          "text": "yang"
+        },
+        {
+          "confidence": 0.945888427734375,
+          "end": 6.3,
+          "start": 5.7,
+          "text": "dihadapi"
+        },
+        {
+          "confidence": 0.9742779541015625,
+          "end": 6.57,
+          "start": 6.3,
+          "text": "oleh"
+        },
+        {
+          "confidence": 0.95630859375,
+          "end": 7.02,
+          "start": 6.57,
+          "text": "setiap"
+        },
+        {
+          "confidence": 0.9039848022460938,
+          "end": 7.62,
+          "start": 7.02,
+          "text": "pelajar"
+        },
+        {
+          "confidence": 0.917927734375,
+          "end": 8.1,
+          "start": 7.74,
+          "text": "pada"
+        },
+        {
+          "confidence": 0.9544050903320312,
+          "end": 8.46,
+          "start": 8.1,
+          "text": "tahun"
+        },
+        {
+          "confidence": 0.9147118530273437,
+          "end": 10.05,
+          "start": 8.46,
+          "text": "2026"
+        },
+        {
+          "confidence": 0.9287984619140625,
+          "end": 11.61,
+          "start": 10.14,
+          "text": "42%"
+        },
+        {
+          "confidence": 0.9048365478515625,
+          "end": 11.91,
+          "start": 11.61,
+          "text": "guru"
+        },
+        {
+          "confidence": 0.9006690673828125,
+          "end": 12.42,
+          "start": 11.91,
+          "text": "berkata"
+        },
+        {
+          "confidence": 0.9209249267578125,
+          "end": 12.87,
+          "start": 12.42,
+          "text": "bahawa"
+        },
+        {
+          "confidence": 0.88823046875,
+          "end": 13.41,
+          "start": 12.87,
+          "text": "bercakap"
+        },
+        {
+          "confidence": 0.9105007934570313,
+          "end": 13.77,
+          "start": 13.41,
+          "text": "Dih"
+        },
+        {
+          "confidence": 0.8113067016601563,
+          "end": 14.43,
+          "start": 13.77,
+          "text": "ramai"
+        },
+        {
+          "confidence": 0.6934030151367188,
+          "end": 14.82,
+          "start": 14.43,
+          "text": "ialah"
+        },
+        {
+          "confidence": 0.7910367431640625,
+          "end": 15.51,
+          "start": 14.82,
+          "text": "ketakutan"
+        },
+        {
+          "confidence": 0.6936085205078125,
+          "end": 15.99,
+          "start": 15.51,
+          "text": "terbesar"
+        },
+        {
+          "confidence": 0.5486768798828126,
+          "end": 16.62,
+          "start": 15.99,
+          "text": "mereka"
+        }
+      ]
+    },
+    {
+      "at": 16.8039375,
+      "kind": "ended"
+    }
+  ],
+  "language": "ms",
+  "locale": "ms-MY",
+  "runs": [
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "substituted": {
+              "heard": "guru"
+            }
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "confirmedCursor": 39,
+        "confirmedEnd": 16.62,
+        "cursor": 39,
+        "events": [
+          {
+            "skip": {
+              "at": 16.804,
+              "tokens": [
+                0,
+                4
+              ]
+            }
+          },
+          {
+            "restart": {
+              "at": 16.8039375,
+              "fromToken": 13,
+              "toToken": 10
+            }
+          },
+          {
+            "skip": {
+              "at": 16.8039375,
+              "tokens": [
+                33,
+                34
+              ]
+            }
+          },
+          {
+            "reachedEnd": {
+              "at": 16.8039375
+            }
+          }
+        ],
+        "extraWords": [],
+        "lastProgressAt": 16.8,
+        "liveCursor": 39,
+        "statuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "substituted": {
+              "heard": "guru"
+            }
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "tokenTimes": [
+          null,
+          null,
+          null,
+          null,
+          0,
+          0.27,
+          0.63,
+          0.99,
+          1.26,
+          1.8,
+          4.41,
+          4.89,
+          5.52,
+          5.7,
+          6.3,
+          6.57,
+          7.02,
+          7.74,
+          8.1,
+          8.46,
+          8.46,
+          8.46,
+          8.46,
+          8.46,
+          10.14,
+          10.14,
+          10.14,
+          10.14,
+          11.61,
+          11.91,
+          12.42,
+          12.87,
+          13.41,
+          null,
+          13.77,
+          14.43,
+          14.82,
+          15.51,
+          15.99
+        ]
+      },
+      "report": {
+        "accuracy": 0.8461538461538461,
+        "duration": 16.8039375,
+        "fillers": {},
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 123.82739212007505,
+        "paragraphs": [
+          {
+            "duration": 7.02,
+            "errors": 4,
+            "hints": 0,
+            "pace": 111.11111111111111,
+            "paragraph": 0,
+            "restarts": 1
+          },
+          {
+            "duration": 8.25,
+            "errors": 2,
+            "hints": 0,
+            "pace": 145.45454545454544,
+            "paragraph": 1,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 1,
+        "skips": 2,
+        "troubleSpots": [
+          {
+            "hints": 0,
+            "missedWords": 4,
+            "restarts": 0,
+            "score": 12,
+            "sentence": 0
+          },
+          {
+            "hints": 0,
+            "missedWords": 2,
+            "restarts": 0,
+            "score": 6,
+            "sentence": 2
+          },
+          {
+            "hints": 0,
+            "missedWords": 0,
+            "restarts": 1,
+            "score": 2,
+            "sentence": 1
+          }
+        ]
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 1,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 6,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 8,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 9,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 10,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 12,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 12,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 15,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 17,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 28,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 30,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 32,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 36,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 37,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 37,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 38,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 13,
+          "liveCursor": 39,
+          "trackerEvents": [
+            {
+              "skip": {
+                "at": 16.804,
+                "tokens": [
+                  0,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 39,
+          "liveCursor": 39,
+          "trackerEvents": [
+            {
+              "restart": {
+                "at": 16.8039375,
+                "fromToken": 13,
+                "toToken": 10
+              }
+            },
+            {
+              "skip": {
+                "at": 16.8039375,
+                "tokens": [
+                  33,
+                  34
+                ]
+              }
+            },
+            {
+              "reachedEnd": {
+                "at": 16.8039375
+              }
+            }
+          ]
+        }
+      ],
+      "strictness": "verbatim",
+      "timing": "timed"
+    },
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "substituted": {
+              "heard": "guru"
+            }
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "confirmedCursor": 39,
+        "confirmedEnd": null,
+        "cursor": 39,
+        "events": [
+          {
+            "skip": {
+              "at": 16.804,
+              "tokens": [
+                0,
+                4
+              ]
+            }
+          },
+          {
+            "restart": {
+              "at": 16.8039375,
+              "fromToken": 13,
+              "toToken": 10
+            }
+          },
+          {
+            "skip": {
+              "at": 16.8039375,
+              "tokens": [
+                33,
+                34
+              ]
+            }
+          },
+          {
+            "reachedEnd": {
+              "at": 16.8039375
+            }
+          }
+        ],
+        "extraWords": [],
+        "lastProgressAt": 16.8,
+        "liveCursor": 39,
+        "statuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "substituted": {
+              "heard": "guru"
+            }
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "tokenTimes": [
+          null,
+          null,
+          null,
+          null,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          null,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375,
+          16.8039375
+        ]
+      },
+      "report": {
+        "accuracy": 0.8461538461538461,
+        "duration": 16.8039375,
+        "fillers": {},
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 31680000.00074913,
+        "paragraphs": [
+          {
+            "duration": 6.249999999852207e-05,
+            "errors": 4,
+            "hints": 0,
+            "pace": 12480000.000295112,
+            "paragraph": 0,
+            "restarts": 1
+          },
+          {
+            "duration": 0,
+            "errors": 2,
+            "hints": 0,
+            "paragraph": 1,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 1,
+        "skips": 2,
+        "troubleSpots": [
+          {
+            "hints": 0,
+            "missedWords": 4,
+            "restarts": 0,
+            "score": 12,
+            "sentence": 0
+          },
+          {
+            "hints": 0,
+            "missedWords": 2,
+            "restarts": 0,
+            "score": 6,
+            "sentence": 2
+          },
+          {
+            "hints": 0,
+            "missedWords": 0,
+            "restarts": 1,
+            "score": 2,
+            "sentence": 1
+          }
+        ]
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 1,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 6,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 8,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 9,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 10,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 12,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 12,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 15,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 17,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 28,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 30,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 32,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 36,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 37,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 37,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 38,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 13,
+          "liveCursor": 39,
+          "trackerEvents": [
+            {
+              "skip": {
+                "at": 16.804,
+                "tokens": [
+                  0,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 39,
+          "liveCursor": 39,
+          "trackerEvents": [
+            {
+              "restart": {
+                "at": 16.8039375,
+                "fromToken": 13,
+                "toToken": 10
+              }
+            },
+            {
+              "skip": {
+                "at": 16.8039375,
+                "tokens": [
+                  33,
+                  34
+                ]
+              }
+            },
+            {
+              "reachedEnd": {
+                "at": 16.8039375
+              }
+            }
+          ]
+        }
+      ],
+      "strictness": "verbatim",
+      "timing": "untimed"
+    },
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "confirmedCursor": 39,
+        "confirmedEnd": 13.41,
+        "cursor": 39,
+        "events": [
+          {
+            "skip": {
+              "at": 16.804,
+              "tokens": [
+                0,
+                4
+              ]
+            }
+          },
+          {
+            "reachedEnd": {
+              "at": 16.804
+            }
+          }
+        ],
+        "extraWords": [],
+        "lastProgressAt": 13.92,
+        "liveCursor": 39,
+        "statuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "tokenTimes": [
+          null,
+          null,
+          null,
+          null,
+          0,
+          null,
+          null,
+          0.99,
+          1.26,
+          1.8,
+          2.19,
+          2.55,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          8.1,
+          8.46,
+          8.46,
+          8.46,
+          8.46,
+          8.46,
+          10.14,
+          10.14,
+          10.14,
+          10.14,
+          7.02,
+          11.91,
+          12.42,
+          12.87,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "report": {
+        "accuracy": 0.8974358974358975,
+        "duration": 16.8039375,
+        "fillers": {},
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 163.17016317016316,
+        "paragraphs": [
+          {
+            "duration": 2.55,
+            "errors": 4,
+            "hints": 0,
+            "pace": 305.8823529411765,
+            "paragraph": 0,
+            "restarts": 0
+          },
+          {
+            "duration": 5.85,
+            "errors": 0,
+            "hints": 0,
+            "pace": 225.64102564102566,
+            "paragraph": 1,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 0,
+        "skips": 1,
+        "troubleSpots": [
+          {
+            "hints": 0,
+            "missedWords": 4,
+            "restarts": 0,
+            "score": 12,
+            "sentence": 0
+          }
+        ]
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 30,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 39,
+          "liveCursor": 39,
+          "trackerEvents": [
+            {
+              "skip": {
+                "at": 16.804,
+                "tokens": [
+                  0,
+                  4
+                ]
+              }
+            },
+            {
+              "reachedEnd": {
+                "at": 16.804
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 39,
+          "liveCursor": 39,
+          "trackerEvents": []
+        }
+      ],
+      "strictness": "meaning",
+      "timing": "timed"
+    },
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "confirmedCursor": 39,
+        "confirmedEnd": 16.804,
+        "cursor": 39,
+        "events": [
+          {
+            "skip": {
+              "at": 16.804,
+              "tokens": [
+                0,
+                4
+              ]
+            }
+          },
+          {
+            "reachedEnd": {
+              "at": 16.804
+            }
+          }
+        ],
+        "extraWords": [],
+        "lastProgressAt": 13.92,
+        "liveCursor": 39,
+        "statuses": [
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "skipped": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "tokenTimes": [
+          null,
+          null,
+          null,
+          null,
+          16.804,
+          null,
+          null,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          16.804,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "report": {
+        "accuracy": 0.8974358974358975,
+        "duration": 16.8039375,
+        "fillers": {},
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "paragraphs": [
+          {
+            "duration": 0,
+            "errors": 4,
+            "hints": 0,
+            "paragraph": 0,
+            "restarts": 0
+          },
+          {
+            "duration": 0,
+            "errors": 0,
+            "hints": 0,
+            "paragraph": 1,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 0,
+        "skips": 1,
+        "troubleSpots": [
+          {
+            "hints": 0,
+            "missedWords": 4,
+            "restarts": 0,
+            "score": 12,
+            "sentence": 0
+          }
+        ]
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 0,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 30,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 39,
+          "liveCursor": 39,
+          "trackerEvents": [
+            {
+              "skip": {
+                "at": 16.804,
+                "tokens": [
+                  0,
+                  4
+                ]
+              }
+            },
+            {
+              "reachedEnd": {
+                "at": 16.804
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 39,
+          "cursor": 39,
+          "liveCursor": 39,
+          "trackerEvents": []
+        }
+      ],
+      "strictness": "meaning",
+      "timing": "untimed"
+    }
+  ],
+  "script": "Selamat pagi, para hakim. Hari ini saya ingin bercakap tentang satu masalah yang dihadapi oleh setiap pelajar.\n\nPada tahun dua ribu dua puluh enam, empat puluh dua peratus pelajar berkata bahawa bercakap di khalayak ramai ialah ketakutan terbesar mereka.\n",
+  "spokenText": "Hari ini saya ingin bercakap tentang satu masalah yang, um, satu masalah yang dihadapi oleh setiap pelajar. Pada tahun dua ribu dua puluh enam, empat puluh dua peratus guru berkata bahawa bercakap di khalayak ramai ialah ketakutan terbesar mereka.",
+  "voice": "ms-MY"
+}

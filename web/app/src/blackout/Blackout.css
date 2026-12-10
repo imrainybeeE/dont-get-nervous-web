@@ -1,0 +1,217 @@
+/* Blackout. A theme recolours it by setting any --blackout-* token on :root or an ancestor; the defaults live in theme/tokens.css. The --bo-* names are internal (the line's code reads them for ink, sparks
+   and the flash). */
+.blackout {
+  --bo-void: var(--blackout-void);
+  --bo-word: var(--blackout-word);
+  --bo-word-close: var(--blackout-word-close);
+  --bo-unsure: var(--blackout-unsure);
+  --bo-hot: var(--blackout-hot);
+  --bo-caret: var(--blackout-caret);
+  --bo-hint: var(--blackout-hint);
+  --bo-wrong: var(--blackout-wrong);
+  --bo-wrong-ink: var(--blackout-wrong-ink);
+  --bo-wrong-fill: var(--blackout-wrong-fill);
+  --bo-wrong-edge: var(--blackout-wrong-edge);
+  --bo-wrong-soft: var(--blackout-wrong-soft);
+  --bo-flash-edge: var(--blackout-flash-edge);
+  --bo-flash-glow: var(--blackout-flash-glow);
+  --bo-chrome: var(--blackout-chrome);
+  --bo-chrome-hover: var(--blackout-chrome-hover);
+  --bo-chrome-wash: var(--blackout-chrome-wash);
+  --bo-chrome-press: var(--blackout-chrome-press);
+  --bo-focus: var(--blackout-focus);
+  --space-blackout-line-position: var(--space-blackout-line-top);
+
+  position: fixed; inset: 0;
+  z-index: var(--z-blackout-scene);
+  background: var(--bo-void);
+  color: var(--bo-word);
+  font-family: var(--font-blackout-scene);
+  outline: none;
+  border-radius: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+.blackout *, .blackout *::before, .blackout *::after { box-sizing: border-box; }
+/* Outranks the app's :lang(zh) font rule, which would otherwise swap the line's Latin glyphs and widths in Chinese. */
+.blackout :is(.bo-stage, .bo-stage *, .bo-controls button) { font-family: var(--font-blackout-scene); }
+.blackout.idle { cursor: none; }
+.bo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bo-stage { position: absolute; inset: 0; will-change: transform; }
+/* Sparks add light: a half-faded green streak drawn plainly over a bright word would darken it into a scribble. */
+.bo-sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+.bo-line {
+  position: absolute; left: 0; right: 0;
+  top: var(--space-blackout-line-position);
+  height: calc(var(--text-blackout-line) * 3.4);
+  transform: translateY(-50%);
+  font-size: var(--text-blackout-line);
+  line-height: var(--leading-blackout-line);
+  transition: opacity var(--blackout-fade) ease-out;
+  -webkit-mask-image: var(--blackout-line-mask);
+  mask-image: var(--blackout-line-mask);
+}
+.blackout.is-paused .bo-line { opacity: 0.3; }
+.bo-track {
+  position: absolute; left: 0; top: 50%;
+  margin-top: -0.6em;
+  height: 1.2em;
+  white-space: nowrap;
+  will-change: transform;
+  font-weight: 460;
+  letter-spacing: -0.012em;
+}
+.bo-track.zh { letter-spacing: 0.02em; }
+.bo-w {
+  position: relative;
+  display: inline-block;
+  margin-right: var(--space-blackout-gap);
+  line-height: var(--leading-blackout-word);
+  color: var(--bo-word);
+  transition: opacity var(--blackout-word-fade) var(--blackout-ease-word), color var(--blackout-recolour) ease-out;
+}
+.bo-track.zh .bo-w { margin-right: 0.04em; }
+.bo-w.close { color: var(--bo-word-close); }
+.bo-w.unsure { color: var(--bo-unsure); }
+.bo-w.ahead { opacity: 0.22 !important; }
+.bo-l { display: inline-block; white-space: pre; }
+.bo-w.miss, .bo-w.skip { color: var(--bo-wrong-ink); }
+.bo-w::before {
+  content: "";
+  position: absolute; inset: 0.1em -0.13em 0.04em;
+  border-radius: var(--radius-blackout-highlight);
+  background: var(--bo-wrong-fill);
+  box-shadow: var(--blackout-highlight-edge);
+  opacity: 0;
+  transition: opacity var(--blackout-mark) ease-out;
+  z-index: -1;
+}
+.bo-w.miss::before { opacity: 1; }
+.bo-heard {
+  position: absolute; left: 50%; top: 100%;
+  margin-top: 0.14em;
+  translate: -50% 0;
+  line-height: var(--leading-blackout-heard);
+  font-size: var(--text-blackout-heard); font-weight: 450; letter-spacing: 0.01em;
+  color: var(--bo-wrong-soft);
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+  transition: opacity var(--blackout-mark) ease-out;
+}
+.bo-w:not(.miss) .bo-heard { opacity: 0; }
+.bo-ul {
+  position: absolute; left: 0; right: 0; bottom: 0.08em;
+  height: 0.045em; min-height: 2px;
+  background: var(--bo-wrong);
+  border-radius: var(--radius-blackout-rule);
+  transform-origin: 0 50%;
+  transition: opacity var(--blackout-mark) ease-out;
+}
+.bo-ul.joined { right: calc(var(--space-blackout-gap) * -1); }
+.bo-w:not(.skip) .bo-ul { opacity: 0; }
+.bo-caret {
+  position: absolute; left: 0; top: 0.12em;
+  width: 0.055em; min-width: 3px; height: 1em;
+  border-radius: var(--radius-blackout-caret);
+  background: var(--bo-caret);
+  will-change: transform;
+  transition: opacity var(--blackout-fade) ease-out;
+}
+.bo-caret.quiet { opacity: 0.4; }
+.bo-ghost {
+  position: absolute; left: 0; top: 0;
+  line-height: var(--leading-blackout-word);
+  color: var(--bo-hint);
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+}
+.bo-ghost .bo-rest {
+  display: inline-block; vertical-align: baseline;
+  height: 0.05em; min-height: 2px; margin-left: 0.04em;
+  border-radius: var(--radius-blackout-rule);
+  background: var(--bo-hint);
+}
+.bo-ripple {
+  position: absolute;
+  border-radius: var(--radius-blackout-ripple);
+  box-shadow: var(--blackout-ripple-ring);
+  pointer-events: none;
+  opacity: 0;
+}
+.bo-status-group {
+  position: absolute; left: var(--space-blackout-edge); right: var(--space-blackout-edge); top: calc(var(--space-blackout-line-position) + var(--space-blackout-status-offset));
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-blackout-answer);
+}
+.bo-answer { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-blackout-controls-gap); }
+.bo-status {
+  margin: 0; max-width: var(--blackout-status-measure); text-align: center; text-wrap: balance;
+  font-size: var(--text-blackout-chrome); font-weight: 450; line-height: var(--leading-blackout-chrome); color: var(--bo-chrome);
+}
+.bo-flash {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--blackout-edge-flash);
+}
+.bo-controls {
+  position: absolute; left: 0; right: 0; bottom: max(var(--space-blackout-controls), env(safe-area-inset-bottom));
+  display: flex; justify-content: center; gap: var(--space-blackout-controls-gap);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--blackout-controls-out) ease-out;
+}
+.bo-controls.shown, .bo-controls:focus-within { opacity: 1; pointer-events: auto; transition-duration: var(--blackout-controls-in); }
+:is(.bo-controls, .bo-answer) button {
+  min-height: 44px; min-width: 44px;
+  background: transparent; border: 0; cursor: pointer;
+  color: var(--bo-chrome);
+  font: inherit; font-size: var(--text-blackout-chrome); font-weight: 450;
+  padding: 0 var(--space-blackout-edge); border-radius: var(--radius-blackout-control);
+  transition: color var(--blackout-hover) ease-out, background-color var(--blackout-hover) ease-out;
+}
+:is(.bo-controls, .bo-answer) button:hover { color: var(--bo-chrome-hover); background: var(--bo-chrome-wash); }
+:is(.bo-controls, .bo-answer) button:active { background: var(--bo-chrome-press); }
+:is(.bo-controls, .bo-answer) button:focus-visible { outline: 2px solid var(--bo-focus); outline-offset: 2px; }
+/* The first answer is the one the question offers (Allow, or Try again): it reads first in the dark. */
+.bo-answer button:first-child { color: var(--bo-chrome-hover); background: var(--bo-chrome-wash); }
+
+.blackout .bo-exit {
+  position: absolute;
+  top: calc(var(--space-blackout-edge) + env(safe-area-inset-top));
+  right: calc(var(--space-blackout-edge) + env(safe-area-inset-right));
+  min-width: 44px; min-height: 44px;
+  padding: 0 var(--space-blackout-controls-gap);
+  font-family: var(--font-blackout);
+  font-size: var(--text-blackout-chrome);
+  line-height: var(--leading-blackout-chrome);
+  font-weight: 400;
+  color: var(--blackout-unsure);
+  background: transparent; border: 0;
+  border-radius: var(--radius-blackout-control);
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--blackout-line-in) ease-out;
+}
+.blackout .bo-exit.shown { opacity: 1; pointer-events: auto; }
+.blackout .bo-exit:focus-visible { outline: 2px solid var(--blackout-caret); outline-offset: 2px; }
+html[data-motion="calm"] .blackout .bo-exit { transition-duration: var(--blackout-line-in-calm); }
+@media (prefers-reduced-motion: reduce) {
+  .blackout .bo-exit { transition-duration: var(--blackout-line-in-calm); }
+}
+
+@media (max-width: 600px) {
+  .blackout { --space-blackout-line-position: var(--space-blackout-line-top-narrow); }
+  .bo-line {
+    -webkit-mask-image: var(--blackout-line-mask-narrow);
+    mask-image: var(--blackout-line-mask-narrow);
+  }
+}
+
+/* The light page while Blackout is up: it sinks back a little as the room goes dark. */
+.blackout-recede { transform-origin: 50% 40%; }
+
+/* A question or an error owns the screen: no caret blinking under it. */
+.bo-scene.is-failed .bo-caret { visibility: hidden; }

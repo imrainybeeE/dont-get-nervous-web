@@ -1,0 +1,141 @@
+.gallery {
+  min-height: 100%;
+  padding: var(--space-6);
+  background: var(--desk);
+  color: var(--ink);
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.heading h1 { font-size: var(--text-2xl); line-height: var(--leading-tight); font-weight: var(--weight-strong); letter-spacing: var(--tracking-display); margin: var(--space-1) 0 var(--space-2); }
+.heading p, .columnHead p { margin: 0; color: var(--ink-2); }
+.eyebrow { text-transform: uppercase; font-size: var(--text-note); letter-spacing: .12em; }
+.navigation { display: grid; gap: var(--space-2); font-size: var(--text-xs); color: var(--ink-2); }
+.navigation nav { display: flex; gap: var(--space-2); }
+.navigation a { color: var(--ink); padding: var(--space-2) var(--space-3); border-radius: var(--radius-row); text-decoration: none; }
+.navigation a[aria-current] { background: var(--slab); font-weight: var(--weight-strong); }
+.sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.sheets.single { grid-template-columns: minmax(0, 1fr); }
+.sheet {
+  background: var(--desk);
+  color: var(--ink);
+  border: var(--hairline) solid color-mix(in srgb, var(--ink) 13%, transparent);
+  border-radius: var(--radius-slab);
+  padding: var(--space-4);
+  min-width: 0;
+}
+.sheetHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+.sheetHead h2 { font-size: var(--text-lg); font-weight: var(--weight-strong); margin: 0; }
+.sheetHead span, .legend, .foot { color: var(--ink-2); font-size: var(--text-note); }
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.column { min-width: 0; }
+.columnHead { margin: 0 0 var(--space-3) var(--space-1); }
+.columnHead h3 { font-size: var(--text-sm); font-weight: var(--weight-medium); margin: 0; }
+.columnHead p { font-size: var(--text-note); }
+.surface { position: relative; border-radius: var(--radius-card); overflow: hidden; }
+.desk { background: var(--desk); border: var(--hairline) solid color-mix(in srgb, var(--ink) 9%, transparent); }
+.slab { background: var(--slab); box-shadow: var(--shadow-slab); }
+.script {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: var(--space-3);
+  font-family: var(--font-script);
+  font-size: var(--text-xl);
+  line-height: var(--leading-script);
+  color: var(--ink-2);
+  scrollbar-width: thin;
+}
+.script p { margin: 0 0 var(--space-4); }
+/* Stone-like veins with fine and broad detail at different angles. All colours
+   come from the scheme so both the dark and light backdrop remain legible. */
+.marble {
+  background:
+    repeating-linear-gradient(117deg, transparent 0 12%, color-mix(in srgb, var(--ink) 16%, transparent) 12.5%, transparent 13.1% 24%),
+    repeating-linear-gradient(43deg, transparent 0 9%, color-mix(in srgb, var(--accent) 26%, transparent) 10%, transparent 12% 21%),
+    radial-gradient(ellipse at 5% 16%, color-mix(in srgb, var(--tint-blue-color) 30%, var(--slab)), transparent 60%),
+    radial-gradient(ellipse at 95% 70%, color-mix(in srgb, var(--accent) 25%, var(--desk)), transparent 65%),
+    repeating-linear-gradient(158deg, var(--slab) 0%, var(--desk) 13%, color-mix(in srgb, var(--ink) 12%, var(--desk)) 17%, var(--slab) 25%);
+}
+.samples { position: relative; display: grid; gap: var(--space-4); padding: var(--space-5) var(--space-2); pointer-events: none; }
+.pair { display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
+.pill, .circle {
+  pointer-events: auto;
+  height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+}
+.pill { width: calc(var(--touch) * 2 + var(--space-4)); gap: var(--space-1); padding: 0 var(--space-2); border-radius: var(--radius-glass); }
+.circle { width: var(--touch); border-radius: var(--radius-round); padding: 0; }
+.legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1); margin-top: var(--space-4); }
+.foot { margin-top: var(--space-4); }
+@media (max-width: 1270px) {
+  .sheets { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .gallery { padding: var(--space-3); }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .samples { gap: var(--space-3); }
+}
+
+/* Side-by-side gallery scopes only. A single-scheme capture uses the root's
+   real material tokens and the engine's matching specular map. */
+.sheet[data-glass-scheme="light"] {
+  --tint-light: var(--tint-light-day);
+  --tint-medium: var(--tint-medium-day);
+  --tint-strong: var(--tint-strong-day);
+  --tint-red: var(--tint-red-day);
+  --tint-blue: var(--tint-blue-day);
+  --tint-blue-color: var(--tint-blue-day-color);
+  --gallery-day-top: var(--glass-preview-day-top);
+  --gallery-day-bottom: var(--glass-preview-day-bottom);
+  --gallery-day-lg: var(--glass-preview-day-lg);
+  --gallery-day-sheen: var(--glass-preview-day-sheen);
+  --shadow-gallery-day-rim: var(--shadow-glass-preview-day-rim);
+  --shadow-gallery-day-glass: var(--shadow-glass-preview-day-glass);
+  --shadow-gallery-day-lg: var(--shadow-glass-preview-day-lg);
+  --shadow-gallery-day-slab: var(--shadow-glass-preview-day-slab);
+  color-scheme: light;
+  --glass-top: var(--gallery-day-top);
+  --glass-bottom: var(--gallery-day-bottom);
+  --lg-tint: var(--gallery-day-lg);
+  --glass-rim: var(--shadow-gallery-day-rim);
+  --glass-shadow: var(--shadow-gallery-day-glass);
+  --lg-shadow: var(--shadow-gallery-day-lg);
+  --glass-sheen: var(--gallery-day-sheen);
+  --shadow-slab: var(--shadow-gallery-day-slab);
+}
+.sheet[data-glass-scheme="dark"] {
+  --tint-light: var(--tint-light-night);
+  --tint-medium: var(--tint-medium-night);
+  --tint-strong: var(--tint-strong-night);
+  --tint-red: var(--tint-red-night);
+  --tint-blue: var(--tint-blue-night);
+  --tint-blue-color: var(--tint-blue-night-color);
+  --gallery-night-top: var(--glass-preview-night-top);
+  --gallery-night-bottom: var(--glass-preview-night-bottom);
+  --gallery-night-lg: var(--glass-preview-night-lg);
+  --gallery-night-sheen: var(--glass-preview-night-sheen);
+  --shadow-gallery-night-rim: var(--shadow-glass-preview-night-rim);
+  --shadow-gallery-night-glass: var(--shadow-glass-preview-night-glass);
+  --shadow-gallery-night-lg: var(--shadow-glass-preview-night-lg);
+  --shadow-gallery-night-slab: var(--shadow-glass-preview-night-slab);
+  color-scheme: dark;
+  --glass-top: var(--gallery-night-top);
+  --glass-bottom: var(--gallery-night-bottom);
+  --lg-tint: var(--gallery-night-lg);
+  --glass-rim: var(--shadow-gallery-night-rim);
+  --glass-shadow: var(--shadow-gallery-night-glass);
+  --lg-shadow: var(--shadow-gallery-night-lg);
+  --glass-sheen: var(--gallery-night-sheen);
+  --shadow-slab: var(--shadow-gallery-night-slab);
+}

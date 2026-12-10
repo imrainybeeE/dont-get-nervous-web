@@ -1,0 +1,9238 @@
+{
+  "contentWords": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+  ],
+  "events": [
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Good"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Good"
+        },
+        {
+          "text": "morning"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Good"
+        },
+        {
+          "text": "morning,"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Good"
+        },
+        {
+          "text": "morning,"
+        },
+        {
+          "text": "jud"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Good"
+        },
+        {
+          "text": "morning,"
+        },
+        {
+          "text": "judges"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Good"
+        },
+        {
+          "text": "morning,"
+        },
+        {
+          "text": "judges."
+        }
+      ]
+    },
+    {
+      "at": 1.68,
+      "kind": "final",
+      "words": [
+        {
+          "confidence": 0.998,
+          "end": 0.36,
+          "start": 0.06,
+          "text": "Good"
+        },
+        {
+          "confidence": 0.829,
+          "end": 0.78,
+          "start": 0.36,
+          "text": "morning,"
+        },
+        {
+          "confidence": 0.774,
+          "end": 1.62,
+          "start": 0.78,
+          "text": "judges."
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talk"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "202"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "4"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "was"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "our"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "our"
+        },
+        {
+          "text": "biggest"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "our"
+        },
+        {
+          "text": "biggest"
+        },
+        {
+          "text": "f"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "our"
+        },
+        {
+          "text": "biggest"
+        },
+        {
+          "text": "fear"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "Today"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "want"
+        },
+        {
+          "text": "to"
+        },
+        {
+          "text": "tell"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "problem"
+        },
+        {
+          "text": "every"
+        },
+        {
+          "text": "student"
+        },
+        {
+          "text": "has,"
+        },
+        {
+          "text": "but"
+        },
+        {
+          "text": "nobody"
+        },
+        {
+          "text": "talks"
+        },
+        {
+          "text": "about"
+        },
+        {
+          "text": "into"
+        },
+        {
+          "text": "2026,"
+        },
+        {
+          "text": "42%"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "said"
+        },
+        {
+          "text": "public"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "our"
+        },
+        {
+          "text": "biggest"
+        },
+        {
+          "text": "fear."
+        }
+      ]
+    },
+    {
+      "at": 12.72,
+      "kind": "final",
+      "words": [
+        {
+          "confidence": 0.631,
+          "end": 2.1,
+          "start": 1.8,
+          "text": "Today"
+        },
+        {
+          "confidence": 0.998,
+          "end": 2.46,
+          "start": 2.1,
+          "text": "I"
+        },
+        {
+          "confidence": 0.998,
+          "end": 2.64,
+          "start": 2.46,
+          "text": "want"
+        },
+        {
+          "confidence": 0.999,
+          "end": 2.82,
+          "start": 2.64,
+          "text": "to"
+        },
+        {
+          "confidence": 0.999,
+          "end": 2.94,
+          "start": 2.82,
+          "text": "tell"
+        },
+        {
+          "confidence": 0.999,
+          "end": 3.12,
+          "start": 2.94,
+          "text": "you"
+        },
+        {
+          "confidence": 0.999,
+          "end": 3.3,
+          "start": 3.12,
+          "text": "about"
+        },
+        {
+          "confidence": 0.998,
+          "end": 3.6,
+          "start": 3.3,
+          "text": "a"
+        },
+        {
+          "confidence": 0.999,
+          "end": 3.9,
+          "start": 3.6,
+          "text": "problem"
+        },
+        {
+          "confidence": 0.995,
+          "end": 4.26,
+          "start": 3.9,
+          "text": "every"
+        },
+        {
+          "confidence": 0.997,
+          "end": 4.5,
+          "start": 4.26,
+          "text": "student"
+        },
+        {
+          "confidence": 0.898,
+          "end": 5.28,
+          "start": 4.5,
+          "text": "has,"
+        },
+        {
+          "confidence": 0.811,
+          "end": 5.7,
+          "start": 5.28,
+          "text": "but"
+        },
+        {
+          "confidence": 0.998,
+          "end": 5.88,
+          "start": 5.7,
+          "text": "nobody"
+        },
+        {
+          "confidence": 0.998,
+          "end": 6.48,
+          "start": 5.88,
+          "text": "talks"
+        },
+        {
+          "confidence": 0.519,
+          "end": 6.9,
+          "start": 6.48,
+          "text": "about,"
+        },
+        {
+          "confidence": 0.074,
+          "end": 7.44,
+          "start": 6.9,
+          "text": "in"
+        },
+        {
+          "confidence": 0.765,
+          "end": 9,
+          "start": 7.44,
+          "text": "2026,"
+        },
+        {
+          "confidence": 0.993,
+          "end": 10.14,
+          "start": 9,
+          "text": "42%"
+        },
+        {
+          "confidence": 0.998,
+          "end": 10.44,
+          "start": 10.14,
+          "text": "of"
+        },
+        {
+          "confidence": 0.696,
+          "end": 10.62,
+          "start": 10.44,
+          "text": "a"
+        },
+        {
+          "confidence": 0.994,
+          "end": 10.8,
+          "start": 10.62,
+          "text": "said"
+        },
+        {
+          "confidence": 0.992,
+          "end": 11.1,
+          "start": 10.8,
+          "text": "public"
+        },
+        {
+          "confidence": 0.989,
+          "end": 11.64,
+          "start": 11.1,
+          "text": "speaking"
+        },
+        {
+          "confidence": 0.996,
+          "end": 11.88,
+          "start": 11.64,
+          "text": "was"
+        },
+        {
+          "confidence": 0.997,
+          "end": 12.06,
+          "start": 11.88,
+          "text": "our"
+        },
+        {
+          "confidence": 0.999,
+          "end": 12.18,
+          "start": 12.06,
+          "text": "biggest"
+        },
+        {
+          "confidence": 0.95,
+          "end": 12.66,
+          "start": 12.18,
+          "text": "fear."
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "co"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "list"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        },
+        {
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "re"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "rehe"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "rehear"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "rehearse"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "I"
+        },
+        {
+          "text": "was"
+        },
+        {
+          "text": "one"
+        },
+        {
+          "text": "of"
+        },
+        {
+          "text": "them,"
+        },
+        {
+          "text": "so"
+        },
+        {
+          "text": "I"
+        },
+        {
+          "text": "built"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "coach"
+        },
+        {
+          "text": "that"
+        },
+        {
+          "text": "listens"
+        },
+        {
+          "text": "while"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "rehearse."
+        }
+      ]
+    },
+    {
+      "at": 17.1,
+      "kind": "final",
+      "words": [
+        {
+          "confidence": 0.997,
+          "end": 13.26,
+          "start": 12.96,
+          "text": "I"
+        },
+        {
+          "confidence": 0.999,
+          "end": 13.38,
+          "start": 13.26,
+          "text": "was"
+        },
+        {
+          "confidence": 0.999,
+          "end": 13.56,
+          "start": 13.38,
+          "text": "one"
+        },
+        {
+          "confidence": 0.999,
+          "end": 13.68,
+          "start": 13.56,
+          "text": "of"
+        },
+        {
+          "confidence": 0.727,
+          "end": 14.04,
+          "start": 13.68,
+          "text": "them,"
+        },
+        {
+          "confidence": 0.629,
+          "end": 14.58,
+          "start": 14.04,
+          "text": "so"
+        },
+        {
+          "confidence": 0.998,
+          "end": 14.88,
+          "start": 14.58,
+          "text": "I"
+        },
+        {
+          "confidence": 0.996,
+          "end": 15.06,
+          "start": 14.88,
+          "text": "built"
+        },
+        {
+          "confidence": 0.998,
+          "end": 15.3,
+          "start": 15.06,
+          "text": "a"
+        },
+        {
+          "confidence": 0.999,
+          "end": 15.6,
+          "start": 15.3,
+          "text": "coach"
+        },
+        {
+          "confidence": 0.99,
+          "end": 15.78,
+          "start": 15.6,
+          "text": "that"
+        },
+        {
+          "confidence": 0.999,
+          "end": 16.08,
+          "start": 15.78,
+          "text": "listens"
+        },
+        {
+          "confidence": 0.998,
+          "end": 16.32,
+          "start": 16.08,
+          "text": "while"
+        },
+        {
+          "confidence": 0.999,
+          "end": 16.44,
+          "start": 16.32,
+          "text": "you"
+        },
+        {
+          "confidence": 0.939,
+          "end": 17.04,
+          "start": 16.44,
+          "text": "rehearse."
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follow"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quiet"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "f"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "are"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "speaking"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "from"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "from"
+        },
+        {
+          "text": "mem"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "from"
+        },
+        {
+          "text": "memory"
+        }
+      ]
+    },
+    {
+      "at": 24.5686875,
+      "kind": "volatile",
+      "words": [
+        {
+          "text": "It"
+        },
+        {
+          "text": "follows"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "word"
+        },
+        {
+          "text": "by"
+        },
+        {
+          "text": "word,"
+        },
+        {
+          "text": "and"
+        },
+        {
+          "text": "as"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "learn"
+        },
+        {
+          "text": "each"
+        },
+        {
+          "text": "line,"
+        },
+        {
+          "text": "the"
+        },
+        {
+          "text": "words"
+        },
+        {
+          "text": "quietly"
+        },
+        {
+          "text": "fade"
+        },
+        {
+          "text": "away"
+        },
+        {
+          "text": "until"
+        },
+        {
+          "text": "you"
+        },
+        {
+          "text": "are"
+        },
+        {
+          "text": "speaking"
+        },
+        {
+          "text": "from"
+        },
+        {
+          "text": "memory."
+        }
+      ]
+    },
+    {
+      "at": 24.12,
+      "kind": "final",
+      "words": [
+        {
+          "confidence": 0.857,
+          "end": 17.58,
+          "start": 17.28,
+          "text": "It"
+        },
+        {
+          "confidence": 0.965,
+          "end": 17.94,
+          "start": 17.58,
+          "text": "follows"
+        },
+        {
+          "confidence": 0.99,
+          "end": 18.12,
+          "start": 17.94,
+          "text": "you"
+        },
+        {
+          "confidence": 0.995,
+          "end": 18.36,
+          "start": 18.12,
+          "text": "word"
+        },
+        {
+          "confidence": 0.989,
+          "end": 18.6,
+          "start": 18.36,
+          "text": "by"
+        },
+        {
+          "confidence": 0.682,
+          "end": 19.32,
+          "start": 18.6,
+          "text": "word,"
+        },
+        {
+          "confidence": 0.884,
+          "end": 19.44,
+          "start": 19.32,
+          "text": "and"
+        },
+        {
+          "confidence": 0.998,
+          "end": 19.56,
+          "start": 19.44,
+          "text": "as"
+        },
+        {
+          "confidence": 0.999,
+          "end": 19.68,
+          "start": 19.56,
+          "text": "you"
+        },
+        {
+          "confidence": 1,
+          "end": 19.8,
+          "start": 19.68,
+          "text": "learn"
+        },
+        {
+          "confidence": 1,
+          "end": 20.04,
+          "start": 19.8,
+          "text": "each"
+        },
+        {
+          "confidence": 0.795,
+          "end": 20.46,
+          "start": 20.04,
+          "text": "line,"
+        },
+        {
+          "confidence": 0.736,
+          "end": 21,
+          "start": 20.46,
+          "text": "the"
+        },
+        {
+          "confidence": 0.996,
+          "end": 21.18,
+          "start": 21,
+          "text": "words"
+        },
+        {
+          "confidence": 1,
+          "end": 21.84,
+          "start": 21.18,
+          "text": "quietly"
+        },
+        {
+          "confidence": 1,
+          "end": 22.14,
+          "start": 21.84,
+          "text": "fade"
+        },
+        {
+          "confidence": 0.999,
+          "end": 22.44,
+          "start": 22.14,
+          "text": "away"
+        },
+        {
+          "confidence": 0.996,
+          "end": 22.74,
+          "start": 22.44,
+          "text": "until"
+        },
+        {
+          "confidence": 0.999,
+          "end": 23.1,
+          "start": 22.74,
+          "text": "you"
+        },
+        {
+          "confidence": 0.999,
+          "end": 23.22,
+          "start": 23.1,
+          "text": "are"
+        },
+        {
+          "confidence": 1,
+          "end": 23.34,
+          "start": 23.22,
+          "text": "speaking"
+        },
+        {
+          "confidence": 0.999,
+          "end": 23.64,
+          "start": 23.34,
+          "text": "from"
+        },
+        {
+          "confidence": 0.96,
+          "end": 24.06,
+          "start": 23.64,
+          "text": "memory."
+        }
+      ]
+    },
+    {
+      "at": 24.568625,
+      "kind": "ended"
+    }
+  ],
+  "language": "en",
+  "locale": "en-GB",
+  "runs": [
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "unclear": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "confirmedCursor": 71,
+        "confirmedEnd": 24.06,
+        "cursor": 71,
+        "events": [
+          {
+            "reachedEnd": {
+              "at": 24.12
+            }
+          }
+        ],
+        "extraWords": [],
+        "lastProgressAt": 24.5686875,
+        "liveCursor": 71,
+        "statuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "unclear": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "tokenTimes": [
+          0.06,
+          0.36,
+          0.78,
+          1.8,
+          2.1,
+          2.46,
+          2.64,
+          2.82,
+          2.94,
+          3.12,
+          3.3,
+          3.6,
+          3.9,
+          4.26,
+          4.5,
+          5.28,
+          5.7,
+          5.88,
+          6.48,
+          6.9,
+          7.44,
+          9,
+          9,
+          9,
+          10.14,
+          10.44,
+          10.62,
+          10.8,
+          11.1,
+          11.64,
+          11.88,
+          12.06,
+          12.18,
+          12.96,
+          13.26,
+          13.38,
+          13.56,
+          13.68,
+          14.04,
+          14.58,
+          14.88,
+          15.06,
+          15.3,
+          15.6,
+          15.78,
+          16.08,
+          16.32,
+          16.44,
+          17.28,
+          17.58,
+          17.94,
+          18.12,
+          18.36,
+          18.6,
+          19.32,
+          19.44,
+          19.56,
+          19.68,
+          19.8,
+          20.04,
+          20.46,
+          21,
+          21.18,
+          21.84,
+          22.14,
+          22.44,
+          22.74,
+          23.1,
+          23.22,
+          23.34,
+          23.64
+        ]
+      },
+      "report": {
+        "accuracy": 1,
+        "duration": 24.568625,
+        "fillers": {},
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 180.6615776081425,
+        "paragraphs": [
+          {
+            "duration": 6.420000000000001,
+            "errors": 0,
+            "hints": 0,
+            "pace": 177.5700934579439,
+            "paragraph": 0,
+            "restarts": 0
+          },
+          {
+            "duration": 6.779999999999999,
+            "errors": 0,
+            "hints": 0,
+            "pace": 168.141592920354,
+            "paragraph": 1,
+            "restarts": 0
+          },
+          {
+            "duration": 9.600000000000001,
+            "errors": 0,
+            "hints": 0,
+            "pace": 206.24999999999997,
+            "paragraph": 2,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 0,
+        "skips": 0,
+        "troubleSpots": []
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 1,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 4,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 5,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 6,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 8,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 9,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 10,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 12,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 15,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 15,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 17,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 23,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 23,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 25,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 28,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 30,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 32,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 34,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 36,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 37,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 38,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 38,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 41,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 43,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 43,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 45,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 45,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 46,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 47,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 50,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 50,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 52,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 53,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 54,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 54,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 55,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 56,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 58,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 59,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 60,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 60,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 62,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 64,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 64,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 65,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 66,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 67,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 68,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 69,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 70,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": [
+            {
+              "reachedEnd": {
+                "at": 24.12
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": []
+        }
+      ],
+      "strictness": "verbatim",
+      "timing": "timed"
+    },
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "unclear": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "confirmedCursor": 71,
+        "confirmedEnd": null,
+        "cursor": 71,
+        "events": [
+          {
+            "reachedEnd": {
+              "at": 24.12
+            }
+          }
+        ],
+        "extraWords": [],
+        "lastProgressAt": 24.5686875,
+        "liveCursor": 71,
+        "statuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "unclear": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          }
+        ],
+        "tokenTimes": [
+          1.68,
+          1.68,
+          1.68,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          17.1,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          24.12
+        ]
+      },
+      "report": {
+        "accuracy": 1,
+        "duration": 24.568625,
+        "fillers": {},
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 189.83957219251337,
+        "paragraphs": [
+          {
+            "duration": 11.040000000000001,
+            "errors": 0,
+            "hints": 0,
+            "pace": 103.26086956521738,
+            "paragraph": 0,
+            "restarts": 0
+          },
+          {
+            "duration": 4.380000000000001,
+            "errors": 0,
+            "hints": 0,
+            "pace": 260.2739726027397,
+            "paragraph": 1,
+            "restarts": 0
+          },
+          {
+            "duration": 7.02,
+            "errors": 0,
+            "hints": 0,
+            "pace": 282.05128205128204,
+            "paragraph": 2,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 0,
+        "skips": 0,
+        "troubleSpots": []
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 1,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 4,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 5,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 6,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 8,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 9,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 10,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 12,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 15,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 15,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 17,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 18,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 19,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 23,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 23,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 24,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 25,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 28,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 29,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 30,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 32,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 33,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 34,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 36,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 37,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 38,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 38,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 39,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 41,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 43,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 43,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 45,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 45,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 46,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 47,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 33,
+          "cursor": 33,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 48,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 50,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 50,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 52,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 53,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 54,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 54,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 55,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 56,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 58,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 59,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 60,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 60,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 62,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 64,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 64,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 65,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 66,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 67,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 68,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 69,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 70,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 48,
+          "cursor": 48,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": [
+            {
+              "reachedEnd": {
+                "at": 24.12
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": []
+        }
+      ],
+      "strictness": "verbatim",
+      "timing": "untimed"
+    },
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "confirmedCursor": 71,
+        "confirmedEnd": 22.44,
+        "cursor": 71,
+        "events": [
+          {
+            "reachedEnd": {
+              "at": 24.12
+            }
+          }
+        ],
+        "extraWords": [
+          {
+            "afterToken": 37,
+            "isFiller": true,
+            "word": {
+              "confidence": 0.629,
+              "end": 14.58,
+              "start": 14.04,
+              "text": "so"
+            }
+          }
+        ],
+        "lastProgressAt": 24.5686875,
+        "liveCursor": 71,
+        "statuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "tokenTimes": [
+          0.06,
+          0.36,
+          0.78,
+          1.8,
+          null,
+          2.46,
+          null,
+          2.82,
+          null,
+          null,
+          null,
+          3.6,
+          null,
+          4.26,
+          4.5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          7.44,
+          9,
+          9,
+          9,
+          null,
+          null,
+          10.62,
+          10.8,
+          11.1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          13.38,
+          null,
+          null,
+          null,
+          null,
+          14.88,
+          null,
+          15.3,
+          null,
+          15.78,
+          null,
+          null,
+          null,
+          null,
+          17.58,
+          null,
+          18.12,
+          null,
+          18.6,
+          null,
+          null,
+          null,
+          19.68,
+          null,
+          20.04,
+          null,
+          21,
+          21.18,
+          21.84,
+          22.14,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "report": {
+        "accuracy": 1,
+        "duration": 24.568625,
+        "fillers": {
+          "so": 1
+        },
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 192.93478260869563,
+        "paragraphs": [
+          {
+            "duration": 4.44,
+            "errors": 0,
+            "hints": 0,
+            "pace": 256.7567567567567,
+            "paragraph": 0,
+            "restarts": 0
+          },
+          {
+            "duration": 5.94,
+            "errors": 0,
+            "hints": 0,
+            "pace": 191.91919191919192,
+            "paragraph": 1,
+            "restarts": 0
+          },
+          {
+            "duration": 7.26,
+            "errors": 0,
+            "hints": 0,
+            "pace": 272.72727272727275,
+            "paragraph": 2,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 0,
+        "skips": 0,
+        "troubleSpots": []
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 1,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 5,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 5,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 23,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 28,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 47,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 53,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 53,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 59,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 59,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 62,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 64,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 68,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": [
+            {
+              "reachedEnd": {
+                "at": 24.12
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": []
+        }
+      ],
+      "strictness": "meaning",
+      "timing": "timed"
+    },
+    {
+      "final": {
+        "committedStatuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "confirmedCursor": 71,
+        "confirmedEnd": 24.12,
+        "cursor": 71,
+        "events": [
+          {
+            "reachedEnd": {
+              "at": 24.12
+            }
+          }
+        ],
+        "extraWords": [
+          {
+            "afterToken": 37,
+            "isFiller": true,
+            "word": {
+              "confidence": 0.629,
+              "start": 17.1,
+              "text": "so"
+            }
+          }
+        ],
+        "lastProgressAt": 24.5686875,
+        "liveCursor": 71,
+        "statuses": [
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "correct": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          },
+          {
+            "approximate": {}
+          }
+        ],
+        "tokenTimes": [
+          1.68,
+          1.68,
+          1.68,
+          12.72,
+          null,
+          12.72,
+          null,
+          12.72,
+          null,
+          null,
+          null,
+          12.72,
+          null,
+          12.72,
+          12.72,
+          null,
+          null,
+          null,
+          null,
+          null,
+          12.72,
+          12.72,
+          12.72,
+          12.72,
+          null,
+          null,
+          12.72,
+          12.72,
+          12.72,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          17.1,
+          null,
+          null,
+          null,
+          null,
+          17.1,
+          null,
+          17.1,
+          null,
+          17.1,
+          null,
+          null,
+          null,
+          null,
+          24.12,
+          null,
+          24.12,
+          null,
+          24.12,
+          null,
+          null,
+          null,
+          24.12,
+          null,
+          24.12,
+          null,
+          24.12,
+          24.12,
+          24.12,
+          24.12,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "report": {
+        "accuracy": 1,
+        "duration": 24.568625,
+        "fillers": {
+          "so": 1
+        },
+        "fromMemory": 0,
+        "hintsUsed": 0,
+        "longPauses": [],
+        "pace": 189.83957219251337,
+        "paragraphs": [
+          {
+            "duration": 11.040000000000001,
+            "errors": 0,
+            "hints": 0,
+            "pace": 103.26086956521738,
+            "paragraph": 0,
+            "restarts": 0
+          },
+          {
+            "duration": 4.380000000000001,
+            "errors": 0,
+            "hints": 0,
+            "pace": 260.2739726027397,
+            "paragraph": 1,
+            "restarts": 0
+          },
+          {
+            "duration": 7.02,
+            "errors": 0,
+            "hints": 0,
+            "pace": 282.05128205128204,
+            "paragraph": 2,
+            "restarts": 0
+          }
+        ],
+        "reached": 1,
+        "restarts": 0,
+        "skips": 0,
+        "troubleSpots": []
+      },
+      "steps": [
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 1,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 2,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 0,
+          "cursor": 0,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 3,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 5,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 5,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 7,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 11,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 13,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 14,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 16,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 20,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 21,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 23,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 26,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 27,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 28,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 31,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 3,
+          "cursor": 3,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 35,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 40,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 42,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 44,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 47,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 35,
+          "cursor": 35,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 49,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 51,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 53,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 53,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 57,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 59,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 59,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 61,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 62,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 63,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 64,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 68,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 49,
+          "cursor": 49,
+          "liveCursor": 71,
+          "trackerEvents": []
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": [
+            {
+              "reachedEnd": {
+                "at": 24.12
+              }
+            }
+          ]
+        },
+        {
+          "confirmedCursor": 71,
+          "cursor": 71,
+          "liveCursor": 71,
+          "trackerEvents": []
+        }
+      ],
+      "strictness": "meaning",
+      "timing": "untimed"
+    }
+  ],
+  "script": "# Opening\nGood morning, judges. Today I want to tell you about a problem every student has, but nobody talks about.\n\nIn 2026, forty two percent of us said public speaking was our biggest fear. I was one of them.\n\n# The idea\nSo I built a coach that listens while you rehearse. It follows you word by word, and as you learn each line, the words quietly fade away until you are speaking from memory.\n",
+  "spokenText": "Good morning, judges. Today I want to tell you about a problem every student has, but nobody talks about. In 2026, forty two percent of us said public speaking was our biggest fear. I was one of them. So I built a coach that listens while you rehearse. It follows you word by word, and as you learn each line, the words quietly fade away until you are speaking from memory.",
+  "voice": "en-GB"
+}

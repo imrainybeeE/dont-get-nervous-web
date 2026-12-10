@@ -1,0 +1,8 @@
+/* The fading ladder: each step a line of the student's words, as the slab would show it. */
+.fade-preview { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-row); background: var(--hover); }
+.fade-preview-step { display: grid; gap: var(--space-hairline-2); }
+.fade-preview-when { color: var(--ink-2); font-size: var(--text-note); }
+.fade-preview-line { color: var(--ink); font-family: var(--font-script); line-height: var(--leading-body); }
+.fade-word { white-space: pre; }
+/* As on the slab: the hidden part of a word is a line its own width. */
+.fade-blank { color: transparent; text-decoration: underline var(--ink-3); text-decoration-thickness: var(--word-passed-line); text-underline-offset: var(--word-passed-offset); text-decoration-skip-ink: none; }

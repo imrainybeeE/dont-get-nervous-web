@@ -1,0 +1,15 @@
+.modal-sheet-layer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: clip; }
+.modal-sheet-layer::backdrop { background: transparent; }
+.modal-sheet-dim { position: absolute; inset: 0; background: var(--sheet-dim); }
+.modal-sheet {
+  position: absolute; inset: auto 0 0; width: 100%; max-width: var(--sheet-max-width); max-height: calc(100% - var(--space-sheet-top)); margin-inline: auto;
+  display: flex; flex-direction: column; background: var(--slab); border-top: var(--hairline) solid var(--sheet-edge);
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0; box-shadow: var(--shadow-sheet);
+}
+/* The sheet's surface runs on below the screen, so it never shows a gap while its height glides. */
+.modal-sheet::after { content: ""; position: absolute; inset: 100% 0 auto; height: 100vh; background: var(--slab); pointer-events: none; }
+.modal-sheet-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--sheet-bar); padding: 0 var(--space-3); }
+.modal-sheet-top .glass.round { z-index: var(--z-glass); }
+.modal-sheet-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.modal-sheet-footer { flex: none; border-top: var(--hairline) solid var(--sheet-edge); }
+@media (max-width: 700px) { .modal-sheet { max-height: calc(100% - var(--space-sheet-top-phone)); } }

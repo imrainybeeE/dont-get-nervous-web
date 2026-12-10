@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-scheme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Liquid coach</title>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.documentElement.dataset.scheme = q.get("scheme") === "dark" ? "dark" : "light";
+    if (q.get("stage") === "1") document.documentElement.classList.add("is-stage");
+    if (q.get("size")) document.documentElement.style.setProperty("--stage-size", q.get("size") + "px");
+  </script>
+</head>
+<body>
+  <main class="home" aria-labelledby="home-title">
+    <h1 id="home-title" class="sr-only">Home</h1>
+    <span class="badge">dgn!</span>
+    <button class="account" type="button" aria-label="Account and settings"></button>
+
+    <section class="docs" aria-label="Documents">
+      <button class="card card--new" type="button"><span class="plus" aria-hidden="true"></span><span>New document</span></button>
+      <article class="card">
+        <h2>Why our canteen should go plastic free</h2>
+        <p>Every lunchtime our school throws away more than two hundred plastic cups…</p>
+        <small>61 of 64 words from memory last time</small>
+      </article>
+      <article class="card">
+        <h2>Ucapan hari guru</h2>
+        <p>Guru-guru yang dihormati, terima kasih kerana…</p>
+        <small>3 tabs, Malay</small>
+      </article>
+      <article class="card">
+        <h2>AI in Action pitch</h2>
+        <p>Imagine standing on stage and forgetting your first line…</p>
+        <small>Trouble spot: the second paragraph</small>
+      </article>
+    </section>
+
+    <div class="buddy">
+      <button id="coach" class="coach-liquid" type="button" aria-label="Open coach"></button>
+    </div>
+  </main>
+
+  <section class="work" aria-label="In the workspace">
+    <div class="sheet">
+      <p>Imagine standing on stage and forgetting your first line. Your hands go cold, the judges wait, and the speech you practised for weeks is gone.</p>
+      <p>That is the moment we built this for. You rehearse aloud, the words fade as you learn them, and a coach helps you make the script your own.</p>
+      <button id="fab" class="fab-liquid" type="button" aria-label="Open coach"></button>
+    </div>
+  </section>
+
+  <nav class="dock" aria-label="Prototype controls">
+    <div class="seg" role="group" aria-label="Coach state">
+      <button type="button" data-state="idle" aria-pressed="true">Idle</button>
+      <button type="button" data-state="listening" aria-pressed="false">Listening</button>
+      <button type="button" data-state="thinking" aria-pressed="false">Thinking</button>
+      <button type="button" data-state="speaking" aria-pressed="false">Speaking</button>
+      <button type="button" data-state="error" aria-pressed="false">Error</button>
+    </div>
+    <div class="seg" role="group" aria-label="Moments">
+      <button type="button" data-react="clean">Clean run</button>
+      <button type="button" data-react="stumble">Stumble</button>
+      <button type="button" data-greet>Hello</button>
+    </div>
+    <label class="mic" title="Voice level sent to the coach (demo signal unless you drag it)">
+      <span class="sr-only">Voice level</span>
+      <input id="level" type="range" min="0" max="1" step="0.01" value="0" />
+    </label>
+    <div class="swatches" role="group" aria-label="Colour">
+      <button type="button" style="--c:#3fbf68" data-color="#3fbf68" aria-label="Green" aria-pressed="true"></button>
+      <button type="button" style="--c:#1fb3a3" data-color="#1fb3a3" aria-label="Teal" aria-pressed="false"></button>
+      <button type="button" style="--c:#ff6b8b" data-color="#ff6b8b" aria-label="Rose" aria-pressed="false"></button>
+      <button type="button" style="--c:#f2c43c" data-color="#f2c43c" aria-label="Lemon" aria-pressed="false"></button>
+      <button type="button" style="--c:#6d7cff" data-color="#6d7cff" aria-label="Blue" aria-pressed="false"></button>
+    </div>
+    <button type="button" class="tool" data-scheme-toggle aria-label="Switch light or dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+    </button>
+  </nav>
+  <p class="status" id="status" role="status"></p>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

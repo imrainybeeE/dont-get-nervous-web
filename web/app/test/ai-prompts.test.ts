@@ -1,0 +1,25 @@
+import { expect, test } from "vitest";
+import { CoachPrompt } from "../../src/CoachAgent/index.ts";
+import { JudgePrompt } from "../../src/CoachAgent/Judge.ts";
+import { homeCoachPrompt } from "../src/data/homeCoach.ts";
+
+test("every AI prompt keeps sentence labels for tools and quotes the sentence instead", () => {
+  for (const prompt of [CoachPrompt.system, homeCoachPrompt, JudgePrompt.system]) {
+    expect(prompt).toMatch(/never write them/);
+    expect(prompt).toContain("quoting its first few words");
+  }
+  expect(CoachPrompt.system).not.toContain("Cite S numbers");
+});
+
+test("the workspace coach knows the controls that exist and names no others", () => {
+  for (const control of ["Rehearse (or the R key)", "Blackout (or B)", "More menu (··· at the top)", "Drill a part", "Judge round", "Takes", "Script options", "H shows a hint"]) {
+    expect(CoachPrompt.system).toContain(control);
+  }
+  expect(CoachPrompt.system).toContain("Never mention a button or feature that isn't listed here.");
+  expect(CoachPrompt.system).toContain('"Drill this" button');
+});
+
+test("the judge speaks to the student and credits only what they said", () => {
+  expect(JudgePrompt.system).toContain('Speak to the student as "you"');
+  expect(JudgePrompt.system).toContain("Credit only what the spoken answer contains");
+});

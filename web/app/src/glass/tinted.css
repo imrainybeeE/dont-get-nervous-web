@@ -1,0 +1,46 @@
+/* Set --tint, --tint-strength and --tint-ink together for a new palette.
+   Default: accent medium, validated for Quiet desk. No optical filter or
+   shadow override: the glass engine and existing primitive own those. */
+:is(.glass.glass--tint, .glass:has(> .glass--tint-whole)) {
+  --tint-active: var(--tint-strength, var(--tint-medium));
+  --tint-pigment: var(--tint, var(--accent));
+  --tint-layer: color-mix(in srgb, var(--tint-pigment) var(--tint-active), transparent);
+  --tint-solid: color-mix(in srgb, var(--tint-pigment) var(--tint-active), var(--slab));
+  color: var(--tint-ink, var(--ink));
+  background: var(--tint-solid);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)) {
+    background: linear-gradient(var(--tint-layer), var(--tint-layer)), linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  }
+}
+[data-lg]:is(.glass.glass--tint, .glass:has(> .glass--tint-whole)) {
+  background: linear-gradient(var(--tint-layer), var(--tint-layer)), var(--lg-tint);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled):hover {
+    --tint-active: min(100%, calc(var(--tint-strength, var(--tint-medium)) + var(--tint-hover-step)));
+  }
+}
+:is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled):active {
+  --tint-active: min(100%, calc(var(--tint-strength, var(--tint-medium)) + var(--tint-press-step)));
+}
+/* An inset action shares the surrounding glass's optical surface. A second
+   backdrop filter would filter the bar instead of the scene behind it. */
+.glass.glass--tint.glass--tint-inset {
+  background: var(--tint-layer);
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.glass.glass--tint.glass--tint-inset::after { display: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)), [data-lg]:is(.glass.glass--tint, .glass:has(> .glass--tint-whole)) {
+    /* The base primitive's dense/menu selector has higher specificity. */
+    background: var(--tint-solid) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :is(.glass.glass--tint, .glass:has(> .glass--tint-whole))::after { display: none; }
+}

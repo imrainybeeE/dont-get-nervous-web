@@ -1,0 +1,3 @@
+/* At most --copy-name-lines lines, wrapping between words; CopyName.tsx cuts a longer name at a word. */
+.copy-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--copy-name-lines); min-width: 0; overflow: hidden; overflow-wrap: break-word; }
+.copy-name-tag { white-space: nowrap; }

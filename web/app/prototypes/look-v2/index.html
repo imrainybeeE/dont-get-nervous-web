@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science fair pitch</title>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search), d = document.documentElement, s = p.get("scheme");
+    d.dataset.scheme = s === "dark" || s === "light" ? s : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="css/look.css">
+<link rel="stylesheet" href="css/words.css">
+<link rel="stylesheet" href="css/slab-fallback.css">
+<link rel="stylesheet" href="css/blackout.css">
+<script type="module" src="js/look.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M9.5 5v14"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M14.5 5v14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V20.5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-blackout" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+    <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 18.5V6M6.5 11.5 12 6l5.5 5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 5 5 5M11.5 7.5l5 5M13 6.5l-6 6 4.5 4.5 6-6M9.25 14.75 4 20"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 12h1.5M8 8.5v7M12 5.5v13M16 8.5v7M19.5 10.5v3"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3L9 18l-4 1 1-4z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <!-- The desk: the sidebar lies on it, under the slab's left edge -->
+  <aside class="sidebar" id="sidebar" aria-label="Document">
+    <div class="sb-in">
+      <header class="sb-top" id="sb-top">
+        <a class="logo" id="logo" href="#home" aria-label="don't get nervous! Home"><span aria-hidden="true"><span class="lk">d</span><span class="lx"><i>on’t&nbsp;</i></span><span class="lk">g</span><span class="lx"><i>et&nbsp;</i></span><span class="lk">n</span><span class="lx"><i>ervous</i></span><span class="lk">!</span></span></a>
+        <button class="glass round account" id="account" data-liquid data-liquid-bezel="10" data-liquid-strength="10" data-liquid-frost="2" aria-label="Account and settings" aria-haspopup="menu" aria-expanded="false">AR</button>
+      </header>
+      <p class="doc-name">Science fair pitch</p>
+      <ul class="tabs" id="tabs">
+        <span class="lens glass" aria-hidden="true" data-liquid data-liquid-bezel="10" data-liquid-strength="8" data-liquid-frost="0"></span>
+        <li><button class="tab" data-id="main" title="Main pitch" aria-current="page">Main pitch</button></li>
+        <li><button class="tab" data-id="hook" title="Opening hook">Opening hook</button></li>
+        <li><button class="tab" data-id="qa" title="Q&amp;A answers">Q&amp;A answers</button></li>
+      </ul>
+      <button class="glass round sb-close" id="close-sidebar" data-liquid data-liquid-bezel="10" data-liquid-strength="10" data-liquid-frost="1" aria-label="Back to the script"><svg class="icon"><use href="#i-fwd"/></svg></button>
+      <button class="add-tab" id="add-tab"><svg class="icon"><use href="#i-plus"/></svg>Add tab</button>
+    </div>
+  </aside>
+
+  <!-- The desk again, on the right: the coach, same as the sidebar -->
+  <aside class="coach" id="coach" aria-label="Coach">
+    <div class="co-in">
+      <header class="co-top"><h2>Coach</h2><button class="glass round co-close" id="close-coach" data-liquid data-liquid-bezel="10" data-liquid-strength="10" data-liquid-frost="1" aria-label="Back to the script"><svg class="icon"><use href="#i-back"/></svg></button></header>
+      <div class="thread" id="thread" tabindex="-1" role="log" aria-live="polite" aria-label="Coach conversation">
+        <p class="said-coach">Good start. You said <b>afternoon</b> again where the script says <b>morning</b>.</p>
+        <p class="said-me">I always mix those up when I’m nervous.</p>
+        <p class="said-coach">Picture the clock in the hall at nine. Say the first line three times, then run the whole Opening.</p>
+        <p class="said-me">Okay, going again from the top.</p>
+      </div>
+      <form class="composer glass" id="composer" data-liquid data-liquid-bezel="14" data-liquid-strength="14" data-liquid-frost="3" onsubmit="return false">
+        <input type="text" placeholder="Ask your coach" aria-label="Message your coach">
+        <button class="send" aria-label="Send"><svg class="icon"><use href="#i-up"/></svg></button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- The slab: the one raised object. Drawn in WebGL behind this box. -->
+  <main class="slab" id="slab" data-surface="slab" aria-label="Script">
+    <div class="toolbar glass" id="toolbar" role="toolbar" aria-label="Script actions" data-liquid data-liquid-bezel="14" data-liquid-strength="14" data-liquid-frost="3">
+      <span class="press-lens" aria-hidden="true"></span>
+      <button class="seg" id="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Sidebar" title="Sidebar (⌘\)"><svg class="icon"><use href="#i-side"/></svg></button>
+      <button class="seg wide" id="rehearse" title="Rehearse (R)" aria-label="Rehearse"><span class="swap" aria-hidden="true"><svg class="icon mic"><use href="#i-mic"/></svg><svg class="icon stop"><use href="#i-stop"/></svg></span><span class="swap labels" aria-hidden="true"><span class="start-label">Rehearse</span><span class="stop-label">Stop</span></span></button>
+      <button class="seg" id="blackout" aria-label="Blackout" title="Blackout (B)"><svg class="icon"><use href="#i-blackout"/></svg></button>
+      <button class="seg" id="toggle-coach" aria-controls="coach" aria-expanded="true" aria-label="Coach" title="Coach (⌘J)"><svg class="icon"><use href="#i-coach"/></svg></button>
+      <button class="seg" id="more" aria-label="More" aria-haspopup="menu" aria-expanded="false" title="More"><svg class="icon"><use href="#i-more"/></svg></button>
+    </div>
+    <div class="listening glass" id="listening" role="status" data-liquid data-liquid-bezel="14" data-liquid-strength="14" data-liquid-frost="3" hidden>
+      <span class="rec" aria-hidden="true"></span><span class="ls-word">Listening</span>
+      <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="time" aria-hidden="true">0:00</span>
+    </div>
+    <article class="script" id="script">
+      <div class="col" id="col">
+        <span class="caret" aria-hidden="true"></span>
+        <h3>Opening</h3>
+        <p>Good morning, judges. Today I want to tell you about a problem every student has, but nobody talks about.</p>
+        <p>In 2026, forty two percent of us said public speaking was our biggest fear. I was one of them.</p>
+        <h3>The idea</h3>
+        <p>So I built a coach that listens while you rehearse. It follows you word by word, and as you learn each line, the words quietly fade away until you are speaking from memory.</p>
+        <h3>Why it matters</h3>
+        <p>Nobody should lose a competition because their mind went blank. The coach is patient, it never runs out of time, and it works in English, Malay and Mandarin.</p>
+      </div>
+    </article>
+  </main>
+
+  <div class="menu glass" id="more-menu" role="menu" tabindex="-1" data-liquid data-liquid-bezel="18" data-liquid-strength="14" data-liquid-frost="10" hidden>
+    <button role="menuitem"><svg class="icon"><use href="#i-target"/></svg>Drill a part</button>
+    <button role="menuitem"><svg class="icon"><use href="#i-gavel"/></svg>Judge round</button>
+    <button role="menuitem"><svg class="icon"><use href="#i-wave"/></svg>Takes</button>
+    <button role="menuitem" data-act="rename"><svg class="icon"><use href="#i-pencil"/></svg>Rename tab</button>
+    <button role="menuitem"><svg class="icon"><use href="#i-gear"/></svg>Script options</button>
+  </div>
+  <div class="menu glass" id="account-menu" role="menu" tabindex="-1" data-liquid data-liquid-bezel="18" data-liquid-strength="14" data-liquid-frost="10" hidden>
+    <button role="menuitem">Sign in to sync</button>
+    <button role="menuitem">Settings</button>
+  </div>
+</div>
+<p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+<div class="toast glass" id="toast" role="status" data-liquid data-liquid-bezel="16" data-liquid-strength="16" data-liquid-frost="6" hidden></div>
+</body>
+</html>

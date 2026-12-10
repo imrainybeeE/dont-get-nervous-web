@@ -1,0 +1,6 @@
+.dgn-toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); text-align: start; overflow-wrap: anywhere; }
+.dgn-toggle-track { display: flex; align-items: center; flex: 0 0 auto; width: calc(var(--touch) + var(--space-1)); height: var(--space-5); padding: 2px; border: var(--hairline) solid var(--control-edge); border-radius: var(--radius-control); background: var(--hover); }
+.dgn-toggle-thumb { display: grid; place-items: center; width: var(--icon); height: var(--icon); border-radius: var(--radius-round); background: var(--ink-2); color: var(--accent-ink); }
+.dgn-toggle[aria-checked="true"] .dgn-toggle-track { justify-content: flex-end; background: var(--accent); border-color: var(--accent); }
+.dgn-toggle[aria-checked="true"] .dgn-toggle-thumb { color: var(--accent); background: var(--accent-ink); }
+.dgn-toggle-thumb svg { width: var(--text-note); height: var(--text-note); stroke-width: var(--icon-stroke); }

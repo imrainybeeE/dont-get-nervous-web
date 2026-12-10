@@ -1,0 +1,756 @@
+{
+  "aligned": {
+    "drillPasses": [
+      {
+        "clean": false,
+        "end": 12,
+        "start": 0
+      },
+      {
+        "clean": true,
+        "end": 30,
+        "start": 12
+      }
+    ],
+    "duration": 30,
+    "events": [
+      {
+        "restart": {
+          "at": 2,
+          "fromToken": 5,
+          "toToken": 1
+        }
+      },
+      {
+        "skip": {
+          "at": 4,
+          "tokens": [
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "reachedEnd": {
+          "at": 30
+        }
+      }
+    ],
+    "extraWords": [],
+    "heardWords": [],
+    "hints": [
+      {
+        "at": 1,
+        "level": 2,
+        "manual": true,
+        "tokenIndex": 1
+      }
+    ],
+    "id": "00000000-0000-0000-0000-000000000001",
+    "mode": {
+      "drill": {
+        "cleanPassesNeeded": 2,
+        "tokens": [
+          0,
+          38
+        ]
+      }
+    },
+    "outcomes": [
+      "clean",
+      "hintedFull",
+      "hintedFull",
+      "clean",
+      "clean",
+      "missed",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "missed",
+      "clean",
+      "clean"
+    ],
+    "revision": "a2cb652f985ea814f04d0e4f",
+    "scriptID": "00000000-0000-0000-0000-000000000002",
+    "startedAt": 818582400.125,
+    "statuses": [
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "skipped": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "skipped": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      }
+    ],
+    "tokenTexts": [
+      "各位",
+      "评",
+      "委",
+      "好",
+      "今天",
+      "我想",
+      "谈",
+      "谈",
+      "一个",
+      "每",
+      "个",
+      "学生",
+      "都有",
+      "但",
+      "没有",
+      "人",
+      "谈论",
+      "的",
+      "问题",
+      "在",
+      "二",
+      "〇",
+      "二",
+      "六年",
+      "百分",
+      "之",
+      "四",
+      "十二",
+      "的",
+      "同学",
+      "说",
+      "公开",
+      "演讲",
+      "是",
+      "他们",
+      "最大",
+      "的",
+      "恐惧"
+    ],
+    "tokenTimes": [
+      0,
+      0.5,
+      0.5,
+      1,
+      1.5,
+      null,
+      3,
+      3,
+      3.5,
+      4.5,
+      4.5,
+      5,
+      5.5,
+      6.5,
+      7,
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11,
+      11,
+      12,
+      12,
+      12,
+      12,
+      12.5,
+      13,
+      13.5,
+      14,
+      14.5,
+      15,
+      15.5,
+      null,
+      17,
+      17.5
+    ],
+    "visibility": [
+      "hidden",
+      "shown",
+      "shown",
+      "hidden",
+      "hidden",
+      "shown",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "shown",
+      "hidden",
+      "hidden"
+    ]
+  },
+  "body": "各位评委好。今天我想谈谈一个每个学生都有，但没有人谈论的问题。\n\n在二〇二六年，百分之四十二的同学说，公开演讲是他们最大的恐惧。\n",
+  "report": {
+    "accuracy": 0.9473684210526315,
+    "duration": 30,
+    "fillers": {},
+    "fromMemory": 0.8947368421052632,
+    "hintsUsed": 1,
+    "longPauses": [],
+    "pace": 178.28571428571428,
+    "paragraphs": [
+      {
+        "duration": 9,
+        "errors": 1,
+        "hints": 1,
+        "pace": 173.33333333333334,
+        "paragraph": 0,
+        "restarts": 1
+      },
+      {
+        "duration": 8,
+        "errors": 1,
+        "hints": 0,
+        "pace": 195,
+        "paragraph": 1,
+        "restarts": 0
+      }
+    ],
+    "reached": 1,
+    "restarts": 1,
+    "skips": 1,
+    "troubleSpots": [
+      {
+        "hints": 1,
+        "missedWords": 0,
+        "restarts": 1,
+        "score": 4,
+        "sentence": 0
+      },
+      {
+        "hints": 0,
+        "missedWords": 1,
+        "restarts": 0,
+        "score": 3,
+        "sentence": 1
+      },
+      {
+        "hints": 0,
+        "missedWords": 1,
+        "restarts": 0,
+        "score": 3,
+        "sentence": 2
+      }
+    ]
+  },
+  "take": {
+    "drillPasses": [
+      {
+        "clean": false,
+        "end": 12,
+        "start": 0
+      },
+      {
+        "clean": true,
+        "end": 30,
+        "start": 12
+      }
+    ],
+    "duration": 30,
+    "events": [
+      {
+        "restart": {
+          "at": 2,
+          "fromToken": 5,
+          "toToken": 1
+        }
+      },
+      {
+        "skip": {
+          "at": 4,
+          "tokens": [
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "reachedEnd": {
+          "at": 30
+        }
+      }
+    ],
+    "extraWords": [],
+    "heardWords": [],
+    "hints": [
+      {
+        "at": 1,
+        "level": 2,
+        "manual": true,
+        "tokenIndex": 1
+      }
+    ],
+    "id": "00000000-0000-0000-0000-000000000001",
+    "mode": {
+      "drill": {
+        "cleanPassesNeeded": 2,
+        "tokens": [
+          0,
+          36
+        ]
+      }
+    },
+    "outcomes": [
+      "clean",
+      "hintedFull",
+      "clean",
+      "clean",
+      "clean",
+      "missed",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "clean",
+      "missed",
+      "clean",
+      "clean"
+    ],
+    "revision": "a2cb652f985ea814f04d0e4f",
+    "scriptID": "00000000-0000-0000-0000-000000000002",
+    "startedAt": 818582400.125,
+    "statuses": [
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "skipped": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "skipped": {}
+      },
+      {
+        "correct": {}
+      },
+      {
+        "correct": {}
+      }
+    ],
+    "tokenTexts": [
+      "各位",
+      "评委",
+      "好",
+      "今天",
+      "我",
+      "想",
+      "谈谈",
+      "一",
+      "个",
+      "每个",
+      "学生",
+      "都",
+      "有",
+      "但",
+      "没有",
+      "人",
+      "谈论",
+      "的",
+      "问题",
+      "在",
+      "二",
+      "〇",
+      "二六",
+      "年",
+      "百分之四十二",
+      "的",
+      "同学",
+      "说",
+      "公开",
+      "演讲",
+      "是",
+      "他们",
+      "最",
+      "大",
+      "的",
+      "恐惧"
+    ],
+    "tokenTimes": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      null,
+      3,
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      6.5,
+      7,
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11,
+      11.5,
+      12,
+      12.5,
+      13,
+      13.5,
+      14,
+      14.5,
+      15,
+      15.5,
+      16,
+      null,
+      17,
+      17.5
+    ],
+    "visibility": [
+      "hidden",
+      "shown",
+      "hidden",
+      "hidden",
+      "hidden",
+      "shown",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "hidden",
+      "shown",
+      "hidden",
+      "hidden"
+    ]
+  },
+  "webWords": [
+    "各位",
+    "评",
+    "委",
+    "好",
+    "今天",
+    "我想",
+    "谈",
+    "谈",
+    "一个",
+    "每",
+    "个",
+    "学生",
+    "都有",
+    "但",
+    "没有",
+    "人",
+    "谈论",
+    "的",
+    "问题",
+    "在",
+    "二",
+    "〇",
+    "二",
+    "六年",
+    "百分",
+    "之",
+    "四",
+    "十二",
+    "的",
+    "同学",
+    "说",
+    "公开",
+    "演讲",
+    "是",
+    "他们",
+    "最大",
+    "的",
+    "恐惧"
+  ]
+}

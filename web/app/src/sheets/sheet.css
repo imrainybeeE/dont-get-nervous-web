@@ -1,0 +1,170 @@
+/* Same material and motion as the take report (report/report.css). */
+.slab-sheet {
+  position: absolute;
+  /* Over the slab's visible face: on a phone, or with a panel closed, the slab runs past the screen's edges. */
+  inset: var(--space-report-top) var(--space-face-r, 0) 0 var(--space-face-l, 0);
+  z-index: var(--z-report);
+  display: flex;
+  flex-direction: column;
+  background: var(--slab);
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  border-top: var(--hairline) solid var(--report-edge);
+  box-shadow: var(--shadow-report);
+  overflow: hidden;
+  color: var(--ink);
+}
+.slab-sheet[hidden] { display: none; }
+.slab-sheet-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--report-bar);
+  padding: 0 var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+.slab-sheet-top > div { display: flex; align-items: baseline; gap: var(--space-2); }
+/* The sheet's name ranks above its section headings. */
+.slab-sheet-top strong { color: var(--ink); font-size: var(--text-md); font-weight: var(--weight-strong); }
+.slab-sheet-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.slab-sheet-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-report-gap);
+  max-width: var(--report-measure);
+  margin: 0 auto;
+  padding: 0 var(--space-6) var(--space-report-gap);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.slab-sheet-content :is(p, h1, h2, h3, ul, ol, dl, dd) { margin: 0; }
+.slab-sheet-content h1 { color: var(--ink); font-size: var(--text-report-headline); font-weight: var(--weight-strong); line-height: var(--leading-report-headline); }
+.slab-sheet-content h2 { color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-strong); margin-bottom: var(--space-3); }
+.slab-sheet-content section > p + p { margin-top: var(--space-2); }
+.sheet-muted { color: var(--ink-3); }
+.sheet-small { font-size: var(--text-xs); color: var(--ink-2); }
+.sheet-rows { display: flex; flex-direction: column; list-style: none; padding: 0; }
+.sheet-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-row-y) var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+  box-sizing: content-box;
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  text-align: start;
+  color: var(--ink);
+  font: inherit;
+}
+.sheet-row[aria-pressed="true"], .sheet-row[aria-current="true"] { background: var(--hover); }
+.sheet-row > span:last-child { color: var(--ink-2); font-size: var(--text-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sheet-row-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) { button.sheet-row:not(:disabled):hover { background: var(--hover); } }
+.sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.slab-sheet .sheet-primary { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); }
+/* The main action sits at the end of the footer even when it is alone there. */
+.slab-sheet-footer :is(.sheet-primary, .sheet-end) { margin-inline-start: auto; }
+.sheet-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.sheet-error p:first-child { color: var(--ink); }
+.sheet-fields { display: flex; flex-direction: column; gap: var(--space-4); }
+/* A switch row lines up with the column's other fields, its switch at the right edge. */
+.sheet-fields .dgn-toggle { padding-inline: 0; width: 100%; }
+@media (max-width: 700px) {
+  .slab-sheet { top: var(--space-5); }
+  .slab-sheet-top { padding: 0 var(--space-4); }
+  .slab-sheet-content { padding: 0 var(--space-4) var(--space-6); }
+}
+.slab-sheet-footer { flex: none; border-top: var(--hairline) solid var(--report-edge); background: var(--slab); }
+.slab-sheet-footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5);
+  max-width: var(--report-measure); margin: 0 auto;
+  /* The slab runs --space-slab-overhang past the bottom of the window (primitives.css); keep the action above it. */
+  padding: var(--space-3) var(--space-6) calc(var(--space-3) + var(--space-slab-overhang));
+}
+.sheet-passes { display: flex; align-items: center; gap: var(--space-3); }
+.sheet-passes legend { float: inline-start; margin: 0; font-size: var(--text-xs); color: var(--ink-2); font-weight: var(--weight-regular); }
+.sheet-row-mark { flex: none; display: inline-flex; width: var(--space-4); color: var(--accent); visibility: hidden; align-self: center; }
+.sheet-row-mark .icon { width: var(--space-4); height: var(--space-4); }
+.sheet-row[aria-pressed="true"] .sheet-row-mark { visibility: visible; }
+.sheet-row-lead { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
+.sheet-row > span.sheet-trouble { color: var(--wrong); }
+@media (max-width: 700px) {
+  .slab-sheet-footer > div { padding: var(--space-3) var(--space-4) calc(var(--space-3) + var(--space-slab-overhang)); }
+}
+.sheet-footer-problem { flex-basis: 100%; margin: 0; color: var(--ink); font-size: var(--text-xs); }
+
+/* Judge round: the buddy's face, the question, the answer as it is heard, then the verdict */
+.judge-stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; padding-top: var(--space-2); }
+/* The judge's sheet is as tall as what it shows, up to the other sheets' height, so a tall screen has no empty band. */
+.slab-sheet:has(.judge-stage) { top: auto; max-height: calc(100% - var(--space-report-top)); }
+.slab-sheet:has(.judge-stage) .slab-sheet-scroll { flex: 0 1 auto; }
+@media (max-width: 700px) { .slab-sheet:has(.judge-stage) { max-height: calc(100% - var(--space-5)); } }
+.judge-face-large { display: block; width: var(--home-buddy-small); height: var(--home-buddy-small); }
+@media (min-width: 768px) and (min-height: 1100px) { .judge-face-large { width: var(--home-buddy-large); height: var(--home-buddy-large); } }
+/* The jelly sags and casts a soft shadow below its box (most in its error pose); keep the text clear of it. */
+.judge-face-box { padding-bottom: var(--space-6); }
+.judge-stage .sheet-error { align-items: center; padding: 0; border: 0; text-align: center; }
+/* Centred, the warning sign sits above the message instead of in a gutter beside its first line. */
+.judge-stage .sheet-error::before { position: static; flex: none; }
+.slab-sheet-content .judge-question { max-width: 32ch; font-size: var(--text-report-headline); line-height: var(--leading-report-headline); text-wrap: balance; }
+.judge-answer-box { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-2); text-align: start; }
+.judge-label { color: var(--ink-2); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+.slab-sheet-content .judge-answer { max-width: none; padding: var(--space-3) var(--space-4); border-radius: var(--radius-row); background: var(--hover); color: var(--ink); line-height: var(--leading-body); }
+.judge-answer-empty { color: var(--ink-3); }
+.judge-feedback { display: flex; flex-direction: column; gap: var(--space-4); }
+.judge-feedback h3 { margin: 0 0 var(--space-1); color: var(--ink); font-size: var(--text-xs); font-weight: var(--weight-strong); }
+.judge-feedback p { color: var(--ink); line-height: var(--leading-body); }
+.judge-feedback div > :is(ul, ol):not(.sheet-rows), .judge-past-body :is(ul, ol) { padding-inline-start: var(--space-5); }
+:is(.judge-feedback, .judge-past-body) blockquote { margin: 0; padding-inline-start: var(--space-4); color: var(--ink-2); }
+.judge-feedback div > :is(p, ul, ol) + :is(p, ul, ol), .judge-past-body div > :is(p, ul, ol) + :is(p, ul, ol) { margin-top: var(--space-2); }
+/* The verdict card: its tint and mark say how the answer landed before a word is read. */
+.judge-card { padding: var(--space-5); border-radius: var(--radius-card); background: var(--judge-card); }
+.judge-card[data-verdict="strong"] { --judge-card: var(--accent-soft); --judge-mark: var(--accent); }
+.judge-card[data-verdict="partial"] { --judge-card: var(--hover); --judge-mark: var(--ink-2); }
+.judge-card[data-verdict="missing"] { --judge-card: var(--wrong-wash); --judge-mark: var(--wrong); }
+.slab-sheet-content .judge-verdict { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--ink); font-size: var(--text-report-headline); line-height: var(--leading-report-headline); }
+.judge-mark { display: grid; place-items: center; flex: none; width: var(--touch); height: var(--touch); border-radius: var(--radius-round); background: var(--slab); color: var(--judge-mark); }
+.judge-mark .icon { width: var(--space-5); height: var(--space-5); }
+.judge-card-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--judge-column-min), 1fr)); gap: var(--space-4) var(--space-5); }
+.judge-quotes { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.judge-quote { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-row); background: var(--slab); color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.judge-quote-text { flex: 1; min-width: 0; font-family: var(--font-script); line-height: var(--leading-body); }
+.judge-quote-text::before { content: "“"; }
+.judge-quote-text::after { content: "”"; }
+.judge-quote-show { flex: none; color: var(--accent); font-size: var(--text-xs); font-weight: var(--weight-medium); }
+@media (hover: hover) and (pointer: fine) { .judge-quote:hover { background: color-mix(in srgb, var(--slab) 80%, var(--ink) 4%); } }
+.judge-dot { display: inline-block; width: var(--space-2); height: var(--space-2); margin-inline-end: var(--space-2); border-radius: var(--radius-round); background: var(--ink-3); vertical-align: middle; }
+.judge-dot[data-verdict="strong"] { background: var(--accent); }
+.judge-dot[data-verdict="missing"] { background: var(--wrong); }
+.judge-past summary { list-style: none; cursor: pointer; }
+.judge-past summary::-webkit-details-marker { display: none; }
+.judge-past[open] summary { background: var(--hover); }
+.judge-past-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0 var(--space-3); color: var(--ink); }
+.judge-past-body .sheet-small { display: block; }
+.judge-toughness { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: var(--judge-toughness-max); margin-top: var(--space-4); text-align: start; }
+
+/* Takes: the timeline above the list. Each bar is a take, as tall as it was accurate; its solid part came from memory. */
+.takes-timeline { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.takes-bars { display: flex; align-items: flex-end; gap: var(--space-takes-bar-gap); height: var(--takes-chart-height); overflow-x: auto; }
+.takes-bar { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); flex: 1 1 0; min-width: var(--takes-bar-min); max-width: var(--takes-bar-max); height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.takes-bar-track { position: relative; flex: 1; border-radius: var(--radius-small); background: var(--hover); overflow: hidden; }
+.takes-bar-accurate, .takes-bar-memory { position: absolute; inset: auto 0 0; height: calc(var(--takes-share) * 100%); }
+.takes-bar-accurate { background: var(--accent-soft); }
+.takes-bar-memory { background: var(--accent); }
+.takes-bar[data-kind="drill"] .takes-bar-track { outline: var(--hairline) dashed var(--ink-3); outline-offset: calc(-1 * var(--hairline)); }
+.takes-bar-number { color: var(--ink-3); font-size: var(--text-note); text-align: center; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .takes-bar:hover .takes-bar-track { outline: var(--focus-width) solid var(--accent); outline-offset: calc(-1 * var(--focus-width)); } }
+.takes-key { display: flex; gap: var(--space-4); margin: 0; color: var(--ink-2); font-size: var(--text-note); }
+.takes-key span::before { content: ""; display: inline-block; width: var(--space-2); height: var(--space-2); margin-inline-end: var(--space-1); border-radius: var(--radius-meter); vertical-align: baseline; }
+.takes-key-accurate::before { background: var(--accent-soft); }
+.takes-key-memory::before { background: var(--accent); }
+/* On a phone a take's figures go under its name, so neither is squeezed into a column. */
+@media (max-width: 700px) {
+  .sheet-row.takes-row { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .sheet-row.takes-row > span:last-child { white-space: normal; }
+}

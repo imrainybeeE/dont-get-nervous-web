@@ -1,0 +1,97 @@
+.liquid {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+}
+.liquid--interactive {
+  z-index: var(--z-row);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.liquid--interactive:active { cursor: grabbing; }
+.liquid--interactive:focus-visible { outline: none; }
+/* The ring sits above the canvas: the liquid's soft shadow would otherwise paint over an outline. */
+.liquid--interactive:focus-visible::after {
+  content: "";
+  position: absolute;
+  z-index: var(--z-row);
+  inset: 0;
+  border-radius: var(--radius-round);
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+  pointer-events: none;
+}
+.liquid__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% * var(--liquid-overflow, 3));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.liquid__canvas { display: block; width: 100%; height: 100%; }
+.liquid__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Without WebGL: a drawn drop near the live liquid's colour (the accent lifted in light, deepened in dark), posed per
+   state, never animated. */
+.liquid__fallback { display: none; }
+.liquid--fallback .liquid__stage { display: none; }
+.liquid--fallback .liquid__fallback {
+  --c: color-mix(in oklab, var(--accent) 62%, var(--blackout-word));
+  position: absolute;
+  inset: 10%;
+  display: block;
+  border-radius: var(--radius-round);
+  background:
+    radial-gradient(38% 26% at 34% 22%, color-mix(in oklab, var(--blackout-word) 85%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 50% 88%, color-mix(in oklab, var(--c), var(--blackout-word) 45%), transparent 70%),
+    radial-gradient(90% 90% at 45% 40%, color-mix(in oklab, var(--c), var(--blackout-word) 12%), var(--c) 45%, color-mix(in oklab, var(--c), var(--blackout-void) 35%));
+}
+:root[data-scheme="dark"] .liquid--fallback .liquid__fallback { --c: color-mix(in oklab, var(--accent) 72%, var(--blackout-void)); }
+.liquid__eye {
+  position: absolute;
+  top: 38%;
+  width: 11%;
+  height: 16%;
+  border-radius: var(--radius-round);
+  background: radial-gradient(circle at 35% 30%, var(--blackout-word) 0 16%, var(--blackout-void) 20%);
+}
+.liquid__eye:first-child { left: 30%; }
+.liquid__eye:last-child { right: 30%; }
+.liquid--fallback[data-state="listening"]:not([data-reaction]) .liquid__fallback { inset: 6% 10% 10%; }
+:is(.liquid--fallback[data-state="listening"]:not([data-reaction]), .liquid--fallback[data-reaction="happy"]) .liquid__eye { transform: scale(1.15); }
+.liquid--fallback[data-state="thinking"]:not([data-reaction]) .liquid__fallback { transform: rotate(-8deg); }
+.liquid--fallback[data-state="thinking"]:not([data-reaction]) .liquid__eye { transform: translate(40%, -35%); }
+.liquid--fallback[data-state="thinking"]:not([data-reaction]) .liquid__eye:first-child { height: 9%; }
+:is(.liquid--fallback[data-state="speaking"]:not([data-reaction]), .liquid--fallback[data-reaction="happy"]) .liquid__fallback { inset: 14% 6% 8%; }
+:is(.liquid--fallback[data-state="speaking"]:not([data-reaction]), .liquid--fallback[data-reaction]) .liquid__fallback::after {
+  content: "";
+  position: absolute;
+  top: 58%;
+  left: 40%;
+  width: 20%;
+  height: 9%;
+  border-radius: 0 0 var(--radius-round) var(--radius-round);
+  background: var(--blackout-void);
+}
+/* A calm, smaller smile with the normal round body and open eyes for a stumble. */
+.liquid--fallback[data-reaction="gentle"] .liquid__fallback::after { transform: scale(.7); }
+.liquid--fallback[data-state="error"]:not([data-reaction]) .liquid__fallback { inset: 22% 6% 10%; filter: saturate(0.6); }
+.liquid--fallback[data-state="error"]:not([data-reaction]) .liquid__eye { top: 44%; height: 9%; }

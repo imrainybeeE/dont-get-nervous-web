@@ -1,0 +1,128 @@
+.report-sheet {
+  position: absolute;
+  /* Over the slab's visible face: on a phone, or with a panel closed, the slab runs past the screen's edges. */
+  inset: var(--space-report-top) var(--space-face-r, 0) 0 var(--space-face-l, 0);
+  z-index: var(--z-report);
+  display: flex;
+  flex-direction: column;
+  background: var(--slab);
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  border-top: var(--hairline) solid var(--report-edge);
+  box-shadow: var(--shadow-report);
+  overflow: hidden;
+  color: var(--ink);
+}
+.report-sheet[hidden] { display: none; }
+.report-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--report-bar);
+  padding: 0 var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+.report-top > div { display: flex; align-items: baseline; gap: var(--space-2); }
+/* Named like the other sheets: the take ranks above the report's section headings. */
+.report-top strong { color: var(--ink); font-size: var(--text-md); font-weight: var(--weight-strong); }
+.report-sheet .report-muted { color: var(--ink-3); }
+/* Text scrolled under the bar fades out instead of being cut mid-line; at rest the fade covers only the top padding. */
+.report-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: var(--mask-report-edge); mask-image: var(--mask-report-edge); }
+.report-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-report-gap);
+  max-width: var(--report-measure);
+  margin: 0 auto;
+  padding: var(--space-report-fade) var(--space-6) var(--space-report-gap);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.report-content p, .report-content h1, .report-content h2, .report-content h3, .report-content dl, .report-content dd { margin: 0; }
+.report-content h1 { color: var(--ink); font-size: var(--text-report-headline); font-weight: var(--weight-strong); line-height: var(--leading-report-headline); margin-bottom: var(--space-2); }
+.report-content h2 { color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-strong); margin-bottom: var(--space-3); }
+.report-content h3 { color: var(--ink); font-size: var(--text-xs); font-weight: var(--weight-strong); margin-bottom: var(--space-2); }
+.report-numbers { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--space-4); }
+.report-numbers dt, .report-small { font-size: var(--text-xs); color: var(--ink-2); }
+.report-numbers dd { font-size: var(--text-report-value); font-weight: var(--weight-strong); color: var(--ink); font-variant-numeric: tabular-nums; }
+.report-numbers dd.report-small { font-size: var(--text-xs); color: var(--ink-2); font-weight: var(--weight-regular); }
+.report-content .report-counts, .report-content .report-muted { margin-top: var(--space-3); }
+.report-rows { display: flex; flex-direction: column; }
+.report-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  text-align: start;
+  color: var(--ink);
+}
+.report-sentence { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--text-sm); }
+@media (hover: hover) and (pointer: fine) { button.report-row:not(:disabled):hover { background: var(--hover); } }
+.report-playback { display: flex; align-items: center; gap: var(--space-3); height: var(--report-bar); padding: 0 var(--space-3); border-radius: var(--radius-glass); }
+.report-playback .glass.round.report-play { width: var(--touch); height: var(--touch); flex: none; }
+.report-time { font-size: var(--text-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.report-seek { flex: 1; min-width: 0; }
+.report-seek .dgn-slider-heading { position: absolute; width: var(--hairline); height: var(--hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.report-words { margin-top: var(--space-3); font-size: var(--text-report-word); line-height: var(--leading-report-word); color: var(--ink); }
+.report-content .report-words p { margin-bottom: var(--space-3); white-space: pre-wrap; }
+.report-content .report-words h3 { margin-top: var(--space-4); color: var(--ink-2); }
+.report-words > div:first-child h3 { margin-top: 0; }
+.report-words button { display: inline; border: 0; padding: 0; color: inherit; font: inherit; background: transparent; border-radius: var(--radius-report-word); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .report-words button:hover { background: var(--hover); } }
+.report-words .report-word-current { text-decoration: underline var(--focus-width) var(--live); text-underline-offset: 0.18em; }
+/* How each word went. The key draws its labels the same way, so it needs no swatches. */
+.report-kind-memory, .report-kind-hinted, .report-kind-missed {
+  padding: var(--space-report-word);
+  border-radius: var(--radius-report-word);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.report-kind-memory { background: var(--accent-soft); }
+.report-kind-hinted { background: var(--report-hinted); }
+.report-kind-missed { background: var(--wrong-wash); color: var(--wrong); }
+.report-kind-unheard { color: var(--report-unheard); }
+.report-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); color: var(--ink); }
+.report-content .report-key { margin-bottom: var(--space-3); }
+.report-hidden { position: absolute; width: var(--hairline); height: var(--hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.report-chart-measure { margin: 0; color: var(--ink-2); font-size: var(--text-note); }
+.report-chart { display: flex; gap: var(--space-3); height: var(--report-chart-height); padding-top: var(--space-2); font-size: var(--text-note); color: var(--ink-3); }
+.report-axis { position: relative; display: flex; flex-direction: column; justify-content: space-between; text-align: end; height: calc(100% - var(--space-5)); }
+.report-axis span { line-height: var(--leading-tight); }
+.report-plot { position: relative; flex: 1; min-width: 0; height: calc(100% - var(--space-5)); }
+.report-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.report-guide { stroke: var(--report-guide); stroke-width: var(--hairline); }
+.report-trend-line { stroke: var(--accent); stroke-width: var(--focus-width); stroke-linejoin: round; stroke-linecap: round; }
+.report-last-point { position: absolute; right: 0; width: var(--space-1); height: var(--space-1); border-radius: var(--radius-round); background: var(--accent); transform: translate(50%, -50%); }
+.report-dates { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: space-between; padding-top: var(--space-2); }
+.report-persistent { margin-top: var(--space-4); }
+.report-footer { flex: none; border-top: var(--hairline) solid var(--report-edge); background: var(--slab); }
+.report-footer > div {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5);
+  max-width: var(--report-measure); margin: 0 auto;
+  /* The slab runs --space-slab-overhang past the bottom of the window (primitives.css); keep the actions above it. */
+  padding: var(--space-3) var(--space-6) calc(var(--space-3) + var(--space-slab-overhang));
+}
+.report-sheet .report-rehearse { --tint: var(--accent); --tint-strength: var(--tint-light); --tint-ink: var(--ink); }
+.report-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.report-demo-slab { position: relative; height: 100%; overflow: hidden; background: var(--slab); box-shadow: var(--shadow-slab); }
+.report-demo-script { margin: 0 auto; max-width: var(--report-measure); padding: var(--space-5) var(--space-6); color: var(--ink); }
+@media (max-width: 700px) {
+  .report-sheet { top: var(--space-5); }
+  .report-top { padding: 0 var(--space-4); }
+  .report-content { padding: var(--space-report-fade) var(--space-4) var(--space-6); }
+  .report-footer > div { padding: var(--space-3) var(--space-4) calc(var(--space-3) + var(--space-slab-overhang)); }
+  .report-content h1 { font-size: var(--text-report-headline-phone); }
+  .report-numbers { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* The buddy at the top of a report: it reacts to the take that just ended. */
+.report-buddy-box { display: flex; justify-content: center; padding-top: var(--space-4); margin-bottom: calc(var(--space-report-gap) * -0.5); }
+.report-buddy { display: block; width: var(--report-buddy); height: var(--report-buddy); }
+/* While the words scroll by, the recording's controls stay in reach. */
+.report-take .report-playback { position: sticky; top: var(--space-report-fade); z-index: var(--z-report-player); }

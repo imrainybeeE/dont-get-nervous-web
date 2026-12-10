@@ -1,0 +1,10 @@
+# Personal planning notes stay out of git.
+/docs/
+.DS_Store
+/samples/private/
+# Look prototype: evidence, research notes and agent handoffs stay local.
+/web/app/prototypes/look-v2/shots/
+/web/app/prototypes/look-v2/research/
+/web/app/prototypes/look-v2/HANDOFF.md
+/web/app/prototypes/look-v2/PLAN.md
+/web/app/prototypes/look-v2/tools/*.txt

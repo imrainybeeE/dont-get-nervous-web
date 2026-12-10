@@ -1,0 +1,251 @@
+/* look-v2: a quiet desk, one raised slab (drawn in WebGL behind .slab), the owner's liquid glass for controls. */
+
+@font-face { font-family: "Lexend"; src: url("../fonts/lexend.woff2") format("woff2-variations"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lexend"; src: url("../fonts/lexend-ext.woff2") format("woff2-variations"); font-weight: 100 900; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ============ Tokens: the lead's role names (themes.ts), one version ============ */
+:root {
+  --font: "Lexend", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --sbw: 248px; --aiw: 340px; --bevel: 20px; --r-slab: 26px; --slab-top: 12px; --gap: 40px;
+  --script-size: 32px;
+  --side: 1; --ai: 1;
+  --tap: 40px; --tb-top: 14px;
+  --morph: cubic-bezier(.2, .8, .2, 1);
+}
+[data-scheme="light"] {
+  color-scheme: light;
+  --desk: #e4e8e1; --slab: #f3f4f0; --paper: #f3f4f0;
+  --ink: #1b2620; --ink-2: #4a544d; --ink-3: #5d6761;
+  --plastic: #eef1ec; --plastic-ink: #1b2620; --clip: #e9e1cc; --clip-light: #f6f1e5; --clip-shade: #cfc3a4; --clip-ink: #2b281d;
+  --control-edge: #66706a;
+  --accent: #1d6b3e; --accent-ink: #ffffff;
+  --said: #1b2620; --live: #1d6b3e; --wrong: #b3202d; --skipped: #5d6761; --cue: #5d6761;
+  --shade: 20 30 22;
+  --me: color-mix(in srgb, var(--ink) 7%, var(--desk));
+  --hover: rgb(27 38 32 / 0.06);
+  /* Glass, from the Axcel prototype's tokens */
+  --glass-top: rgb(255 255 255 / 0.78); --glass-bottom: rgb(255 255 255 / 0.64); --glass-solid: rgb(250 251 249 / 0.97);
+  --glass-dense: rgb(250 251 249 / 0.94);
+  --glass-rim: inset 0 0.5px 0 rgb(255 255 255 / 0.7), inset 0 -0.5px 0 rgb(255 255 255 / 0.2), inset 0 0 0 0.5px rgb(0 0 0 / 0.05);
+  --glass-shadow: 0 2px 8px rgb(20 30 22 / 0.06);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.25));
+  --lg-tint: rgb(255 255 255 / 0.5);
+  --lg-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 2px 8px rgb(20 30 22 / 0.06);
+  --lens: rgb(20 30 22 / 0.07);
+  --lens-press: rgb(255 255 255 / 0.5);
+}
+[data-scheme="dark"] {
+  color-scheme: dark;
+  --desk: #0f110f; --slab: #1e211e; --paper: #1e211e;
+  --ink: #ebf0ea; --ink-2: #b3beb6; --ink-3: #8c988f;
+  --plastic: #2b322e; --plastic-ink: #ebf0ea; --clip: #d8ccae; --clip-light: #ece3cc; --clip-shade: #a99c79; --clip-ink: #1e1c15;
+  --control-edge: #7d8a81;
+  --accent: #7dffb3; --accent-ink: #0e1f15;
+  --said: #ebf0ea; --live: #7dffb3; --wrong: #ff7a82; --skipped: #8c988f; --cue: #8c988f;
+  --shade: 0 0 0;
+  --me: color-mix(in srgb, var(--ink) 9%, var(--desk));
+  --hover: rgb(255 255 255 / 0.06);
+  --glass-top: rgb(64 70 66 / 0.74); --glass-bottom: rgb(54 59 56 / 0.7); --glass-solid: rgb(35 39 36 / 0.97);
+  --glass-dense: rgb(36 40 37 / 0.95);
+  --glass-rim: inset 0 0.5px 0 rgb(255 255 255 / 0.07), inset 0 0 0 0.5px rgb(255 255 255 / 0.05);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.12);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.06));
+  --lg-tint: rgb(62 68 64 / 0.46);
+  --lg-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.12);
+  --lens: rgb(255 255 255 / 0.08);
+  --lens-press: rgb(255 255 255 / 0.16);
+}
+
+/* ============ Base ============ */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--desk); color: var(--ink); font: 400 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (pointer: coarse) { :root { --tap: 44px; } }
+
+.app { position: fixed; z-index: 1; inset: 0; overflow: hidden; }
+
+/* ============ Glass (the owner's, from the Axcel prototype; refraction added by liquid-glass.js in Chromium) ============ */
+.glass { position: relative; background: var(--glass-solid); box-shadow: var(--glass-rim), var(--glass-shadow); border: 0; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  /* Frosted fallback (Safari), as in Axcel */
+  .glass { background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom)); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+  .menu.glass, .toast.glass { background: var(--glass-dense); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+  /* Bars that float over the script stay dense enough that it can't be read through them, blurred or not */
+  .toolbar.glass, .listening.glass, .composer.glass { background: var(--glass-dense); }
+}
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--glass-sheen); mix-blend-mode: soft-light; }
+[data-lg].glass { background: var(--lg-tint); box-shadow: var(--lg-shadow); }
+[data-lg].menu.glass, [data-lg].toast.glass { background: var(--glass-dense); }
+[data-lg].glass::after { display: none; }
+@media (prefers-reduced-transparency: reduce) { .glass:is(*, .menu, .toast, [data-lg].menu) { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.glass.round { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); }
+/* 44 px hit areas around smaller visible controls */
+.glass.round::before, .send::before, .logo::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ============ Sidebar (left, on the desk) ============ */
+.sidebar {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: calc(var(--side) * var(--sbw));   /* clipped at the slab's edge: nothing shows through the slab */
+  overflow: hidden;
+}
+.sb-in { width: var(--sbw); height: 100%; padding: calc(var(--slab-top) + 8px) 18px 20px 20px; display: flex; flex-direction: column; }
+.sb-top { position: relative; display: flex; align-items: center; height: 40px; }
+.logo { position: relative; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; display: inline-flex; }
+.logo > span { display: inline-flex; align-items: baseline; }
+.logo .lx { display: inline-block; overflow: hidden; width: calc(var(--w, 0px) * var(--logo, 0)); }
+.logo .lx i { display: inline-block; font-style: normal; white-space: pre; opacity: var(--logo, 0); }
+.logo::before { inset: -8px -4px; border-radius: 12px; }
+.account { position: absolute; z-index: 2; right: 8px; top: 3px; transform: translateX(calc(var(--logo, 0) * 90px)); }
+.doc-name { margin: 28px 0 10px 12px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.tabs { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.tab { position: relative; z-index: 1; display: block; width: 100%; height: var(--tap); line-height: var(--tap); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; font-size: 15px; text-align: left; color: var(--ink-2); transition: color 160ms ease-out; }
+.tab[aria-current] { color: var(--ink); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .tab:not([aria-current]):hover { color: var(--ink); } }
+.lens { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: var(--lh, 40px); border-radius: 12px; transform: translateY(var(--lt, 0px)); transition: transform var(--lens-ms, 420ms) var(--spring-lens, cubic-bezier(.34,1.3,.64,1)); pointer-events: none; }
+.lens.glass, [data-lg].lens.glass { background: var(--lens); box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.35), inset 0 0 0 0.5px rgb(var(--shade) / 0.06); }
+.lens.glass::after { display: none; }
+.add-tab { display: flex; align-items: center; gap: 8px; height: var(--tap); margin-top: 2px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-3); font-size: 15px; text-align: left; }
+.add-tab .icon { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .add-tab:hover { color: var(--ink); } }
+
+/* ============ Coach (right, on the desk; same as the sidebar) ============ */
+.coach {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: calc(var(--ai) * var(--aiw));
+  overflow: hidden;
+}
+.co-in { position: absolute; right: 0; top: 0; bottom: 0; width: var(--aiw); padding: calc(var(--slab-top) + 8px) 20px 20px 26px; display: flex; flex-direction: column; }
+.co-top { display: flex; align-items: center; gap: 10px; height: 40px; flex: none; margin-bottom: 6px; } /* the conversation starts below Close's 44 px hit box, or touch targeting picks it */
+.co-top h2 { margin: 0 0 0 2px; font-size: 15px; font-weight: 600; }
+.glass.co-close, .glass.sb-close { display: none; z-index: 2; }
+.tab.renaming { display: flex; align-items: center; overflow: visible; }
+.tab input { width: 100%; height: 30px; margin: 0 -6px; padding: 0 6px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--ink) 6%, transparent); font: inherit; color: var(--ink); outline: none; }
+.empty-note { color: var(--ink-3); }
+.thread { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 12px 0 96px; scrollbar-width: none; }
+.thread:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.thread p { margin: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.said-coach { color: var(--ink); max-width: 30ch; }
+.said-coach b, .said-me b { font-weight: 600; }
+.said-me { align-self: flex-end; max-width: 26ch; padding: 9px 14px; border-radius: 16px; background: var(--me); color: var(--ink); }
+.composer { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 6px 0 18px; border-radius: 26px; }
+.composer input { flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; outline: none; font-size: 15px; color: var(--ink); }
+.composer input::placeholder { color: var(--ink-3); opacity: 1; }
+.composer:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.send { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+
+/* ============ The slab ============ */
+.slab {
+  position: absolute; z-index: 2;
+  top: var(--slab-top);
+  bottom: calc(-1 * var(--r-slab));
+  left: calc(var(--side) * var(--sbw) - (1 - var(--side)) * (var(--bevel) + var(--r-slab)));
+  right: calc(var(--ai) * var(--aiw) - (1 - var(--ai)) * (var(--bevel) + var(--r-slab)));
+  border-radius: var(--r-slab) var(--r-slab) 0 0;
+  overflow: hidden;
+}
+/* Slab surface (WebGL or CSS fallback): css/slab-fallback.css */
+/* The visible face, inset from offscreen edges */
+.slab { --in-l: calc((1 - var(--side)) * (var(--bevel) + var(--r-slab)) + var(--bevel)); --in-r: calc((1 - var(--ai)) * (var(--bevel) + var(--r-slab)) + var(--bevel)); }
+
+.toolbar {
+  position: absolute; z-index: 3; top: var(--tb-top); right: calc(var(--in-r) + 6px);
+  display: flex; align-items: center; gap: 2px; height: calc(var(--tap) + 8px); padding: 4px; border-radius: calc(var(--tap) / 2 + 4px);
+  color: var(--ink); touch-action: none; -webkit-user-select: none; user-select: none;
+}
+.seg { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); height: var(--tap); padding: 0 10px; border: 0; border-radius: 20px; background: transparent; color: var(--ink-2); font-size: 15px; font-weight: 500; transition: color 160ms ease-out; }
+.seg { max-width: 180px; transition: color 160ms ease-out, opacity 200ms ease-out, max-width 320ms var(--morph), min-width 320ms var(--morph), padding 320ms var(--morph), margin 320ms var(--morph); }
+.seg:disabled { opacity: 0.4; cursor: default; }
+.seg .icon { transition: transform var(--pop-ms, 360ms) var(--spring-pop, cubic-bezier(.34,1.4,.64,1)); }
+.seg.wide { padding: 0 16px 0 12px; color: var(--ink); }
+.seg[aria-expanded="true"]:not(#more) { color: var(--ink); }
+.seg[data-down] .icon { transform: scale(0.9); transition-duration: 60ms; }
+@media (hover: hover) and (pointer: fine) { .seg:hover { color: var(--ink); } }
+/* Rehearse and Stop share one reserved box and crossfade; the other buttons fold away as the bar narrows */
+.swap { display: inline-grid; place-items: center; }
+.swap > * { grid-area: 1 / 1; transition: opacity 180ms ease-out; }
+.seg .swap > .icon { transition: opacity 180ms ease-out, transform var(--pop-ms, 360ms) var(--spring-pop, cubic-bezier(.34,1.4,.64,1)); }
+#rehearse .stop, #rehearse .stop-label { opacity: 0; }
+[data-mode="rehearse"] #rehearse .stop, [data-mode="rehearse"] #rehearse .stop-label { opacity: 1; }
+[data-mode="rehearse"] #rehearse .mic, [data-mode="rehearse"] #rehearse .start-label { opacity: 0; }
+[data-mode="rehearse"] .seg:not(#rehearse) { opacity: 0; pointer-events: none; max-width: 0; min-width: 0; padding: 0; margin-left: -2px; overflow: hidden; }
+/* The press lens: swells under the finger, as in the Axcel tab bar */
+.press-lens { position: absolute; z-index: 0; top: 4px; left: 0; height: var(--tap); width: var(--pw, 40px); border-radius: calc(var(--tap) / 2); transform: translateX(var(--px, 0px)) scale(var(--ps, 0.6)); opacity: var(--po, 0); background: var(--lens-press); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 0.5px rgb(255 255 255 / 0.5), 0 8px 20px rgb(var(--shade) / 0.14); pointer-events: none; transition: opacity 160ms ease-out; }
+
+.slab .listening { z-index: 3; top: var(--tb-top); left: calc(var(--in-l) + 22px); transform: none; height: 48px; border-radius: 24px; padding: 0 18px 0 16px; }
+
+.script {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 96px calc(var(--in-r) + 48px) 160px calc(var(--in-l) + 48px);
+  scrollbar-width: none;
+  /* The scroll edge: one fade, gone above the toolbar's top, faint under it (ease-in), fully back just below it */
+  --fade-0: var(--tb-top); --fade-d: calc(var(--tap) + 24px);
+  --edge: linear-gradient(180deg, transparent 0, transparent var(--fade-0),
+    rgb(0 0 0 / .05) calc(var(--fade-0) + var(--fade-d) * .25), rgb(0 0 0 / .2) calc(var(--fade-0) + var(--fade-d) * .5),
+    rgb(0 0 0 / .55) calc(var(--fade-0) + var(--fade-d) * .75), #000 calc(var(--fade-0) + var(--fade-d)),
+    #000 calc(100% - 140px), transparent calc(100% - 40px));
+  -webkit-mask-image: var(--edge); mask-image: var(--edge);
+}
+.col { position: relative; max-width: 29em; margin: 0 auto; font-size: var(--script-size); }
+.col h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.col p { margin: 0 0 0.9em; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.col p + h3 { margin-top: calc(var(--script-size) * 0.9 + 12px); } /* reads as about 8 px more once line spacing is counted */
+
+/* ============ Menus, toast ============ */
+.menu { position: absolute; z-index: 20; min-width: 220px; padding: 6px; border-radius: 20px; color: var(--ink); }
+.menu[hidden] { display: none; }
+.menu:focus { outline: none; }
+.menu button { display: flex; align-items: center; gap: 12px; width: 100%; height: var(--tap); padding: 0 12px; border: 0; border-radius: 14px; background: transparent; font-size: 15px; text-align: left; }
+.menu button .icon { color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .menu button:hover { background: var(--hover); } }
+.toast { position: fixed; z-index: 40; transform-origin: 50% 100%; left: 12px; right: 12px; bottom: 28px; width: fit-content; max-width: 560px; margin: 0 auto; min-height: 46px; display: flex; align-items: center; padding: 12px 20px; border-radius: 23px; font-size: 15px; font-weight: 500; line-height: 1.4; text-align: center; text-wrap: balance; color: var(--ink); }
+.toast[hidden] { display: none; }
+
+/* ============ iPad and small laptops ============ */
+@media (max-width: 1279px) { :root { --sbw: 232px; --aiw: 320px; --script-size: 28px; --gap: 32px; } }
+/* ============ Phone: slab full width; the panels are under it, revealed by sliding it ============ */
+@media (max-width: 700px) {
+  :root { --sbw: min(280px, 78vw); --aiw: min(340px, 88vw); --script-size: 24px; --slab-top: 8px; --tb-top: 12px; }
+  .slab { left: calc(var(--side) * var(--sbw) - var(--ai) * var(--aiw) - (1 - var(--side)) * (var(--bevel) + var(--r-slab))); right: calc(var(--ai) * var(--aiw) - var(--side) * var(--sbw) - (1 - var(--ai)) * (var(--bevel) + var(--r-slab))); }
+  /* Each panel shows only where the slab has slid off it */
+  .sidebar { width: max(0px, calc(var(--side) * var(--sbw) - var(--ai) * var(--aiw))); }
+  .coach { width: max(0px, calc(var(--ai) * var(--aiw) - var(--side) * var(--sbw))); }
+  .script { padding: 80px calc(var(--in-r) + 20px) 140px calc(var(--in-l) + 20px); }
+  /* The bar and the listening strip sit 12 px from the screen's edges (the face starts 20 px in) */
+  .toolbar { right: calc(var(--in-r) - 8px); }
+  .slab .listening { left: calc(var(--in-l) - 8px); }
+  .glass.co-close, .glass.sb-close { display: inline-grid; }
+  .co-close { margin-left: auto; width: 40px; height: 40px; }
+  .sb-close { position: absolute; top: calc(var(--slab-top) + 64px); right: 14px; width: 40px; height: 40px; }
+  .sb-in { position: relative; }
+}
+/* Narrow tablets (iPad mini): a slimmer coach and less padding keep the script column readable */
+@media (min-width: 701px) and (max-width: 900px) {
+  :root { --aiw: 300px; }
+  .script { padding-left: calc(var(--in-l) + 24px); padding-right: calc(var(--in-r) + 24px); }
+}
+/* Phones: on Stop the bar widens only once the listening strip has faded (order: color, opacity, then geometry) */
+@media (max-width: 700px) {
+  .seg { transition-delay: 0s, 160ms, 160ms, 160ms, 160ms, 160ms; }
+  [data-mode="rehearse"] .seg { transition-delay: 0s; }
+}
+/* Small phones: the bar takes its room from padding, never from the 44 px targets */
+@media (max-width: 380px) {
+  .toolbar { right: calc(var(--in-r) - 12px); gap: 0; }
+  .slab .listening { left: calc(var(--in-l) - 12px); gap: 8px; padding: 0 14px 0 14px; }
+  .listening .ls-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .script { padding-left: calc(var(--in-l) + 4px); padding-right: calc(var(--in-r) + 4px); }
+  .seg { padding: 0 6px; }
+  .seg.wide { padding: 0 10px 0 6px; gap: 6px; }
+  [data-mode="rehearse"] .seg:not(#rehearse) { margin-left: 0; }
+}
+/* Reduced motion: things change in place, at most with a short fade */
+@media (prefers-reduced-motion: reduce) {
+  .lens { transition: none; }
+  .seg, .seg .icon, .swap > *, .seg .swap > .icon { transition: none; }
+  .press-lens { transition: opacity 120ms linear; }
+}

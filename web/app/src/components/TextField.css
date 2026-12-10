@@ -1,0 +1,13 @@
+.dgn-field { display: grid; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.dgn-field label { font-weight: var(--weight-medium); }
+.dgn-field-input { font: inherit; appearance: none; display: block; color: var(--ink); background: var(--hover); border: var(--hairline) solid var(--control-edge); border-radius: var(--radius-row); min-height: var(--touch); min-width: 0; width: 100%; padding: var(--space-2) var(--space-3); }
+.dgn-field-input::placeholder { color: var(--ink-3); opacity: 1; }
+.dgn-field-input[aria-invalid="true"] { border-color: var(--wrong); }
+/* One ring, not a red edge inside a green one: a field with a problem keeps its colour when focused. */
+.dgn-field-input[aria-invalid="true"]:focus-visible { outline-color: var(--wrong); }
+.dgn-field-input:focus-visible, .dgn-field.dgn-preview-focused .dgn-field-input { outline: var(--focus-width) solid var(--accent); outline-offset: var(--space-1); }
+.dgn-field.dgn-preview-hover .dgn-field-input { border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .dgn-field-input:not(:disabled):not([aria-invalid="true"]):hover { border-color: var(--accent); } }
+.dgn-field-input:disabled { color: var(--ink-2); opacity: .65; }
+.dgn-field-help { font-size: var(--text-xs); color: var(--ink-2); }
+.dgn-field-error { font-size: var(--text-xs); color: var(--wrong); }

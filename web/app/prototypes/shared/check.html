@@ -1,0 +1,11 @@
+<!doctype html><html><body><pre id=out>starting</pre><script type="module">
+import { startDemoRehearsal } from "./demoRehearsal.ts";
+const out = document.getElementById("out");
+const demo = await startDemoRehearsal({ speed: 6 });
+let changes = 0;
+demo.session.subscribe(() => { changes++; });
+const result = await demo.finished;
+const kinds = {};
+for (const t of demo.session.tokens) kinds[t.status.kind] = (kinds[t.status.kind] ?? 0) + 1;
+out.textContent = JSON.stringify({ changes, tokens: demo.document.tokens.length, kinds, accuracy: result.report.accuracy, phase: demo.session.phase });
+</script></body></html>

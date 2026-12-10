@@ -1,0 +1,7 @@
+.dgn-icons-preview { min-height: 100%; max-width: 1200px; margin: auto; padding: var(--space-5); }
+.dgn-icons-preview header { margin-bottom: var(--space-5); }
+.dgn-icons-preview h1 { font-size: var(--text-2xl); font-weight: var(--weight-strong); margin: 0; }
+.dgn-icons-preview p { color: var(--ink-2); margin: var(--space-2) 0; }
+.dgn-icons-preview ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.dgn-icons-preview li { display: grid; justify-items: center; align-content: center; min-height: var(--space-8); gap: var(--space-2); padding: var(--space-2); color: var(--ink); }
+.dgn-icons-preview li span { font-size: var(--text-xs); color: var(--ink-2); overflow-wrap: anywhere; }

@@ -1,0 +1,177 @@
+.home-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--desk);
+  /* Toasts rise from the bottom: Home's last line (the welcome's links, a library's last row) stays clear of them. */
+  padding: var(--space-home-edge) var(--space-home-edge) calc(var(--space-7) + var(--space-8));
+}
+.home-column { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: var(--home-width); margin: 0 auto; }
+.home-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch);
+  margin-bottom: var(--space-6);
+}
+.home-header .account { position: relative; top: auto; right: auto; transform: none; }
+/* Short content sits in the middle of the room under the header instead of leaving an empty band below it. */
+/* The first-run welcome sits in the middle of the room under the header; a library starts at the top. */
+.home-welcome { margin-block: auto; }
+.home-library, .home-welcome { min-width: 0; }
+.home-library h1 { margin: 0 0 var(--space-4); color: var(--ink); font-size: var(--text-home-heading); font-weight: var(--weight-strong); }
+.home-documents { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--home-card-min), 100%), 1fr)); gap: var(--space-home-grid); margin: 0; padding: 0; list-style: none; }
+.home-page { width: 100%; aspect-ratio: 4 / 3.4; border: 0; border-radius: var(--radius-card); }
+/* The speeches fill the left two thirds; the buddy has the right third to itself, past a quiet line, level with the
+   top of the cards (sketch 4) and staying in view as a long list scrolls. A portrait screen gives it a band above the
+   speeches instead. */
+.home-library { flex: 1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.home-shelf { min-width: 0; padding-inline-end: var(--space-7); }
+.home-companion {
+  --home-room: calc(100dvh - var(--space-home-edge) - var(--touch) - var(--space-6) - var(--space-7) - var(--space-8));
+  position: sticky; top: var(--space-home-edge); display: grid; justify-items: center; align-content: start; gap: var(--space-2);
+  height: max(var(--home-room), calc(var(--home-buddy-large) + var(--space-8))); padding-top: var(--space-home-shelf-top);
+}
+/* The line is drawn over the buddy's glow, which would otherwise wash out the part of it nearest the buddy. */
+.home-companion::before { content: ""; position: absolute; z-index: var(--z-glass); inset-block: 0; inset-inline-start: 0; border-inline-start: var(--hairline) solid var(--home-divider); pointer-events: none; }
+@media (orientation: portrait), (max-width: 900px) {
+  .home-library { display: flex; flex-direction: column; align-items: stretch; }
+  .home-shelf { padding-inline-end: 0; }
+  .home-companion { order: -1; position: relative; top: auto; height: auto; margin-bottom: var(--space-4); padding-block: 0 var(--space-4); }
+  .home-companion::before { inset: auto 0 0; border-inline-start: 0; border-bottom: var(--hairline) solid var(--home-divider); }
+}
+.home-buddy { display: block; width: min(100%, var(--home-buddy-large)); aspect-ratio: 1; padding: 0; background: transparent; border: 0; border-radius: var(--radius-round); }
+.home-buddy, .home-buddy-caption { cursor: pointer; }
+.home-buddy-caption { position: relative; z-index: var(--z-glass); color: var(--ink-2); font-size: var(--text-xs); }
+/* The account circle's hit area is a full 44 × 44 square, corners included. */
+.home-header .account::before { border-radius: 0; }
+.home-companion, .home-welcome .home-buddy { transition: opacity var(--duration-sheet-dim) var(--ease-out) var(--duration-exit); }
+/* Under a sheet the buddy steps fully behind it rather than peeking out at the sheet's edge. */
+.home-screen[data-sheet] :is(.home-companion, .home-welcome .home-buddy) { opacity: 0; transition-delay: var(--duration-zero); }
+.home-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* The buddy's canvas paints its glow past its box; what you read stays on top of it. */
+.home-welcome > :not(.home-buddy) { position: relative; z-index: var(--z-glass); }
+.home-welcome .home-buddy { width: var(--home-buddy-hero); }
+.home-greeting { margin: var(--space-5) 0 var(--space-1); color: var(--ink); font-size: var(--text-lg); font-weight: var(--weight-strong); line-height: var(--leading-snug); }
+.home-lede { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.home-welcome-new { width: min(100%, var(--home-card-hero)); margin-top: var(--space-6); }
+.home-samples { display: grid; justify-items: center; gap: var(--space-2); margin-top: var(--space-5); color: var(--ink-2); font-size: var(--text-xs); }
+.home-samples > div { display: flex; justify-content: center; gap: var(--space-2); }
+.home-welcome .home-links { justify-content: center; margin-inline-start: 0; }
+.home-card-slot { position: relative; min-width: 0; }
+.home-card-slot[data-menu-open] { z-index: var(--z-menu); }
+/* The card being dragged rides above the others, lifted, and follows the pointer without easing. */
+.home-card-slot[data-dragging] { z-index: var(--z-menu); }
+.home-card-slot[data-dragging] .home-document { scale: var(--home-drag-scale); box-shadow: var(--shadow-slab); transition: none; cursor: grabbing; }
+.home-card-slot[data-dragging] .home-more { visibility: hidden; }
+.home-document {
+  display: flex; flex-direction: column; align-items: stretch; text-align: left; min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-home-bottom); background: var(--slab); box-shadow: var(--shadow-home-card);
+  transition: transform var(--duration-spring-pop) var(--ease-spring-pop), box-shadow var(--duration-quick) var(--ease-out);
+  touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.home-document[aria-disabled="true"] { cursor: default; }
+.home-document-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: break-word; margin-right: var(--space-home-title-end); font-size: var(--text-sm); line-height: var(--leading-snug); font-weight: var(--weight-strong); color: var(--ink); }
+/* A copy's name wraps like any title, with "(copy 2)" kept on its last line. */
+.home-document-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; margin-top: var(--space-2); color: var(--ink-2); font-size: var(--text-xs); line-height: var(--leading-body); }
+.home-document-evidence { margin-top: auto; padding-top: var(--space-2); color: var(--ink-2); font-size: var(--text-note); line-height: var(--leading-snug); }
+.home-document-evidence[data-recovery] { color: var(--wrong); }
+.home-document-meta { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); color: var(--ink-3); font-size: var(--text-note); }
+.home-more.dgn-icon-button { position: absolute; top: var(--space-1); right: var(--space-1); width: var(--touch); height: var(--touch); min-height: var(--touch); padding: 0; opacity: 0; color: var(--ink-2); }
+.home-more.dgn-icon-button .dgn-button-label { width: var(--home-more-visible); height: var(--home-more-visible); border-radius: var(--radius-round); }
+.home-more.dgn-icon-button:not(:disabled):hover, .home-more.dgn-icon-button:not(:disabled):active { background: transparent; }
+.home-more.dgn-icon-button:active .dgn-button-label { background: var(--lens-press); }
+.home-card-slot:hover .home-more, .home-card-slot:focus-within .home-more, .home-card-slot[data-menu-open] .home-more { opacity: 1; }
+.home-card-menu { top: var(--space-home-menu-top); right: var(--space-1); min-width: var(--home-menu-width); }
+.home-card-menu button:focus-visible { background: var(--hover); }
+/* Renaming turns only the title into a field: the hidden title holds the name being typed, so the preview and the
+   evidence line make room for it, up to three lines; past that the field scrolls. */
+.home-card-slot[data-editing] :is(.home-document-title, .home-more) { visibility: hidden; }
+.home-card-slot[data-editing] .home-document-title { -webkit-line-clamp: 3; }
+/* On touch the field is a finger's height; the hidden title keeps that room. */
+@media (pointer: coarse) {
+  .home-card-slot[data-editing] .home-document-title { min-height: calc(var(--touch) - 2 * var(--space-1)); }
+  .home-rename { min-height: var(--touch); }
+}
+.home-card-slot[data-editing] .home-document-preview { -webkit-line-clamp: 2; }
+.home-card-slot[data-editing] .home-document.home-page { transform: none; }
+.home-rename {
+  --space-home-rename-inset: var(--space-4);
+  position: absolute; z-index: var(--z-row); top: calc(var(--space-4) - var(--space-1)); left: calc(var(--space-home-rename-inset) - var(--space-1)); right: calc(var(--space-home-rename-inset) + var(--space-home-title-end) - var(--space-1));
+  max-height: calc(var(--text-sm) * var(--leading-snug) * 3 + var(--space-1) * 2); margin: 0; padding: var(--space-1); border: 0; border-radius: var(--radius-small);
+  outline: var(--focus-width) solid var(--accent); background: var(--slab); color: var(--ink); font: inherit; font-size: var(--text-sm);
+  line-height: var(--leading-snug); font-weight: var(--weight-strong); resize: none; overflow-wrap: anywhere; overflow-y: auto;
+}
+/* Cards being opened or closed into take part in the transition without their menu button. */
+:root[data-route-motion] .home-card-slot:has([data-route-card]) .home-more { visibility: hidden; }
+.home-new.glass { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-2); color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); --tint: var(--accent); --tint-strength: var(--tint-light); --tint-ink: var(--ink); transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
+.home-new .icon { width: var(--home-plus); height: var(--home-plus); }
+.home-placeholder { background: color-mix(in srgb, var(--slab) 60%, transparent); }
+.home-error p { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .home-more.dgn-icon-button:hover .dgn-button-label { background: var(--hover); }
+  .home-document:not([aria-disabled="true"]):hover { transform: translateY(-2px); box-shadow: var(--shadow-slab); transition-duration: var(--duration-quick); }
+  .home-new:not(:disabled):hover { transform: translateY(-2px); }
+}
+.home-document:not([aria-disabled="true"]):active, .home-new:not(:disabled):active { transform: scale(.98); transition-duration: var(--duration-zero); }
+@media (hover: none) { .home-more.dgn-icon-button { opacity: 1; } }
+/* A laptop-height window fits the whole welcome above the toast lane. */
+@media (min-width: 701px) and (max-height: 960px) {
+  .home-welcome .home-buddy { width: calc(var(--home-buddy-hero) * .8); }
+  .home-welcome .home-welcome-new .home-page { aspect-ratio: 7 / 4; }
+}
+/* A tall tablet gives the first-run welcome room to be the screen's subject. */
+@media (min-width: 701px) and (min-height: 1100px) {
+  .home-welcome .home-buddy { width: calc(var(--home-buddy-hero) * 1.4); }
+  .home-greeting { font-size: var(--text-xl); }
+  .home-lede { font-size: var(--text-md); }
+  .home-welcome-new { width: min(100%, calc(var(--home-card-hero) * 1.3)); }
+}
+/* On a phone each speech gets the full width, with New speech a short bar above them. */
+@media (max-width: 700px) {
+  .home-screen { padding-inline: var(--space-4); }
+  .home-documents { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .home-documents .home-page { aspect-ratio: auto; }
+  .home-documents :is(.home-new, .home-placeholder) { height: var(--space-8); flex-direction: row; }
+  .home-document { min-height: calc(var(--home-buddy-small) * 1.3); padding-inline: var(--space-3); }
+  .home-document-preview { -webkit-line-clamp: 2; }
+  .home-rename { --space-home-rename-inset: var(--space-3); }
+  /* Sized to its words, the menu fits beside a finger pressing the middle of a full-width card. */
+  .home-card-menu { min-width: 0; }
+  .home-card-menu button { white-space: nowrap; }
+  /* The buddy's canvas is three times its width: on the narrowest phones the buddy shrinks so that stays in the column. */
+  .home-buddy, .home-welcome .home-buddy { width: min(var(--home-buddy-small), 100% / 3); }
+  .home-welcome .home-page { aspect-ratio: 2 / 1; }
+}
+:root[data-motion="calm"] .home-card-slot:not([data-dragging]) .home-document, :root[data-motion="calm"] .home-new { transform: none !important; transition: none; }
+:root[data-motion="calm"] .home-document:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--slab), var(--ink) 4%); box-shadow: var(--shadow-home-card); }
+@media (prefers-reduced-motion: reduce) {
+  .home-card-slot:not([data-dragging]) .home-document, .home-new { transform: none !important; transition: none; }
+  .home-document:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--slab), var(--ink) 4%); box-shadow: var(--shadow-home-card); }
+}
+.judge-face { width: 56px; height: 56px; }
+.home-links { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-5); margin-inline-start: calc(-1 * var(--space-3)); }
+.home-deleted { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-row); background: transparent; color: var(--ink-2); font: inherit; font-size: var(--text-xs); }
+.home-deleted-count { min-width: var(--space-5); padding: 0 var(--space-2); border-radius: var(--radius-row); background: var(--hover); color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .home-deleted:hover { color: var(--ink); background: var(--hover); } }
+.deleted-content { max-width: var(--sheet-content-max); margin: 0 auto; padding: var(--space-2) var(--space-6) var(--space-sheet-bottom); display: flex; flex-direction: column; gap: var(--space-6); }
+.deleted-content h2:focus { outline: none; }
+.deleted-content h2 { margin: 0; font-size: var(--text-sheet-heading); font-weight: var(--weight-strong); color: var(--ink); }
+.deleted-content h3 { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--ink); }
+.deleted-note { margin: 0; color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-body); }
+.deleted-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.deleted-list li { display: flex; align-items: center; gap: var(--space-3); min-height: var(--space-8); padding-block: var(--space-2); border-bottom: var(--hairline) solid var(--sheet-edge); }
+.deleted-list li:last-child { border-bottom: 0; }
+.deleted-text { display: grid; gap: var(--space-hairline-2); flex: 1; min-width: 0; }
+/* Two lines before a name is cut, so copies keep the "(copy 2)" that tells them apart. */
+.deleted-text strong { min-width: 0; color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.deleted-text > span { color: var(--ink-2); font-size: var(--text-xs); line-height: var(--leading-body); }
+.deleted-list .dgn-button { flex: none; color: var(--accent); }
+.deleted-list .deleted-forever { color: var(--ink-2); }
+@media (max-width: 700px) { .deleted-content { padding: var(--space-2) var(--space-4) var(--space-6); } }
+
+/* The account circle's menu hangs from it, right-aligned (plan 4.9). */
+.home-account { position: relative; }
+.home-account-menu { right: 0; top: calc(100% + var(--space-2)); }

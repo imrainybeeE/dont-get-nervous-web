@@ -1,0 +1,63 @@
+/* What scrolls under the back and close row fades out instead of being cut; at rest the fade covers only the top padding. */
+.newdoc-sheet .modal-sheet-scroll { -webkit-mask-image: var(--mask-scroll-edge); mask-image: var(--mask-scroll-edge); }
+.newdoc-content { max-width: var(--sheet-content-max); margin: 0 auto; padding: var(--space-scroll-fade) var(--space-6) var(--space-sheet-bottom); display: flex; flex-direction: column; gap: var(--space-5); animation: newdoc-step var(--duration-newdoc-step) var(--ease-out); }
+@keyframes newdoc-step { from { opacity: 0; } }
+.newdoc-content h2:focus { outline: none; }
+.newdoc-content h2 { margin: 0; font-size: var(--text-sheet-heading); font-weight: var(--weight-strong); color: var(--ink); }
+.newdoc-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.newdoc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.newdoc-tiles .dgn-tile { flex-direction: column; justify-content: center; gap: var(--space-3); height: auto; min-height: var(--newdoc-tile-height); padding: var(--space-4);
+  border: 0; border-radius: var(--radius-card); color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); text-align: center; }
+.newdoc-tiles .dgn-tile.glass--tint { --tint: var(--accent); --tint-strength: var(--tint-light); --tint-ink: var(--ink); }
+.newdoc-tiles .dgn-tile-icon { color: var(--accent); }
+.newdoc-tiles .dgn-tile-icon svg { width: var(--newdoc-tile-icon); height: var(--newdoc-tile-icon); }
+.newdoc-tiles .dgn-tile.newdoc-lead .dgn-tile-icon { color: var(--ink); }
+.newdoc-tiles .dgn-tile[aria-expanded="true"] { box-shadow: var(--newdoc-tile-chosen); }
+
+/* The writing page: the speech in its own type, on paper. */
+.newdoc-page textarea { font-family: var(--font-script); font-size: var(--text-newdoc-page); line-height: var(--leading-newdoc-page); padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card); border-color: var(--sheet-edge); background: var(--newdoc-page-fill); }
+.newdoc-page textarea::placeholder { color: var(--ink-3); }
+.newdoc-page textarea:focus-visible { outline: none; border-color: var(--accent); }
+.newdoc-write .newdoc-page textarea { min-block-size: var(--newdoc-write-rows); }
+.newdoc-review .newdoc-page textarea { min-block-size: var(--newdoc-review-rows); }
+.newdoc-meta { margin: calc(-1 * var(--space-2)) 0 0; min-height: 1lh; color: var(--ink-2); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.newdoc-language-word { color: var(--ink); font-weight: var(--weight-medium); }
+
+.newdoc-language { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-3); row-gap: var(--space-2); }
+.newdoc-language .newdoc-label { grid-column: 1 / -1; font-weight: var(--weight-medium); }
+.newdoc-language p { margin: 0; font-size: var(--text-sm); }
+.newdoc-language .newdoc-note { margin: 0; font-size: inherit; }
+
+.newdoc-samples { display: grid; justify-items: start; gap: var(--space-2); color: var(--ink-2); font-size: var(--text-xs); }
+.newdoc-samples > div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.newdoc-dictate { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+.newdoc-dictate .dgn-segmented { flex: 1 1 var(--newdoc-dictate-min); }
+.newdoc-write, .newdoc-review { display: flex; flex-direction: column; gap: var(--space-newdoc-field); }
+.newdoc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.newdoc-center { justify-content: center; }
+.newdoc-working { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding-block: var(--space-8); text-align: center; }
+.newdoc-working p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.newdoc-working .newdoc-listening { color: var(--ink); font-size: var(--text-newdoc-listening); }
+.newdoc-note { margin: var(--space-1) 0 0; color: var(--ink-2); font-size: var(--text-xs); }
+.newdoc-warnings { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3) var(--space-4); list-style: none; border-radius: var(--radius-row); background: var(--newdoc-warning-fill); }
+.newdoc-warnings li { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--ink); font-size: var(--text-xs); }
+.newdoc-warnings .icon { flex: none; width: var(--space-4); height: var(--space-4); color: var(--wrong); }
+/* A problem reads as one, as the coach's do: ink text beside the warning sign (primitives.css). */
+.newdoc-message { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.newdoc-message > p:first-child { margin: 0; color: var(--ink); font-size: var(--text-sm); }
+@media (max-width: 700px) {
+  .newdoc-content { padding: var(--space-scroll-fade) var(--space-4) var(--space-6); }
+  .newdoc-page textarea { padding: var(--space-3) var(--space-4); }
+}
+@media (max-width: 519px) { .newdoc-tiles { grid-template-columns: minmax(0, 1fr); } .newdoc-tiles .dgn-tile { min-height: var(--newdoc-tile-height-phone); flex-direction: row; justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .newdoc-content { animation-duration: var(--duration-newdoc-reduced); } }
+:root[data-motion="calm"] .newdoc-content { animation-duration: var(--duration-newdoc-reduced); }
+.newdoc-consent { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.newdoc-footer { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--sheet-content-max); margin: 0 auto; padding: var(--space-3) var(--space-6) calc(var(--space-3) + env(safe-area-inset-bottom)); }
+@media (max-width: 700px) { .newdoc-footer { padding-inline: var(--space-4); } }
+/* The Write step's actions on the left, its running count on the right. */
+.newdoc-footer-write { flex-direction: row-reverse; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.newdoc-footer-write .newdoc-meta { margin: 0; min-height: 0; }
+.newdoc-footer-write .newdoc-message { flex-basis: 100%; }

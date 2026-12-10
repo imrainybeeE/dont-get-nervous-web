@@ -1,0 +1,39 @@
+.boot {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--desk);
+  color: var(--ink);
+}
+/* The header sits where Home's does: at its edge, or at the left of Home's centred column on a wide screen. */
+.boot-header { position: absolute; top: var(--space-home-edge); left: var(--space-home-column-start); display: flex; align-items: center; min-height: var(--touch); }
+@media (max-width: 700px) { .boot-header { left: var(--space-4); } }
+.boot-panel {
+  max-width: 28rem;
+  text-align: center;
+  display: grid;
+  gap: var(--space-3);
+}
+.boot-title {
+  font: var(--weight-strong) var(--text-xl) / 1.25 var(--font-ui);
+  margin: 0;
+}
+.boot-text { margin: 0; font: var(--text-md) / 1.5 var(--font-ui); }
+.boot-quiet { color: var(--ink-2); }
+/* On the narrowest phones the buttons wrap rather than break their words. */
+.boot-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-top: var(--space-2); }
+.boot-actions > * { white-space: nowrap; }
+/* Too narrow for the two side by side: they stack at one width, not a narrow button over a wide one. */
+@media (max-width: 360px) { .boot-actions { flex-direction: column; align-items: stretch; } }
+.boot-dots { display: inline-flex; gap: var(--space-2); justify-content: center; }
+.boot-dots i {
+  width: var(--space-2); height: var(--space-2); border-radius: var(--radius-round);
+  background: var(--ink-3);
+  animation: boot-dot calc(var(--duration-fade) * 4) ease-in-out infinite;
+}
+.boot-dots i:nth-child(2) { animation-delay: var(--duration-quick); }
+.boot-dots i:nth-child(3) { animation-delay: calc(var(--duration-quick) * 2); }
+@keyframes boot-dot { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .boot-dots i { animation: none; opacity: .6; } }

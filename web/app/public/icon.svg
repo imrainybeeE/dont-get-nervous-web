@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>dgn!</title>
+  <rect width="512" height="512" fill="#CCD6C3"/>
+  <g fill="none" stroke="#1B2620" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 180v125m0-45a36 36 0 1 0 0 1"/>
+    <path d="M258 225v83c0 45-42 53-67 32m67-80a36 36 0 1 0 0 1"/>
+    <path d="M294 305v-80m0 33c0-45 67-45 67 0v47"/>
+    <path d="M405 180v82"/>
+  </g>
+  <circle cx="405" cy="305" r="13" fill="#1B2620"/>
+</svg>

@@ -1,0 +1,8 @@
+.dgn-dialog { position: fixed; inset: 0; margin: auto; width: min(480px, calc(100% - var(--space-6))); max-height: calc(100% - var(--space-6)); max-width: none; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+.dgn-dialog::backdrop { background: var(--lens); }
+.dgn-dialog-panel { display: grid; gap: var(--space-4); padding: var(--space-5); max-height: calc(100dvh - var(--space-6)); overflow: auto; color: var(--ink); border-radius: var(--radius-menu); overflow-wrap: anywhere; }
+.dgn-dialog-panel h2 { font-size: var(--text-lg); font-weight: var(--weight-strong); line-height: var(--leading-snug); margin: 0; }
+.dgn-dialog-body { min-width: 0; color: var(--ink-2); }
+.dgn-dialog-body > :first-child { margin-top: 0; }
+.dgn-dialog-body > :last-child { margin-bottom: 0; }
+.dgn-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-1); }

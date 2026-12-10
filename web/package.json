@@ -1,0 +1,51 @@
+{
+  "name": "dontgetnervous",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The non-UI engine of don't get nervous!, for the web.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project node",
+    "deps": "node scripts/check-deps.mjs",
+    "check:tokens": "node app/scripts/check-tokens.mjs",
+    "check": "npm run typecheck && npm run deps && npm run check:tokens && npm test && npm run test:browser",
+    "build": "tsc -p tsconfig.build.json",
+    "test:browser": "vitest run --project browser",
+    "coach": "node src/CoachCLI/main.ts",
+    "app": "vite --config app/vite.config.ts",
+    "app:https": "node scripts/app-https.mjs",
+    "app:build": "vite build --config app/vite.config.ts",
+    "screens": "node app/scripts/screens.mjs",
+    "contrast": "node app/scripts/contrast.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "fake-indexeddb": "6.2.8",
+    "playwright": "1.65.1",
+    "typescript": "npm:@tsc-rs/typescript@0.8.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "5.3.0",
+    "@fontsource-variable/literata": "5.3.0",
+    "@noble/hashes": "2.4.0",
+    "fflate": "0.8.3",
+    "idb": "8.0.4",
+    "motion": "14.14.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "three": "0.187.0"
+  }
+}

@@ -1,0 +1,20 @@
+/* The canvas is a viewport layer beneath the workspace's positioned content. */
+.slab-renderer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+  display: block;
+}
+
+/* CSS is the initial surface and stays available during context loss.
+   The lead supplies --shadow-slab with the prototype's four shadow layers. */
+.slab {
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  background: var(--slab);
+  box-shadow: var(--shadow-slab, var(--glass-rim), var(--glass-shadow));
+}
+html[data-engine="3d"] .slab {
+  background: transparent;
+  box-shadow: none;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Blackout</title>
+</head>
+<body>
+  <main id="light">
+    <header class="bar">
+      <span class="doc-title" id="title">Science fair pitch</span>
+      <button id="start" class="plastic" type="button" aria-keyshortcuts="B">Blackout<kbd>B</kbd></button>
+    </header>
+    <article id="sheet" class="sheet">
+      <p id="summary" class="summary" hidden></p>
+      <div id="script"></div>
+    </article>
+  </main>
+
+  <div id="dark" hidden tabindex="-1" aria-label="Blackout rehearsal">
+    <div id="stage">
+      <canvas id="sparks" aria-hidden="true"></canvas>
+      <div id="line" aria-hidden="true">
+        <div id="track"><span id="caret"></span><span id="ghost"></span></div>
+      </div>
+      <p id="paused" class="paused" hidden>Paused</p>
+    </div>
+    <div id="flash" aria-hidden="true"></div>
+    <nav id="controls" aria-label="Rehearsal">
+      <button id="pause" type="button" aria-keyshortcuts="P">Pause</button>
+      <button id="restart" type="button" aria-keyshortcuts="R">Start over</button>
+      <button id="exit" type="button" aria-keyshortcuts="Escape">Exit</button>
+    </nav>
+    <p id="announce" class="sr-only" aria-live="polite"></p>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

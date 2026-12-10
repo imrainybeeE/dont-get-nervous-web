@@ -1,0 +1,684 @@
+/* Design tokens v3. The only place in the app that holds raw design values: colours, type, spacing, radii,
+   materials, motion and layers. Everything else uses var(--…) (enforced by `npm run check:tokens`).
+   The world: a quiet desk. The sidebar and the coach lie on it as plain text; one raised slab holds the script, drawn
+   in WebGL with a rounded bevel; the controls that float over it are liquid glass. One bright moment per screen.
+   Themes (themes.ts) override the colour roles at runtime; these are Quiet desk's. Source: app/prototypes/look-v2. */
+@import "@fontsource-variable/lexend";
+
+/* ---------------------------------------------------------------- Scales: the same in every theme */
+:root {
+  /* Type. Lexend is Blackout's face; one family for interface and script. */
+  --font-ui: "Lexend Variable", "Lexend", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-script: var(--font-ui);
+  --font-zh: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --text-note: 12px;      /* "you said …" over a missed word */
+  --text-xs: 13px;        /* meta, counts */
+  --text-label: 14px;     /* script section headings, the listening strip */
+  --text-sm: 15px;        /* interface body, buttons, tabs, the coach */
+  --text-md: 18px;
+  --text-lg: 22px;        /* screen titles */
+  --text-xl: 27px;
+  --text-2xl: 32px;
+  --text-3xl: 44px;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.45;
+  --leading-script: 1.5;
+  --leading-paragraph-break: 0.9em;  /* the editor's blank line: as tall as the reading view's paragraph gap */
+  --leading-heading-break: calc(var(--space-2) + var(--space-1) / 2);  /* the editor's blank line after a heading: the heading's gap */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --tracking-display: -0.012em;  /* large type only */
+  --tracking-body: 0;
+  --tracking-zh: 0.02em;
+  --script-size: 32px;
+  --script-measure: 29em;
+
+  /* Spacing: 4 px steps */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii */
+  --radius-small: 8px;    /* inline fields, word highlights */
+  --radius-row: 12px;     /* tabs, menu rows, add tab */
+  --radius-control: 20px; /* toolbar segments */
+  --radius-card: 16px;    /* home cards */
+  --radius-menu: 20px;    /* menus */
+  --radius-glass: 24px;   /* floating bars: toolbar, listening strip, message box, toast */
+  --radius-slab: 26px;    /* the slab's corners */
+  --radius-round: 50%;    /* circular glass buttons only */
+
+  /* The workspace's geometry */
+  --sidebar-w: 248px;
+  --coach-w: 340px;
+  --bevel: 20px;          /* the slab's rounded edge */
+  --slab-top: 12px;
+  --gap: 40px;
+  --toolbar-top: 14px;
+
+  --hairline: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --touch: 44px;          /* minimum touch target */
+  --tap: 40px;            /* control height on pointer devices; touch devices use --touch */
+  --icon: 18px;
+  --icon-stroke: 1.6;
+  /* The warning sign (WarningIcon) as a mask, so a problem's mark takes the error colour from CSS. */
+  --icon-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.4 4.8a1.8 1.8 0 0 1 3.2 0l7.1 12.5a1.8 1.8 0 0 1-1.6 2.7H4.9a1.8 1.8 0 0 1-1.6-2.7ZM12 9v4.5'/%3E%3Ccircle cx='12' cy='16.5' r='.85' fill='black' stroke='none'/%3E%3C/svg%3E");
+
+  /* The workspace's spacing (src/workspace/workspace.css), from the prototype */
+  --space-row-gap: 2px;
+  --space-panel-top: calc(var(--slab-top) + var(--space-2));
+  --space-slab-overhang: var(--radius-slab); /* how far the slab runs past the bottom of the window */
+  --space-panel-x: 20px;
+  --space-panel-bottom: 20px;
+  --space-sidebar-r: 18px;
+  --space-coach-l: 26px;
+  --space-logo-hit: -8px -4px;
+  --space-account-top: 3px;
+  --space-doc-name: 28px 0 12px 12px;
+  --space-tab-field: 6px;
+  --space-coach-top-gap: 10px;
+  --space-coach-top-after: 6px;
+  --space-hairline-2: 2px;
+  --space-thread-gap: 14px;
+  --space-thread-bottom: 96px;
+  --space-bubble: 9px 14px;
+  --space-toolbar-r: 6px;
+  --space-toolbar-gap: 2px;
+  --space-listening-l: 22px;
+  --space-listening-gap: 10px;
+  --space-listening-r: 18px;
+  --space-listening-small: 14px;
+  --space-meter-gap: 2px;
+  --space-script-top: 96px;
+  --space-script-x: 48px;
+  --space-script-bottom: 160px;
+  --space-script-top-phone: 84px;   /* the first line clears the scroll edge below the toolbar */
+  --space-script-x-phone: 20px;
+  --space-script-bottom-phone: 140px;
+  --space-heading-after: 10px;
+  --space-paragraph-after: 0 0 0.9em;
+  /* Notices: the gap above the window's bottom edge; the band the update notice takes there while it shows, and the
+     current workspace notice's height (both measured at run time, boot/UpdateNotice.tsx and workspace/Workspace.tsx). */
+  --space-toast-bottom: 28px;
+  --space-notice-clear: 0px;
+  --space-toast-height: 46px;
+  --toast-stack-width: 440px;
+  --space-composer-height: 52px;
+  --space-section-before: calc(var(--script-size) * 0.9 + var(--space-3));  /* about 8 px more than a paragraph break */
+  /* The editor's gap above a heading after a blank line: the reading view's section gap (script/words.css) less that line. */
+  --space-editor-section: calc(var(--space-5) + var(--space-3) - var(--script-size) * 0.9);
+  --space-sb-close-r: 14px;
+  --space-buddy-hit: -8px;   /* 28 px coach buddy → 44 px target */
+  --space-row-y: max(var(--space-2), (var(--tap) - 1lh) / 2);   /* a one-line list row is a tap target tall */
+  --space-seg-small: 6px;
+  --space-wide-small-r: 10px;
+  --text-logo: 19px;
+  --text-doc-title: 17px;
+  --text-script: var(--script-size);
+  --leading-row: var(--tap);
+  --radius-toolbar: calc(var(--tap) / 2 + 4px);
+  --radius-press-lens: calc(var(--tap) / 2);
+  --radius-meter: 2px;
+  --radius-bubble: 16px;
+  --shadow-press-lens: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 0.5px rgb(255 255 255 / 0.5), 0 8px 20px rgb(var(--shade-rgb) / 0.14);
+  --shadow-rec: 0 0 0 3px var(--accent-soft);
+  --script-edge-clear: 140px;
+  --script-edge-hidden: 40px;
+  --mask-script-edge: linear-gradient(180deg,
+    transparent calc(var(--script-edge-hidden) - var(--radius-slab)), #000 calc(var(--script-edge-clear) - var(--radius-slab)),
+    #000 calc(100% - var(--script-edge-clear)), transparent calc(100% - var(--script-edge-hidden)));
+
+  /* Motion. Springs are "stiffness damping" (mass 1), from the spring S(response, damping ratio):
+     k = (2π/response)², c = 4π·ratio/response. --ease-spring-* is the same spring sampled for CSS and Web Animations,
+     --duration-spring-* how long it takes to settle. The frame coordinator reads --spring-* for gestures. */
+  /* sidebar, coach and the slab's edges: no overshoot */
+  --spring-panel: 273.4 33.07;
+  --ease-spring-panel: linear(0, 0.0353, 0.1125, 0.2089, 0.3104, 0.4089, 0.4997, 0.5809, 0.6518, 0.7126, 0.7642, 0.8074, 0.8433, 0.8730, 0.8973, 0.9172, 0.9334, 0.9465, 0.9572, 0.9657, 0.9726, 0.9781, 0.9826, 0.9861, 0.9889, 0.9912, 0.9930, 0.9945, 0.9956, 0.9965, 0.9972, 0.9978, 0.9983, 0.9986, 0.9989, 1);
+  --duration-spring-panel: 583ms;
+  /* toolbar and tab lens, press and hover */
+  --spring-lens: 438.6 35.60;
+  --ease-spring-lens: linear(0, 0.0558, 0.1738, 0.3147, 0.4549, 0.5816, 0.6892, 0.7765, 0.8446, 0.8960, 0.9336, 0.9601, 0.9782, 0.9901, 0.9974, 1.0016, 1.0038, 1.0046, 1.0046, 1.0042, 1.0036, 1.0029, 1.0023, 1.0017, 1.0013, 1);
+  --duration-spring-lens: 417ms;
+  /* the logo opening */
+  --spring-logo: 503.6 41.29;
+  --ease-spring-logo: linear(0, 0.0623, 0.1888, 0.3339, 0.4732, 0.5955, 0.6968, 0.7776, 0.8399, 0.8869, 0.9215, 0.9465, 0.9642, 0.9766, 0.9850, 0.9907, 0.9944, 0.9968, 0.9983, 0.9992, 0.9998, 1);
+  --duration-spring-logo: 350ms;
+  /* a menu growing from its button */
+  --spring-menu: 385.5 34.56;
+  --ease-spring-menu: linear(0, 0.0493, 0.1550, 0.2830, 0.4129, 0.5330, 0.6379, 0.7257, 0.7969, 0.8529, 0.8960, 0.9284, 0.9522, 0.9693, 0.9813, 0.9894, 0.9948, 0.9982, 1.0002, 1.0013, 1.0018, 1.0020, 1.0019, 1.0017, 1.0014, 1.0012, 1);
+  --duration-spring-menu: 433ms;
+  /* a toast rising */
+  --spring-toast: 438.6 37.70;
+  --ease-spring-toast: linear(0, 0.0552, 0.1707, 0.3070, 0.4417, 0.5633, 0.6668, 0.7515, 0.8185, 0.8701, 0.9090, 0.9377, 0.9584, 0.9730, 0.9831, 0.9900, 0.9944, 0.9973, 0.9990, 1.0000, 1.0006, 1);
+  --duration-spring-toast: 350ms;
+  /* a glyph springing back, a new row */
+  --spring-pop: 438.6 33.51;
+  --ease-spring-pop: linear(0, 0.0563, 0.1771, 0.3228, 0.4687, 0.6010, 0.7131, 0.8033, 0.8726, 0.9237, 0.9596, 0.9836, 0.9987, 1.0073, 1.0115, 1.0127, 1.0122, 1.0108, 1.0090, 1.0071, 1.0054, 1.0039, 1.0027, 1.0018, 1.0011, 1.0006, 1);
+  --duration-spring-pop: 433ms;
+  /* the slab's nudge on a missed word */
+  --spring-shake: 900.0 17.00;
+  /* the workspace sinking under Blackout */
+  --spring-recede: 260.0 32.00;
+  /* One-shot fades and exits */
+  --duration-fade: 100ms;     /* a calm fade, and everything under reduced motion */
+  --duration-exit: 180ms;
+  --duration-quick: 160ms;    /* colour and small state changes */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-linear: linear;
+  --duration-morph: 320ms;     /* the toolbar folding into Stop */
+  --duration-morph-fade: 200ms;
+  --ease-morph: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-press: 60ms;
+  --duration-zero: 0s;
+  --duration-swap: 180ms;
+  --duration-meter: 90ms;
+
+  /* Layers */
+  --z-base: 0;
+  --z-row: 1;
+  --z-slab: 2;
+  --z-scroll-edge: 2;
+  --z-glass: 3;
+  --z-menu: 20;
+  --z-toast: 40;
+  --z-dialog: 50;
+  --z-blackout: 100;
+}
+:root[data-text-size="1"] { --script-size: 24px; }
+:root[data-text-size="2"] { --script-size: 28px; }
+:root[data-text-size="3"] { --script-size: 32px; }
+:root[data-text-size="4"] { --script-size: 38px; }
+:root[data-text-size="5"] { --script-size: 44px; }
+@media (pointer: coarse) { :root { --tap: var(--touch); } }
+@media (max-width: 1279px) { :root { --sidebar-w: 232px; --coach-w: 320px; } }
+@media (max-width: 700px) { :root { --slab-top: 8px; --toolbar-top: 12px; } }
+
+/* ---------------------------------------------------------------- Colour roles: Quiet desk (themes.ts can override) */
+:root {
+  color-scheme: light;
+  --desk: #e4e8e1;
+  --slab: #f3f4f0;
+  --ink: #1b2620;
+  --ink-2: #4a544d;
+  --ink-3: #5d6761;
+  --control-edge: #66706a;  /* 3:1 against desk and slab where a control needs a visible edge */
+  --accent: #1d6b3e;
+  --accent-ink: #ffffff;
+  --said: #1b2620;
+  --live: #1d6b3e;
+  --wrong: #b3202d;
+  --skipped: #5d6761;
+  --cue: #5d6761;           /* stage directions */
+  --shade-rgb: 20 30 22;
+  --slab-shadow-rgb: 24 34 27;   /* the WebGL slab's cast shadow */
+}
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --desk: #0f110f;
+  --slab: #1e211e;
+  --ink: #ebf0ea;
+  --ink-2: #b3beb6;
+  --ink-3: #8c988f;
+  --control-edge: #7d8a81;
+  --accent: #7dffb3;        /* Blackout's green */
+  --accent-ink: #0e1f15;
+  --said: #ebf0ea;
+  --live: #7dffb3;
+  --wrong: #ff7a82;
+  --skipped: #8c988f;
+  --cue: #8c988f;
+  --shade-rgb: 0 0 0;
+  --slab-shadow-rgb: 0 0 0;
+}
+
+/* Derived from the roles, so a custom theme gets them too */
+:root {
+  --me: color-mix(in srgb, var(--ink) 7%, var(--desk));          /* your messages to the coach */
+  --hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --wrong-wash: color-mix(in srgb, var(--wrong) 12%, transparent);
+  --hint: color-mix(in srgb, var(--live) 55%, transparent);
+  --word-passed-line: max(2px, 0.045em);   /* a word jumped past, drawn like a skipped word's line */
+  --word-passed-offset: 0.14em;
+  --menu-surface: color-mix(in srgb, var(--slab) 55%, #ffffff);
+  --menu-rule: color-mix(in srgb, var(--ink) 10%, transparent);
+  --dialog-dim: rgb(var(--shade-rgb) / 0.32);
+  --segmented-track: color-mix(in srgb, var(--ink) 7%, transparent);
+  --segmented-thumb: color-mix(in srgb, var(--slab) 30%, #ffffff);
+  --shadow-segmented-track: inset 0 1px 2px rgb(var(--shade-rgb) / 0.08);
+  --shadow-segmented-thumb: 0 1px 3px rgb(var(--shade-rgb) / 0.18), 0 0 0 0.5px rgb(var(--shade-rgb) / 0.08);
+}
+:root[data-scheme="dark"] {
+  --me: color-mix(in srgb, var(--ink) 9%, var(--desk));
+  --menu-surface: color-mix(in srgb, var(--slab), #ffffff 6%);
+  --dialog-dim: rgb(0 0 0 / 0.56);
+  --segmented-track: color-mix(in srgb, #000000 28%, transparent);
+  --segmented-thumb: color-mix(in srgb, var(--slab), #ffffff 14%);
+  --shadow-segmented-track: inset 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-segmented-thumb: 0 1px 3px rgb(0 0 0 / 0.4), inset 0 0.5px 0 rgb(255 255 255 / 0.1);
+}
+
+/* ---------------------------------------------------------------- Glass (the owner's, from the Axcel prototype) */
+:root {
+  --glass-top: rgb(255 255 255 / 0.78);
+  --glass-bottom: rgb(255 255 255 / 0.64);
+  --glass-solid: rgb(250 251 249 / 0.97);
+  --glass-dense: rgb(250 251 249 / 0.94);
+  --glass-menu: rgb(250 251 249 / 0.934);
+  --glass-rim: inset 0 0.5px 0 rgb(255 255 255 / 0.7), inset 0 -0.5px 0 rgb(255 255 255 / 0.2), inset 0 0 0 0.5px rgb(0 0 0 / 0.05);
+  --glass-shadow: 0 2px 8px rgb(20 30 22 / 0.06);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.25));
+  --glass-blur: blur(18px) saturate(180%);
+  --glass-blur-dense: blur(24px) saturate(180%);
+  --lg-tint: rgb(255 255 255 / 0.5);        /* over real refraction (Chromium) */
+  --lg-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 2px 8px rgb(20 30 22 / 0.06);
+  --lens: rgb(20 30 22 / 0.07);             /* the current tab, the toolbar's hover platter */
+  --lens-press: rgb(255 255 255 / 0.5);     /* the toolbar lens under a finger */
+  --scroll-edge-blur: blur(8px);
+  --stop-fill: color-mix(in srgb, var(--wrong) 90%, transparent);   /* the rehearsing bar: one Stop button */
+  --stop-fill-hover: var(--wrong);
+  --stop-fill-press: color-mix(in srgb, var(--wrong) 88%, #000);
+  --scale-press-stop: 0.97;
+  --stop-ink: #ffffff;
+  --shadow-stop: 0 4px 14px rgb(179 32 45 / 0.28);
+  --focus-offset-stop: 3px;
+  --morph-rim: rgb(255 255 255 / 0.6);          /* the account menu's morphing glass (glassMorph.ts) */
+  --morph-shadow: rgb(20 30 22 / 0.1);
+  --filter-morph-shadow: blur(6px);
+  /* The CSS slab (no WebGL): a rounded shoulder from soft directional insets */
+  --shadow-slab:
+    inset 2px 2px 8px rgb(var(--shade-rgb) / 0.08),
+    inset 7px 7px 12px rgb(255 255 255 / 0.7),
+    inset -5px -5px 12px rgb(var(--shade-rgb) / 0.2),
+    4px 6px 18px rgb(var(--shade-rgb) / 0.16);
+}
+:root[data-scheme="dark"] {
+  --glass-top: rgb(64 70 66 / 0.74);
+  --glass-bottom: rgb(54 59 56 / 0.7);
+  --glass-solid: rgb(35 39 36 / 0.97);
+  --glass-dense: rgb(36 40 37 / 0.95);
+  --glass-menu: rgb(36 40 37 / 0.945);
+  --glass-rim: inset 0 0.5px 0 rgb(255 255 255 / 0.07), inset 0 0 0 0.5px rgb(255 255 255 / 0.05);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.12);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.06));
+  --lg-tint: rgb(62 68 64 / 0.46);
+  --lg-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.12);
+  --lens: rgb(255 255 255 / 0.08);
+  --lens-press: rgb(255 255 255 / 0.16);
+  --stop-ink: #1f0a0c;
+  --tint-stop: 44%;   /* the dark scheme's pinker red needs a lighter tint for its light ink to stay ≥ 4.5:1 */
+  --shadow-stop: 0 4px 14px rgb(0 0 0 / 0.4);
+  --morph-rim: rgb(255 255 255 / 0.1);
+  --morph-shadow: rgb(0 0 0 / 0.3);
+  --shadow-slab:
+    inset 2px 2px 8px rgb(var(--shade-rgb) / 0.36),
+    inset 7px 7px 12px rgb(255 255 255 / 0.1),
+    inset -5px -5px 12px rgb(var(--shade-rgb) / 0.32),
+    4px 6px 18px rgb(var(--shade-rgb) / 0.36);
+}
+
+/* ---------------------------------------------------------------- Tinted glass */
+:root {
+  --tint-stop: 55%;   /* the rehearsing Stop button: clearly red, still glass; its ink stays ≥ 4.5:1 (see the dark scheme) */
+  --tint-light-day: 16%;
+  --tint-medium-day: 40%;
+  --tint-strong-day: 89%;
+  --tint-red-day: 36%;
+  --tint-blue-day: 36%;
+  --tint-light-night: 10%;
+  --tint-medium-night: 19%;
+  --tint-strong-night: 78%;
+  --tint-red-night: 27%;
+  --tint-blue-night: 27%;
+  --tint-smoke-strength: 7%;
+  --tint-hover-step: 4%;
+  --tint-press-step: 6%;
+  --tint-blue-day-color: #66869b;
+  --tint-blue-night-color: #89a6b6;
+
+  /* Explicit material snapshots for the two-scheme comparison sheet. */
+  --glass-preview-day-top: rgb(255 255 255 / 0.78);
+  --glass-preview-day-bottom: rgb(255 255 255 / 0.64);
+  --glass-preview-day-lg: rgb(255 255 255 / 0.5);
+  --shadow-glass-preview-day-rim: inset 0 0.5px 0 rgb(255 255 255 / 0.7), inset 0 -0.5px 0 rgb(255 255 255 / 0.2), inset 0 0 0 0.5px rgb(0 0 0 / 0.05);
+  --shadow-glass-preview-day-glass: 0 2px 8px rgb(20 30 22 / 0.06);
+  --shadow-glass-preview-day-lg: inset 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 2px 8px rgb(20 30 22 / 0.06);
+  --glass-preview-day-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.25));
+  --shadow-glass-preview-day-slab: inset 2px 2px 8px rgb(20 30 22 / 0.08), inset 7px 7px 12px rgb(255 255 255 / 0.7), inset -5px -5px 12px rgb(20 30 22 / 0.2), 4px 6px 18px rgb(20 30 22 / 0.16);
+  --glass-preview-night-top: rgb(64 70 66 / 0.74);
+  --glass-preview-night-bottom: rgb(54 59 56 / 0.7);
+  --glass-preview-night-lg: rgb(62 68 64 / 0.46);
+  --shadow-glass-preview-night-rim: inset 0 0.5px 0 rgb(255 255 255 / 0.07), inset 0 0 0 0.5px rgb(255 255 255 / 0.05);
+  --shadow-glass-preview-night-glass: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.12);
+  --shadow-glass-preview-night-lg: inset 0 0 0 0.5px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.12);
+  --glass-preview-night-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.06));
+  --shadow-glass-preview-night-slab: inset 2px 2px 8px rgb(0 0 0 / 0.36), inset 7px 7px 12px rgb(255 255 255 / 0.1), inset -5px -5px 12px rgb(0 0 0 / 0.32), 4px 6px 18px rgb(0 0 0 / 0.36);
+}
+:root {
+  --tint-light: var(--tint-light-day);
+  --tint-medium: var(--tint-medium-day);
+  --tint-strong: var(--tint-strong-day);
+  --tint-red: var(--tint-red-day);
+  --tint-blue: var(--tint-blue-day);
+  --tint-blue-color: var(--tint-blue-day-color);
+}
+:root[data-scheme="dark"] {
+  --tint-light: var(--tint-light-night);
+  --tint-medium: var(--tint-medium-night);
+  --tint-strong: var(--tint-strong-night);
+  --tint-red: var(--tint-red-night);
+  --tint-blue: var(--tint-blue-night);
+  --tint-blue-color: var(--tint-blue-night-color);
+}
+
+
+/* ---------------------------------------------------------------- Preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-quick: 0ms; }
+}
+:root[data-motion="calm"] { --duration-quick: 0ms; }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-top: var(--glass-solid); --glass-bottom: var(--glass-solid); --glass-dense: var(--glass-solid); --glass-blur: none; --glass-blur-dense: none; }
+}
+
+/* Home */
+:root {
+  --home-width: 1180px;
+  --space-home-edge: 40px;
+  --space-home-column-start: max(var(--space-home-edge), (100% - var(--home-width)) / 2);  /* where Home's column starts, from the screen's edge */
+  --space-home-grid: 20px;
+  --space-home-bottom: 14px;
+  --space-home-title-end: 28px;
+  --text-home-heading: 17px;
+  --home-card-min: 208px;
+  --home-buddy-large: 160px;
+  --home-buddy-small: 112px;
+  --home-buddy-hero: 192px;
+  --home-divider: color-mix(in srgb, var(--ink) 8%, transparent);
+  --home-card-hero: 280px;
+  --home-drag-scale: 1.03;
+  --home-more-visible: 32px;
+  --home-menu-width: 160px;
+  --space-home-menu-top: var(--touch);
+  --home-plus: 28px;
+  --space-home-shelf-top: calc(var(--text-home-heading) * var(--leading-body) + var(--space-4));  /* "Your speeches" above the cards */
+  --shadow-home-card: inset 1px 1px 4px rgb(var(--shade-rgb) / .08), inset 3px 3px 6px rgb(255 255 255 / .7), inset -2px -2px 6px rgb(var(--shade-rgb) / .2), 2px 3px 9px rgb(var(--shade-rgb) / .16);
+}
+:root[data-scheme="dark"] {
+  --shadow-home-card: inset 1px 1px 4px rgb(var(--shade-rgb) / .36), inset 3px 3px 6px rgb(255 255 255 / .1), inset -2px -2px 6px rgb(var(--shade-rgb) / .32), 2px 3px 9px rgb(var(--shade-rgb) / .36);
+}
+
+/* Settings */
+:root {
+  --space-settings-slab-top: var(--slab-top);
+  --space-settings-side: var(--gap);
+  --space-settings-content: var(--space-6);
+  --settings-max-width: 720px;  /* Settings' one column: every control, note and preview */
+  --space-settings-root-row: 56px;   /* a row of the phone's list of sections */
+  --space-settings-root-rule: calc(var(--space-4) + var(--icon) + var(--space-3));   /* its divider starts under the label */
+  --settings-group: color-mix(in srgb, var(--ink) 4%, var(--slab));   /* the phone's grouped list of sections */
+  --space-settings-card: 10px;
+  --space-settings-theme: 20px;
+  --space-settings-ring: 3px;
+  --space-settings-hairline: var(--hairline);
+  --radius-settings-preview: 10px;
+  --radius-settings-mini-slab: 6px;
+  --radius-settings-line: 999px;
+  --settings-orb-size: 56px;
+  --settings-badge-size: 20px;
+  --settings-action-visible: 32px;
+  --duration-settings-hover: 120ms;
+  --settings-white: white;
+  --settings-orb-dark-base: #09090b;
+  --settings-orb-base-mix: 80%;
+  --settings-orb-surface-mix: 35%;
+  --settings-orb-surface-light-position: 72% 22%;
+  --settings-orb-surface-dark-position: 28% 78%;
+  --settings-orb-surface-light-middle: 72%;
+  --settings-orb-surface-dark-middle: 62%;
+  --settings-orb-surface-middle-stop: 28%;
+  --settings-orb-surface-end: 58%;
+  --settings-orb-action-light-position: 18% 82%;
+  --settings-orb-action-dark-position: 82% 18%;
+  --settings-orb-action-mix: 45%;
+  --settings-orb-action-end: 55%;
+  --settings-orb-dark-surface-mix: 62%;
+  --settings-orb-dark-base-mix: 76%;
+  --settings-orb-dark-gloss: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0) 34%);
+  --filter-settings-orb: blur(3px);
+  --settings-orb-scale: 1.1;
+  --shadow-settings-orb-light: inset 0 0 0 1px rgb(0 0 0 / .10), 0 1px 2px rgb(0 0 0 / .08);
+  --shadow-settings-orb-dark: inset 0 0 0 1px rgb(255 255 255 / .14), 0 1px 2px rgb(0 0 0 / .18);
+  --space-settings-badge-offset: -6px;
+  --shadow-settings-mini: 0 2px 6px rgb(0 0 0 / .14);
+  --settings-nav-width: 208px;
+  --space-settings-ai-rank: 20px;
+  --space-settings-ai-rule: calc(var(--space-4) + var(--space-settings-ai-rank));   /* an AI row's divider starts at its name */
+  --settings-key-min: 220px;
+}
+
+/* Report */
+:root {
+  --space-report-top: var(--space-8);
+  --space-report-gap: 40px;
+  --space-report-fade: var(--space-3);
+  --mask-report-edge: linear-gradient(180deg, transparent 0, transparent var(--space-1), #000 var(--space-report-fade));   /* clear at the very edge, so no glyph tip shows under the bar */
+  --space-scroll-fade: var(--space-report-fade);  /* Settings and New speech fade their content under their bars as the report does */
+  --mask-scroll-edge: var(--mask-report-edge);
+  --report-measure: 720px;
+  --report-buddy: 88px;      /* the buddy at the top of a report */
+  --report-bar: 56px;
+  --radius-report-word: 0.22em;
+  --space-report-word: 0.04em 0.1em;
+  --report-unheard: color-mix(in srgb, var(--ink-3) 70%, transparent);   /* words the take never reached */
+  --report-hinted: color-mix(in srgb, var(--ink) 9%, transparent);
+  --report-chart-height: 120px;
+  --text-report-headline: 28px;
+  --text-report-headline-phone: 24px;
+  --text-report-value: 20px;
+  --text-report-word: 17px;
+  --leading-report-headline: 1.25;
+  --leading-report-word: 1.6;
+  --report-edge: color-mix(in srgb, var(--ink) 8%, transparent);
+  --report-guide: color-mix(in srgb, var(--ink) 10%, transparent);
+  --shadow-report: 4px -6px 18px rgb(var(--shade-rgb) / 0.16);
+  --z-report: 10;
+  --z-report-player: 1;     /* over the words it scrolls past, inside the report */
+}
+:root[data-scheme="dark"] { --shadow-report: 4px -6px 18px rgb(var(--shade-rgb) / 0.36); }
+
+/* ---- Blackout ---- */
+/* Modal sheets (New document, Recently deleted) */
+:root {
+  --space-sheet-top: 48px;
+  --space-sheet-top-phone: 16px;
+  --sheet-max-width: 760px;
+  --sheet-bar: 56px;
+  --sheet-content-max: 640px;
+  --judge-toughness-max: 420px;
+  --judge-column-min: 220px;   /* What worked and Try next time sit side by side when both fit */
+  --takes-chart-height: 112px;   /* Takes' timeline */
+  --takes-bar-min: 12px;
+  --takes-bar-max: 32px;
+  --space-takes-bar-gap: 6px;
+  --space-sheet-bottom: 40px;
+  --text-sheet-heading: 22px;
+  --duration-sheet-dim: 160ms;
+  --sheet-dim: color-mix(in srgb, var(--desk) 55%, transparent);
+  --sheet-edge: color-mix(in srgb, var(--ink) 8%, transparent);
+  --shadow-sheet: 4px -6px 18px rgb(var(--shade-rgb) / 0.16);
+}
+:root[data-scheme="dark"] { --shadow-sheet: 4px -6px 18px rgb(var(--shade-rgb) / 0.36); }
+
+/* New document */
+:root {
+  --space-newdoc-field: 20px;
+  --newdoc-dictate-min: 280px;
+  --newdoc-tile-height: 120px;
+  --newdoc-tile-height-phone: 64px;
+  --newdoc-tile-icon: 28px;
+  --newdoc-tile-chosen: inset 0 0 0 var(--focus-width) var(--accent);
+  --newdoc-page-fill: color-mix(in srgb, var(--ink) 3%, var(--slab));
+  --text-newdoc-page: 20px;
+  --leading-newdoc-page: 1.5;
+  --newdoc-write-rows: 10lh;
+  --newdoc-review-rows: 12lh;
+  --text-newdoc-listening: 17px;
+  --duration-newdoc-step: 120ms;
+  --duration-newdoc-reduced: 100ms;
+  --newdoc-warning-fill: color-mix(in srgb, var(--wrong) 8%, var(--slab));
+  --home-coach-thread-min: 240px;
+  --home-coach-buddy: 40px;
+  --home-coach-sheet-height: min(70dvh, 560px);
+  --home-coach-reply-max: 62ch;
+}
+
+/* Blackout's own world: pitch black, white words, one green, one red. Its timings are the approved prototype's
+   (app/prototypes/blackout-final), not the shared motion scale; a -calm value is what calm motion uses instead.
+   Springs are "stiffness damping". Spacing, radius and type names keep the prefixes check:tokens requires. */
+:root {
+  --blackout-void: #000000;
+  --blackout-word: #f3f5f2;
+  --blackout-word-close: #d5e2d9;
+  --blackout-unsure: #7f8a83;
+  --blackout-hot: #7dffb3;
+  --blackout-caret: #57e895;
+  --blackout-hint: rgba(125, 255, 179, 0.58);
+  --blackout-wrong: #ff4f5a;
+  --blackout-wrong-ink: #ff6d75;
+  --blackout-wrong-fill: rgba(255, 79, 90, 0.2);
+  --blackout-wrong-edge: rgba(255, 79, 90, 0.55);
+  --blackout-flash-edge: rgba(255, 79, 90, 0.9);
+  --blackout-flash-glow: rgba(255, 40, 52, 0.55);
+  --blackout-wrong-soft: rgba(255, 140, 146, 0.9);
+  --blackout-chrome: rgba(255, 255, 255, 0.5);
+  --blackout-chrome-hover: rgba(255, 255, 255, 0.86);
+  --blackout-chrome-wash: rgba(255, 255, 255, 0.07);
+  --blackout-chrome-press: rgba(255, 255, 255, 0.12);
+  --blackout-focus: rgba(255, 255, 255, 0.7);
+  --blackout-line-mask: linear-gradient(90deg, transparent 0, #000 24%, #000 100%);
+  --blackout-line-mask-narrow: linear-gradient(90deg, transparent 0, #000 12%, #000 100%);
+
+  --font-blackout: "Lexend Variable", "Lexend", "PingFang SC", "Noto Sans SC", sans-serif;
+  --text-blackout-line: clamp(44px, 6.4vw, 108px);
+  --text-blackout-heard: 0.32em;
+  --text-blackout-chrome: 15px;
+  --leading-blackout-line: 1;
+  --leading-blackout-word: 1.2em;
+  --leading-blackout-heard: 1.25;
+  --leading-blackout-chrome: 1.4;
+  --space-blackout-gap: 0.3em;
+  --space-blackout-gap-zh: 0.04em;
+  --space-blackout-line-top: 43%;
+  --space-blackout-line-top-narrow: 40%;
+  --space-blackout-status-offset: calc(var(--text-blackout-line) * 1.1);
+  --space-blackout-edge: 16px;
+  --space-blackout-controls: 24px;
+  --space-blackout-controls-gap: 8px;
+  --radius-blackout-highlight: 0.12em;
+  --space-blackout-answer: var(--space-4);
+  --blackout-status-measure: 44ch;
+  --radius-blackout-ripple: 0.2em;
+  --radius-blackout-caret: 3px;
+  --radius-blackout-rule: 2px;
+  --radius-blackout-control: 10px;
+  --z-blackout-scene: 1000;
+
+  /* Into and out of the dark */
+  --blackout-dim: 450ms;
+  --blackout-dim-calm: 160ms;
+  --blackout-ease-dim: cubic-bezier(.45, 0, .25, 1);
+  --blackout-line-in: 200ms;
+  --blackout-line-in-calm: 120ms;
+  --blackout-line-out: 220ms;
+  --blackout-line-out-calm: 120ms;
+  --blackout-land: 700ms;           /* after a natural finish, before the light starts back */
+  --blackout-rise: 650ms;
+  --blackout-rise-calm: 200ms;
+  --blackout-rise-delay: 120ms;
+  --blackout-ease-rise: cubic-bezier(.3, 0, .2, 1);
+  --blackout-ease-recede: cubic-bezier(.2, .7, .2, 1);
+  --blackout-mark-sheet: 520ms;     /* into the rise, when the sheet is visible enough to mark */
+  --blackout-end-beat: 600ms;       /* after the last word, before the take ends by itself */
+  --blackout-controls-linger: 2000ms;
+  --blackout-controls-in: 160ms;
+  --blackout-controls-out: 320ms;
+  --blackout-hover: 120ms;
+  --blackout-restart-out: 180ms;
+  --blackout-restart-out-calm: 80ms;
+  --blackout-restart-in: 160ms;
+  --blackout-fade: 260ms;
+
+  /* Words */
+  --blackout-hold: 700ms;           /* a possible miss stays grey this long unless a later word settles it */
+  --blackout-sweep-per-letter: 17ms;
+  --blackout-sweep-min: 80ms;
+  --blackout-sweep-max: 300ms;
+  --blackout-after-sweep: 60ms;
+  --blackout-reveal: 90ms;
+  --blackout-reveal-calm: 120ms;
+  --blackout-ink: 420ms;
+  --blackout-word-fade: 420ms;
+  --blackout-ease-word: cubic-bezier(.4, 0, .2, 1);
+  --blackout-recolour: 240ms;
+  --blackout-mark: 200ms;
+  --blackout-spring-pop: 700 22;
+  --blackout-spring-slam: 900 17;
+  --blackout-spring-glide: 520 40;
+  --blackout-spring-glide-calm: 1600 80;
+
+  /* A miss */
+  --blackout-flash: 320ms;
+  --blackout-flash-calm: 240ms;
+  --blackout-shake: 300ms;
+  --blackout-ripple: 460ms;
+  --blackout-ease-ripple: cubic-bezier(.1, .7, .2, 1);
+  --blackout-heard: 220ms;
+  --blackout-heard-delay: 100ms;
+  --blackout-underline: 240ms;
+  --blackout-ease-out: cubic-bezier(.2, .8, .2, 1);
+
+  /* Hints */
+  --blackout-ghost: 220ms;
+  --blackout-peek-blink: 200ms;
+
+  /* The sheet marking wrong words as the light returns (the demo's stand-in sheet) */
+  --space-blackout-demo-top: 20px;
+  --space-blackout-demo-key-gap: 10px;
+  --space-blackout-demo-key-padding: 5px 6px;
+  --radius-blackout-demo-key: 6px;
+  --blackout-demo-key-wash: rgba(0, 0, 0, 0.16);
+  --radius-blackout-demo-sheet: 28px;
+  --space-blackout-demo-sheet-top: 56px;
+  --space-blackout-demo-sheet-x: clamp(24px, 7vw, 84px);
+  --leading-blackout-demo-script: 1.6;
+  --space-blackout-demo-paragraph: 28px;
+  --radius-blackout-demo-mark: 4px;
+  --blackout-sheet-mark: 400ms;
+  --blackout-sheet-mark-stagger: 30ms;
+}
+
+/* Resolve the composite tokens at the scene so inherited colour and font overrides still apply. */
+:root, .blackout {
+  --blackout-highlight-edge: inset 0 0 0 1.5px var(--blackout-wrong-edge);
+  --blackout-ripple-ring: 0 0 0 1.5px var(--blackout-wrong);
+  --blackout-edge-flash: inset 0 0 0 2px var(--blackout-flash-edge), inset 0 0 16vmin 1vmin var(--blackout-flash-glow);
+}
+.blackout {
+  --font-blackout-scene: var(--blackout-font, var(--font-blackout));
+}
+/* Declared on the scroller so it follows the padding of each width: rows fade over the whole top padding. */
+.settings-scroll { --mask-settings-edge: linear-gradient(180deg, transparent 0, transparent var(--space-1), #000 var(--space-settings-content)); }
+.bo-demo {
+  --blackout-demo-miss-shadow: 0 0 0 2px color-mix(in srgb, var(--wrong) 12%, transparent);
+}

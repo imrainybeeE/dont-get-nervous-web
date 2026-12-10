@@ -1,0 +1,23 @@
+/* The app's own slider in every engine: the segmented control's sunken track, filled with the accent up to the value,
+   and its raised thumb. The browser's range input stays underneath for touch, keys and screen readers. */
+.dgn-slider { display: grid; gap: var(--space-1); min-width: 0; --space-slider-thumb: var(--space-5); --space-slider-track: var(--space-2); }
+.dgn-slider-heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.dgn-slider output { font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.dgn-slider-control { position: relative; display: grid; align-items: center; height: var(--touch); }
+.dgn-slider-track { position: absolute; inset-inline: calc(var(--space-slider-thumb) / 2); height: var(--space-slider-track); border-radius: var(--radius-small); background: var(--segmented-track); box-shadow: var(--shadow-segmented-track); overflow: hidden; pointer-events: none; }
+.dgn-slider-fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--slider-fill); background: var(--accent); }
+.dgn-slider input { -webkit-appearance: none; appearance: none; position: relative; width: 100%; height: var(--touch); margin: 0; padding: 0; background: transparent; cursor: pointer; }
+.dgn-slider input::-webkit-slider-runnable-track { height: var(--space-slider-thumb); background: transparent; border: 0; }
+.dgn-slider input::-moz-range-track { height: var(--space-slider-thumb); background: transparent; border: 0; }
+.dgn-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: var(--space-slider-thumb); height: var(--space-slider-thumb); border: 0; border-radius: var(--radius-round);
+  background: var(--segmented-thumb); box-shadow: var(--shadow-segmented-thumb); transition: transform var(--duration-quick) var(--ease-out);
+}
+.dgn-slider input::-moz-range-thumb {
+  width: var(--space-slider-thumb); height: var(--space-slider-thumb); border: 0; border-radius: var(--radius-round);
+  background: var(--segmented-thumb); box-shadow: var(--shadow-segmented-thumb);
+}
+.dgn-slider input:not(:disabled):active::-webkit-slider-thumb { transform: scale(.92); transition-duration: var(--duration-zero); }
+.dgn-slider input:focus-visible, .dgn-slider.dgn-preview-focused input { outline: var(--focus-width) solid var(--accent); outline-offset: var(--space-1); border-radius: var(--radius-small); }
+.dgn-slider input:disabled { cursor: default; }
+.dgn-slider:has(input:disabled) .dgn-slider-control { opacity: .5; }

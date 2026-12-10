@@ -1,0 +1,7 @@
+# Opening
+Good morning, judges. Today I want to tell you about a problem every student has, but nobody talks about.
+
+In 2026, forty two percent of us said public speaking was our biggest fear. I was one of them.
+
+# The idea
+So I built a coach that listens while you rehearse. It follows you word by word, and as you learn each line, the words quietly fade away until you are speaking from memory.
