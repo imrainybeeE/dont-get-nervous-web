@@ -1,3 +1,8 @@
 .dgn-toast-viewport { position: fixed; z-index: var(--z-toast); inset-inline: var(--space-4); bottom: max(var(--space-4), env(safe-area-inset-bottom), var(--space-notice-clear) + var(--space-2)); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); pointer-events: none; }
 .dgn-toast.toast { position: relative; inset: auto; pointer-events: auto; }
 .dgn-toast-message { min-width: 0; overflow-wrap: anywhere; }
+/* Stacked, the notices share one width and read from the start, as the workspace's do, so edges and buttons line up. */
+.dgn-toast-viewport:has(.dgn-toast + .dgn-toast) .dgn-toast.toast { width: min(var(--toast-stack-width), 100%); text-align: start; }
+.dgn-toast-viewport:has(.dgn-toast + .dgn-toast) .dgn-toast-message { flex: 1; }
+/* On a phone a notice keeps to its start and a line or two: the name it quotes is cut shorter (noticeName). */
+@media (max-width: 700px) { .dgn-toast.toast { text-align: start; text-wrap: pretty; } }

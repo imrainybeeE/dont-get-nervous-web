@@ -127,22 +127,24 @@ function HomeScreen() {
     } catch (error) { toast({ message: actionError(error) }); }
   };
   // A card deleted or archived from its own menu takes focus with it; the card now in its place, else the one before
-  // it, else New speech, takes focus instead. A leaving card's fading copy (useGridMotion) isn't one of them.
+  // it, else New speech (on the empty Home once the last card has gone), takes focus instead. A leaving card's fading copy (useGridMotion) isn't one of them.
   const focusedCard = useRef(0);
   const keepFocus = useKeepFocus(true, () => {
     const cards = list.current?.querySelectorAll<HTMLElement>(".home-card-slot:not([data-leaving]) > .home-document");
-    (cards?.[Math.min(focusedCard.current, cards.length - 1)] ?? list.current?.querySelector<HTMLElement>(".home-new"))?.focus();
+    (cards?.[Math.min(focusedCard.current, cards.length - 1)] ?? document.querySelector<HTMLElement>(".home-new"))?.focus();
   });
   const newCard = <button type="button" className="glass glass--tint home-new home-page" onClick={startNewDocument} disabled={busy}>
     <PlusIcon /><span>New speech</span>
   </button>;
   // Each list is offered once there is something in it (or it is open, so closing it doesn't lose the way back).
-  const links = (waiting > 0 || showDeleted || archived.length > 0) && <div className="home-links">
-    {(waiting > 0 || showDeleted) && <button type="button" className="home-deleted" onClick={() => setShowDeleted(true)}>
+  const links = (waiting > 0 || showDeleted || archived.length > 0 || showArchived) && <div className="home-links">
+    {(waiting > 0 || showDeleted) && <button type="button" className="home-deleted" onClick={() => setShowDeleted(true)}
+      aria-label={waiting > 0 ? `Recently deleted, ${waiting === 1 ? "1 item" : `${waiting} items`}` : undefined}>
       Recently deleted{waiting > 0 && <span className="home-deleted-count">{waiting}</span>}
     </button>}
-    {archived.length > 0 && <button type="button" className="home-deleted" onClick={() => setShowArchived(true)}>
-      Archived<span className="home-deleted-count">{archived.length}</span>
+    {(archived.length > 0 || showArchived) && <button type="button" className="home-deleted" onClick={() => setShowArchived(true)}
+      aria-label={archived.length > 0 ? `Archived, ${archived.length === 1 ? "1 speech" : `${archived.length} speeches`}` : undefined}>
+      Archived{archived.length > 0 && <span className="home-deleted-count">{archived.length}</span>}
     </button>}
   </div>;
   return <main className="home-screen" data-sheet={sheetOpen || undefined}>
@@ -190,7 +192,7 @@ function HomeScreen() {
           {coachInColumn ? <section className="home-coach-column" aria-labelledby="home-coach-heading"
             onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); closeCoach(); } }}>
             <header className="home-coach-top">
-              <Buddy ref={buddy} className="home-coach-buddy" label="Coach" onActivate={() => buddy.current?.poke()} />
+              <Buddy ref={buddy} className="home-coach-buddy" label="Coach" tabbable={false} onActivate={() => buddy.current?.poke()} />
               <h2 id="home-coach-heading">Coach</h2>
               <button type="button" className="glass round" aria-label="Close the coach" onClick={closeCoach}><CloseIcon/></button>
             </header>
@@ -210,7 +212,7 @@ function HomeScreen() {
       onClosed={() => { const next = afterCoach.current; afterCoach.current = undefined; if (next) window.location.hash = next; }}>
       <div className="home-coach-sheet-content">
         <header className="home-coach-top">
-          {coachSheet && <Buddy ref={sheetBuddy} className="home-coach-buddy" label="Coach" onActivate={() => sheetBuddy.current?.poke()} />}
+          {coachSheet && <Buddy ref={sheetBuddy} className="home-coach-buddy" label="Coach" tabbable={false} onActivate={() => sheetBuddy.current?.poke()} />}
           <h2 id="home-coach-sheet-heading">Coach</h2>
         </header>
         {coachSheet && <HomeCoach onError={message => toast({ message })} onOpenSettings={hash => { afterCoach.current = hash; closeCoach(); }} />}

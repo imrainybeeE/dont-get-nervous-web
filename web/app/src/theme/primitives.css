@@ -82,9 +82,9 @@ button { cursor: pointer; }
   background: transparent; color: var(--ink-2); font-size: var(--text-sm); font-weight: var(--weight-medium);
   transition: color var(--duration-quick) var(--ease-out);
 }
-.seg:disabled { opacity: 0.4; cursor: default; }
+.seg:is(:disabled, [aria-disabled="true"]) { opacity: 0.4; cursor: default; }
 .seg.wide { padding: 0 16px 0 12px; color: var(--ink); }
-@media (hover: hover) and (pointer: fine) { .seg:not(:disabled):hover { color: var(--ink); } }
+@media (hover: hover) and (pointer: fine) { .seg:not(:disabled, [aria-disabled="true"]):hover { color: var(--ink); } }
 
 /* A row: tabs, menu items, list entries */
 .row {
@@ -110,12 +110,12 @@ button { cursor: pointer; }
 .menu:focus { outline: none; }
 .menu button { display: flex; align-items: center; gap: var(--space-3); width: 100%; height: var(--tap); padding: 0 var(--space-3); border: 0; border-radius: 14px; background: transparent; font-size: var(--text-sm); text-align: left; }
 .menu button .icon { color: var(--ink-2); }
-.menu button:disabled { color: var(--ink-3); opacity: 0.5; cursor: default; }
+.menu button:is(:disabled, [aria-disabled="true"]) { color: var(--ink-3); opacity: 0.5; cursor: default; }
 .menu [role="separator"] { height: var(--hairline); margin: var(--space-1) var(--space-2); background: var(--menu-rule); }
 .menu button[data-destructive] { color: var(--wrong); }
 @media (hover: hover) and (pointer: fine) {
-  .menu button:not(:disabled):hover { background: var(--hover); }
-  .menu button[data-destructive]:not(:disabled):hover { background: var(--wrong-wash); }
+  .menu button:not(:disabled, [aria-disabled="true"]):hover { background: var(--hover); }
+  .menu button[data-destructive]:not(:disabled, [aria-disabled="true"]):hover { background: var(--wrong-wash); }
 }
 .toast {
   /* Clear of the update notice while it shows (--space-notice-clear). */

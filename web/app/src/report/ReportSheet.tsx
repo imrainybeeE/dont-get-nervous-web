@@ -4,7 +4,7 @@ import { useBackend } from "../backend/BackendContext.tsx";
 import { Button } from "../components/Button.tsx";
 import { useToast } from "../components/Toast.tsx";
 import { useTakes, type OpenedTake } from "../data/takes.ts";
-import { messageForError, type StudentMessage } from "../data/messages.ts";
+import { fixBeside, messageForError, type StudentMessage } from "../data/messages.ts";
 import type { SentencePosition } from "../data/report.ts";
 import { CloseIcon } from "../icons/Icons.tsx";
 import { present } from "../motion/presence.ts";
@@ -85,7 +85,7 @@ export function ReportSheet({ scriptID, takeID, demo = false, open, onClose, onS
       } else if (event.key === "Tab" && sheet.current?.contains(document.activeElement)) {
         // Safari's default keyboard setting can skip buttons. The report
         // owns its reading order while focus is inside the sheet.
-        const controls = Array.from(sheet.current.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), [tabindex='0']"))
+        const controls = Array.from(sheet.current.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), summary, a[href], [tabindex='0']"))
           .filter(control => control.tabIndex >= 0 && control.getClientRects().length > 0);
         const index = controls.findIndex(control => control === document.activeElement);
         if (index >= 0 && controls.length) {
@@ -151,7 +151,7 @@ export function ReportSheet({ scriptID, takeID, demo = false, open, onClose, onS
       else if (action === "retrySync") void backend.syncNow().then(tryAgain, error => setActionError(messageForError(error)));
       else tryAgain();
     };
-    return <div className="report-error" role="alert"><p>{message.text}</p><p>{message.fix}</p><Button onClick={perform}>{label}</Button></div>;
+    return <div className="report-error" role="alert"><p>{message.text}</p>{fixBeside(message, label) && <p>{message.fix}</p>}<Button onClick={perform}>{label}</Button></div>;
   };
   const deleteTake = async () => {
     if (number === undefined) return;
@@ -164,7 +164,15 @@ export function ReportSheet({ scriptID, takeID, demo = false, open, onClose, onS
     toast({ message: `Deleted take ${number}`, action: { label: "Undo", onClick: () => {
       void controller.undo(takeID).then(() => {
         const message = controller.getSnapshot().message;
-        if (message) toast({ message: message.text });
+        if (message) { toast({ message: message.text }); return; }
+        // Deleted from Takes: once Takes lists the take again, its row takes focus there, not whatever the notice left.
+        let frames = 30;
+        const place = () => {
+          const row = document.querySelector<HTMLElement>(`.slab-sheet[aria-label="Takes"]:not([inert]) [data-take="${CSS.escape(takeID)}"]`);
+          if (row) row.focus();
+          else if (--frames > 0) requestAnimationFrame(place);
+        };
+        place();
       });
     } } });
     onClose();
@@ -184,11 +192,14 @@ export function ReportSheet({ scriptID, takeID, demo = false, open, onClose, onS
         : current?.message ? renderError(current.message, retry)
           : !opened ? <p role="status">Opening this take…</p>
           : <>
-            <div className="report-buddy-box" aria-hidden="true"><Buddy ref={buddy} className="report-buddy" /></div>
-            <Evidence evidence={opened.evidence}/>
+            {/* A short head (the buddy's reaction, the headline, the numbers), then the speech itself, word by word. */}
+            <div className="report-head">
+              <div className="report-buddy-box" aria-hidden="true"><Buddy ref={buddy} className="report-buddy" /></div>
+              <Evidence evidence={opened.evidence}/>
+            </div>
+            <Playback opened={opened} active={open} renderError={renderError}/>
             <TroubleSpots evidence={opened.evidence} onShowSentence={onShowSentence}/>
             <Trends trends={state.trends} numberOf={takeNumber}/>
-            <Playback opened={opened} active={open} renderError={renderError}/>
           </>}
       </div>
     </div>
@@ -196,7 +207,7 @@ export function ReportSheet({ scriptID, takeID, demo = false, open, onClose, onS
     {!missing && opened && <footer className="report-footer"><div>
       <Button variant="quiet" busy={state.busyTakeID === takeID} onClick={() => void deleteTake()}>Delete this take</Button>
       <Button className="glass--tint report-rehearse" onClick={() => onRehearseAgain?.(opened.detail.mode)} disabled={!onRehearseAgain}>
-        {opened.detail.mode.kind === "drill" ? "Drill again" : "Rehearse again"}</Button>
+        {opened.detail.mode.kind === "drill" ? "Drill again" : TakeMode.isBlackout(opened.detail.mode) ? "Blackout again" : "Rehearse again"}</Button>
     </div></footer>}
   </div>;
 }

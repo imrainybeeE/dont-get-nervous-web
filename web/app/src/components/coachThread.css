@@ -16,7 +16,7 @@
 /* While a reply is slow, the thinking line says so instead of its verbs. */
 .thinking-wait:empty, .thinking-wait:not(:empty) + .thinking-verb { display: none; }
 .said-me { align-self: flex-end; max-width: 26ch; padding: var(--space-bubble); border-radius: var(--radius-bubble); background: var(--me); color: var(--ink); }
-.thread .coach-note { max-width: 30ch; color: var(--ink-2); font-size: var(--text-xs); line-height: var(--leading-body); }
+.thread .coach-note { max-width: 46ch; text-wrap: pretty; color: var(--ink-2); font-size: var(--text-xs); line-height: var(--leading-body); }
 /* A proposed edit is a scrap of the slab: what goes, what comes in, and the choice */
 .coach-proposal {
   display: flex; flex-direction: column; gap: var(--space-2); max-width: 32ch; padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);

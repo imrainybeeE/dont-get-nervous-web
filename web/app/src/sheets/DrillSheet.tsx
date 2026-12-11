@@ -16,6 +16,13 @@ function troubleIn(range: DrillRange, trouble: readonly TroubleWord[]): number {
 }
 
 /** Choose a section or sentence of the open tab and practise it until it runs clean several times in a row. */
+/** A part as the script writes it: its words run to the last one, so the full stop after it is added back. */
+function withPunctuation(document: ScriptDocument, range: DrillRange): string {
+  const last = document.tokens[range.tokens.upperBound - 1];
+  const after = last ? document.body.slice(last.utf16Range.upperBound).match(/^[^\s\p{L}\p{N}]*/u)?.[0] ?? "" : "";
+  return range.text + after;
+}
+
 export function DrillSheet({ script, document, demo, open, onClose, onStart, pick }: {
   script: Script; document: ScriptDocument; demo: boolean; open: boolean; onClose(): void;
   /** Sentences the coach offered to drill (zero-based), chosen when the sheet opens. */
@@ -92,7 +99,7 @@ function DrillChoices({ script, whole, demo, open, onClose, sections, sentences,
     </section>
     {coachPart && <section>
       <h2>From your coach</h2>
-      <ul className="sheet-rows">{row(coachPart, coachPart.text)}</ul>
+      <ul className="sheet-rows">{row(coachPart, withPunctuation(document, coachPart))}</ul>
     </section>}
     {sections.length > 0 && <section>
       <h2>Sections</h2>

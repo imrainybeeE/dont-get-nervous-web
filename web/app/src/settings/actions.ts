@@ -57,7 +57,13 @@ type Toast = (notice: { message: string; action?: { label: string; onClick(): vo
 export function removeTheme(data: UndoStore, theme: Theme, toast: Toast, name: string): void {
   try {
     const undo = deleteWithUndo(data, theme);
-    toast({ message: `Deleted “${name}”`, action: { label: "Undo", onClick: () => { try { undo(); } catch (error) { toast({ message: themeError(error) }); } } } });
+    toast({ message: `Deleted “${name}”`, action: { label: "Undo", onClick: () => {
+      try {
+        // The theme's card is back: it takes focus, rather than whatever the notice leaves (the page, in Safari).
+        const restored = undo();
+        requestAnimationFrame(() => document.querySelector<HTMLElement>(`.settings-theme-select[data-theme-id="${CSS.escape(restored.id)}"]`)?.focus());
+      } catch (error) { toast({ message: themeError(error) }); }
+    } } });
     const after = data.getSnapshot();
     const selected = after.resolvedScheme === "light" ? after.lightThemeID : after.darkThemeID;
     document.querySelector<HTMLElement>(`.settings-theme-select[data-theme-id="${CSS.escape(selected)}"]`)?.focus();

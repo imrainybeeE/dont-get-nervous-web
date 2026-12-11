@@ -138,9 +138,11 @@
 .judge-quote-text::after { content: "”"; }
 .judge-quote-show { flex: none; color: var(--accent); font-size: var(--text-xs); font-weight: var(--weight-medium); }
 @media (hover: hover) and (pointer: fine) { .judge-quote:hover { background: color-mix(in srgb, var(--slab) 80%, var(--ink) 4%); } }
-.judge-dot { display: inline-block; width: var(--space-2); height: var(--space-2); margin-inline-end: var(--space-2); border-radius: var(--radius-round); background: var(--ink-3); vertical-align: middle; }
-.judge-dot[data-verdict="strong"] { background: var(--accent); }
-.judge-dot[data-verdict="missing"] { background: var(--wrong); }
+/* An earlier answer's verdict, marked as the verdict card marks it. */
+.judge-dot { display: inline-flex; margin-inline-end: var(--space-1); color: var(--ink-2); vertical-align: middle; }
+.judge-dot .icon { width: var(--space-4); height: var(--space-4); }
+.judge-dot[data-verdict="strong"] { color: var(--accent); }
+.judge-dot[data-verdict="missing"] { color: var(--wrong); }
 .judge-past summary { list-style: none; cursor: pointer; }
 .judge-past summary::-webkit-details-marker { display: none; }
 .judge-past[open] summary { background: var(--hover); }
@@ -152,19 +154,41 @@
 .takes-timeline { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
 .takes-bars { display: flex; align-items: flex-end; gap: var(--space-takes-bar-gap); height: var(--takes-chart-height); overflow-x: auto; }
 .takes-bar { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); flex: 1 1 0; min-width: var(--takes-bar-min); max-width: var(--takes-bar-max); height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.takes-bar-track { position: relative; flex: 1; border-radius: var(--radius-small); background: var(--hover); overflow: hidden; }
-.takes-bar-accurate, .takes-bar-memory { position: absolute; inset: auto 0 0; height: calc(var(--takes-share) * 100%); }
+.takes-bar-track { position: relative; flex: 1; border-radius: var(--radius-small); outline: var(--hairline) solid var(--ink-3); outline-offset: calc(-1 * var(--hairline)); overflow: hidden; }
+.takes-bar-reach { position: absolute; inset: auto 0 0; height: calc(var(--takes-reached) * 100%); background: var(--hover); }
+.takes-bar-accurate, .takes-bar-memory { position: absolute; inset: auto 0 0; height: calc(var(--takes-share) * var(--takes-reached) * 100%); }
 .takes-bar-accurate { background: var(--accent-soft); }
 .takes-bar-memory { background: var(--accent); }
 .takes-bar[data-kind="drill"] .takes-bar-track { outline: var(--hairline) dashed var(--ink-3); outline-offset: calc(-1 * var(--hairline)); }
 .takes-bar-number { color: var(--ink-3); font-size: var(--text-note); text-align: center; font-variant-numeric: tabular-nums; }
 @media (hover: hover) and (pointer: fine) { .takes-bar:hover .takes-bar-track { outline: var(--focus-width) solid var(--accent); outline-offset: calc(-1 * var(--focus-width)); } }
-.takes-key { display: flex; gap: var(--space-4); margin: 0; color: var(--ink-2); font-size: var(--text-note); }
+.takes-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; color: var(--ink-2); font-size: var(--text-note); }
 .takes-key span::before { content: ""; display: inline-block; width: var(--space-2); height: var(--space-2); margin-inline-end: var(--space-1); border-radius: var(--radius-meter); vertical-align: baseline; }
 .takes-key-accurate::before { background: var(--accent-soft); }
 .takes-key-memory::before { background: var(--accent); }
+.takes-key-unreached::before { outline: var(--hairline) solid var(--ink-3); outline-offset: calc(-1 * var(--hairline)); background: transparent; }
+.takes-key-drill::before { outline: var(--hairline) dashed var(--ink-3); outline-offset: calc(-1 * var(--hairline)); background: var(--hover); }
 /* On a phone a take's figures go under its name, so neither is squeezed into a column. */
 @media (max-width: 700px) {
   .sheet-row.takes-row { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
   .sheet-row.takes-row > span:last-child { white-space: normal; }
 }
+/* Once the verdict is in, the judge and the question step back so the card starts high. */
+.judge-stage[data-phase="feedback"] .judge-face-large { width: var(--judge-face-small); height: var(--judge-face-small); }
+.judge-stage[data-phase="feedback"] .judge-face-box { padding-bottom: var(--space-3); }
+.slab-sheet-content .judge-stage[data-phase="feedback"] .judge-question { font-size: var(--text-report-value); }
+/* The jelly's top and its sweat drops clear the sheet's header. */
+.judge-face-box { padding-top: var(--space-3); }
+.judge-card ::marker { color: var(--ink); }
+/* Takes is as tall as its list, as the judge's sheet is, so a few takes don't leave a screen of empty sheet. */
+.slab-sheet[aria-label="Takes"] { top: auto; max-height: calc(100% - var(--space-report-top)); }
+.slab-sheet[aria-label="Takes"] .slab-sheet-scroll { flex: 0 1 auto; }
+/* While a notice shows (Deleted take 2 · Undo), a sheet makes room under its rows, so the notice never covers the last row
+   or the row that has focus. */
+:root:has(#toast:not([hidden])) .slab-sheet .slab-sheet-content { padding-bottom: var(--space-sheet-notice-clear); }
+:root:has(#toast:not([hidden])) .slab-sheet .sheet-row { scroll-margin-bottom: var(--space-sheet-notice-clear); }
+/* Its scroll area already ends at the footer, which the notice rests on. */
+.slab-sheet:has(.slab-sheet-footer) { --space-sheet-notice-clear: calc(var(--space-toast-height) + var(--space-4)); }
+/* A sheet with a footer: notices rest above the footer instead (Sheet measures it). */
+:root:has(.slab-sheet:not([hidden]):not([inert]) .slab-sheet-footer) { --space-toast-bottom: calc(var(--space-sheet-footer) - var(--space-slab-overhang) + var(--space-2)); }
+@media (max-width: 700px) { .slab-sheet[aria-label="Takes"] { max-height: calc(100% - var(--space-5)); } }

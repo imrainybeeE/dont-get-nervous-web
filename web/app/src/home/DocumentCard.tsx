@@ -16,10 +16,14 @@ const box = (element: Element): Box => {
   const { left, top, right, bottom } = element.getBoundingClientRect();
   return { left, top, right, bottom };
 };
+/** The screen a menu may use: above any notices showing at its foot, which sit over menus and would hide its items. */
 function visibleArea(): Box {
   const view = window.visualViewport;
   const left = view?.offsetLeft ?? 0, top = view?.offsetTop ?? 0;
-  return { left, top, right: left + (view?.width ?? window.innerWidth), bottom: top + (view?.height ?? window.innerHeight) };
+  const bottom = top + (view?.height ?? window.innerHeight);
+  const notices = document.querySelector<HTMLElement>(".dgn-toast-viewport");
+  const above = notices?.childElementCount ? notices.getBoundingClientRect().top : bottom;
+  return { left, top, right: left + (view?.width ?? window.innerWidth), bottom: Math.min(bottom, above) };
 }
 
 export function DocumentCard({ document, evidence, index, count: cards, dragging, onArm, onMove }: {
@@ -77,9 +81,31 @@ export function DocumentCard({ document, evidence, index, count: cards, dragging
     return () => window.removeEventListener("pointerdown", outside, true);
   }, [open]);
   const close = () => {
-    const keys = opened?.by === "keys";
+    // Focus inside the closing menu (which goes inert) would drop to the page; it goes back to the menu's button.
+    const back = opened?.by === "keys" || !!menu.current?.contains(globalThis.document.activeElement);
     setOpened(undefined);
-    if (keys) more.current?.focus({ preventScroll: true });
+    if (back) more.current?.focus({ preventScroll: true });
+  };
+  // The copy's notice sits over the foot of the screen, where a copy near the end of the list lands: it scrolls into
+  // the open part of the screen.
+  const showCopy = (id: string | undefined) => {
+    if (!id) return;
+    let frames = 20;
+    const place = () => {
+      const copy = globalThis.document.querySelector<HTMLElement>(`.home-card-slot[data-id="${CSS.escape(id)}"]:not([data-leaving])`);
+      if (!copy) { if (--frames > 0) requestAnimationFrame(place); return; }
+      const focus = globalThis.document.activeElement;
+      if (!focus || focus === globalThis.document.body || root.current?.contains(focus)) copy.querySelector<HTMLElement>(".home-document")?.focus({ preventScroll: true });
+      const notices = globalThis.document.querySelector<HTMLElement>(".dgn-toast-viewport")?.getBoundingClientRect();
+      const bottom = notices && notices.height > 0 ? notices.top : window.innerHeight;
+      const box = copy.getBoundingClientRect();
+      if (box.bottom <= bottom) return;
+      let scroller: HTMLElement | null = copy.parentElement;
+      while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+      const by = { top: box.bottom - bottom + box.height / 4, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" as const : "smooth" as const };
+      if (scroller) scroller.scrollBy(by); else window.scrollBy(by);
+    };
+    requestAnimationFrame(place);
   };
   const startRename = () => {
     setOpened(undefined); setDraft(document.title); editingNow.current = true; setEditing(true);
@@ -169,7 +195,7 @@ export function DocumentCard({ document, evidence, index, count: cards, dragging
         }
       }}>
       <button type="button" role="menuitem" tabIndex={-1} onClick={item(startRename, true)}>Rename</button>
-      <button type="button" role="menuitem" tabIndex={-1} onClick={item(() => void duplicate(actions, document, toast))}>Duplicate</button>
+      <button type="button" role="menuitem" tabIndex={-1} onClick={item(() => void duplicate(actions, document, toast).then(showCopy))}>Duplicate</button>
       <button type="button" role="menuitem" tabIndex={-1} disabled={index === 0} onClick={item(() => onMove(-1))}>Move earlier</button>
       <button type="button" role="menuitem" tabIndex={-1} disabled={index === cards - 1} onClick={item(() => onMove(1))}>Move later</button>
       <button type="button" role="menuitem" tabIndex={-1} onClick={item(() => void archive(actions, document, toast))}>Archive</button>

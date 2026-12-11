@@ -68,6 +68,8 @@ await page.getByRole("button", { name: "Keep it" }).click();
 await page.waitForTimeout(1500);
 const toast = await page.evaluate(() => document.querySelector("#toast")?.textContent ?? "");
 ok("keeping it says so and offers its report", /Take kept/.test(toast) && /See report/.test(toast), toast);
+ok("and See report has focus", await page.evaluate(() => document.activeElement?.textContent === "See report"),
+  await page.evaluate(() => document.activeElement?.textContent || document.activeElement?.tagName));
 await page.locator("#toast").getByRole("button", { name: "See report" }).click();
 await page.waitForTimeout(1500);
 const report = await page.evaluate(() => { const s = document.querySelector(".report-sheet"); return s && !s.hidden && !s.inert ? s.textContent.replace(/\s+/g, " ") : ""; });

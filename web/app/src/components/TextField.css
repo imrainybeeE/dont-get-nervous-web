@@ -4,7 +4,7 @@
 .dgn-field-input::placeholder { color: var(--ink-3); opacity: 1; }
 .dgn-field-input[aria-invalid="true"] { border-color: var(--wrong); }
 /* One ring, not a red edge inside a green one: a field with a problem keeps its colour when focused. */
-.dgn-field-input[aria-invalid="true"]:focus-visible { outline-color: var(--wrong); }
+.dgn-field-input[aria-invalid="true"]:focus-visible { outline-color: var(--wrong); outline-offset: calc(-1 * var(--hairline)); }
 .dgn-field-input:focus-visible, .dgn-field.dgn-preview-focused .dgn-field-input { outline: var(--focus-width) solid var(--accent); outline-offset: var(--space-1); }
 .dgn-field.dgn-preview-hover .dgn-field-input { border-color: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .dgn-field-input:not(:disabled):not([aria-invalid="true"]):hover { border-color: var(--accent); } }

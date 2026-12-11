@@ -33,6 +33,11 @@ export interface StudentMessage {
   readonly action: MessageAction;
 }
 
+/** The fix to show beside a button: nothing when it only repeats the button ("Try again." above Try again). */
+export function fixBeside(message: StudentMessage, button: string): string | undefined {
+  return message.fix.replace(/\.$/, "") === button ? undefined : message.fix;
+}
+
 // A new backend reason must be handled explicitly. Never show exception payloads,
 // which can contain private material or messages written by external services.
 function unhandled(kind: never): never {
@@ -55,7 +60,7 @@ export function rehearsalErrorMessage(description: string): StudentMessage {
 export function speechMessage(reason: SpeechIOErrorReason): StudentMessage {
   const kind = reason.kind;
   switch (kind) {
-    case "microphonePermissionDenied": return { text: "Microphone access was denied.", fix: "Allow microphone access in your browser, then try again.", action: "allowMicrophone" };
+    case "microphonePermissionDenied": return { text: "Microphone access was denied.", fix: "Allow the microphone for this site in your browser's settings. On an iPad: Settings › Apps › Safari › Microphone.", action: "allowMicrophone" };
     case "modelNotInstalled": return { text: "Speech recognition for this language isn't installed.", fix: "Download it to practise on this device.", action: "installSpeechModel" };
     case "unsupportedLocale": return { text: "This browser can't recognise speech in this language.", fix: "Try another browser that supports your language.", action: "dismiss" };
     case "audioEngine": return { text: "Something went wrong with the audio.", fix: "Check your microphone or speakers, then try again.", action: "retry" };
@@ -88,11 +93,11 @@ export function providerMessage(reason: ProviderErrorReason): StudentMessage {
       : { text: "Your AI usage allowance has run out.", fix: "Check your AI usage limits or choose another AI service in settings.", action: "openSettings.ai" };
     case "refused": return { text: "The AI couldn't help with that request.", fix: "Try asking a different question about your speech.", action: "dismiss" };
     case "badResponse": return { text: "The AI sent a reply we couldn't use.", fix: "Try again.", action: "retry" };
-    case "rateLimited": return { text: "The AI has received too many requests.", fix: "Wait a little before trying again.", action: "retry" };
-    case "overloaded": return { text: "The AI service is busy.", fix: "Wait a little before trying again.", action: "retry" };
-    case "tryAgainLater": return { text: "The AI is unavailable for now.", fix: "Try again later.", action: "retry" };
+    case "rateLimited": return { text: "The AI has received too many requests.", fix: "It usually clears within a minute.", action: "retry" };
+    case "overloaded": return { text: "The AI service is busy.", fix: "It usually clears within a minute.", action: "retry" };
+    case "tryAgainLater": return { text: "The AI is unavailable for now.", fix: "It may be back in a few minutes.", action: "retry" };
     case "timeout": return { text: "The AI took too long to reply.", fix: "Try again.", action: "retry" };
-    case "http": return { text: "The AI service couldn't complete your request.", fix: "Try again later, or check AI settings if it keeps happening.", action: "retry" };
+    case "http": return { text: "The AI service couldn't complete your request.", fix: "If it keeps happening, check AI settings.", action: "retry" };
   }
   return unhandled(kind);
 }

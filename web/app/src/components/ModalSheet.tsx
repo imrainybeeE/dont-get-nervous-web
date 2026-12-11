@@ -67,7 +67,9 @@ export function ModalSheet({ open, labelledBy, onRequestClose, onClosed, onBack,
       if (!layer.current?.open) return;
       layer.current.close();
       const back = opener.current;
-      if ((!document.activeElement || document.activeElement === document.body) && back?.isConnected) back.focus({ preventScroll: true });
+      // WebKit can leave focus on the closed dialog's own button rather than the page.
+      const lost = !document.activeElement || document.activeElement === document.body || layer.current.contains(document.activeElement);
+      if (lost && back?.isConnected) back.focus({ preventScroll: true });
       closed.current?.();
     }, () => undefined);
   }, [open]);

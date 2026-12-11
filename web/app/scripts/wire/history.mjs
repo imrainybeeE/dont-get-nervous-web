@@ -54,8 +54,19 @@ await withApp(async base => {
   const forward = await state();
   ok("Forward opens the empty tab", forward.tab === "Empty notes", forward);
   ok("the highlight follows Forward", forward.lensOnTab, forward);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   await page.keyboard.press("r"); await page.waitForTimeout(800);
-  ok("R does nothing on the empty tab", (await state()).mode !== "rehearse", await state());
+  ok("R does nothing on the empty tab", (await state()).mode !== "rehearse" && (await state()).words === 0, await state());
+  const notice = () => page.evaluate(() => { const toast = document.querySelector("#toast"); return toast && !toast.hidden ? toast.textContent : ""; });
+  ok("but says why", /Write your speech in this tab first/.test(await notice()), await notice());
+  for (const press of [() => page.click("#rehearse", { force: true }), () => page.click("#blackout", { force: true }),
+    async () => { await page.click("#more"); await page.waitForTimeout(300); await page.getByRole("menuitem", { name: "Drill a part" }).click({ force: true }); }]) {
+    await page.evaluate(() => { document.querySelector("#toast").hidden = true; });
+    await press(); await page.waitForTimeout(800);
+    const after = await state();
+    ok("a tap on Rehearse, Blackout or Drill says why too, and starts nothing", after.mode !== "rehearse" && /Write your speech/.test(await notice())
+      && await page.locator(".slab-sheet:not([hidden]):not([inert])").count() === 0, { mode: after.mode, notice: await notice() });
+  }
   ok("no page errors", errors.length === 0, errors);
   await browser.close();
 });

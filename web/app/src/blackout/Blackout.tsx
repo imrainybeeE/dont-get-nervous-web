@@ -354,7 +354,7 @@ export function Blackout({ session, onFinish, onRecoverStart, onExit, onStartOve
         </div>}
       </div>
       <div ref={flashRef} className="bo-flash" aria-hidden="true" />
-      <button ref={exitRef} type="button" className={`bo-exit${exitShown ? " shown" : ""}`}
+      <button ref={exitRef} type="button" className={`bo-exit${exitShown || paused ? " shown" : ""}`}
         aria-keyshortcuts="Escape" onFocus={showExit} onBlur={hideExitLater} onClick={() => void leave(false)}>Exit</button>
       {/* Paused, the way back (Resume) stays in view, however the pause came (P, a tap, the button). */}
       <nav ref={controlsRef} className={`bo-controls${controlsShown || failed || paused ? " shown" : ""}`} aria-label="Rehearsal">

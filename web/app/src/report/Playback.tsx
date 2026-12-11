@@ -72,7 +72,8 @@ function SpeechMap({ speech, current, playable, onPlay }: { speech: readonly Spe
           {spoken && <span className="report-hidden">{spoken}</span>}
           {run.pieces.map((piece, pieceIndex) => piece.token === undefined ? piece.text
             : playable?.(piece.token)
-              ? <button key={pieceIndex} type="button" className={current === piece.token ? "report-word-current" : undefined}
+              // A shortcut for the pointer: the keyboard has the play button and the seek slider, not a stop per word.
+              ? <button key={pieceIndex} type="button" tabIndex={-1} className={current === piece.token ? "report-word-current" : undefined}
                   aria-current={current === piece.token ? "true" : undefined} onClick={() => onPlay(piece.token!)}>{piece.text}</button>
               : <span key={pieceIndex} className={current === piece.token ? "report-word-current" : undefined}>{piece.text}</span>)}
         </span>;

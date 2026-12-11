@@ -49,6 +49,10 @@ const unavailableLibrary: StudentMessage = {
 export type TakeRow = StoredTake & { readonly demo: boolean | undefined };
 /** How much of the script a take must reach to count as a full run. */
 const fullRun = 0.9;
+/** Where a run that stopped short of a full run stopped, 0–1. A drill covers only its part, so it never "stops". */
+export function stoppedAt(row: StoredTake, reached: number | undefined): number | undefined {
+  return row.mode.kind === "drill" || reached === undefined || reached >= fullRun ? undefined : reached;
+}
 export interface OpenedTake {
   readonly row: TakeRow;
   readonly detail: TakeDetail;
@@ -60,6 +64,8 @@ export interface TakesSnapshot {
   readonly rows: readonly TakeRow[];
   /** Each take's number, oldest first. Deleted takes keep their numbers, so deleting Take 1 never makes Take 2 "Take 1". */
   readonly numbers: ReadonlyMap<string, number>;
+  /** How much of the script each take reached, 0–1. */
+  readonly reached: ReadonlyMap<string, number>;
   readonly trends: TrendEvidence | undefined;
   readonly loading: boolean;
   readonly busyTakeID: string | undefined;
@@ -73,7 +79,7 @@ const takeWrites = new Map<TakesController, (scriptID: string) => void>();
 
 export class TakesController {
   readonly #listeners = new Set<Listener>();
-  #state: TakesSnapshot = { rows: [], numbers: new Map(), trends: undefined, loading: true, busyTakeID: undefined, undoTakeID: undefined, message: undefined };
+  #state: TakesSnapshot = { rows: [], numbers: new Map(), reached: new Map(), trends: undefined, loading: true, busyTakeID: undefined, undoTakeID: undefined, message: undefined };
   #unsubscribe?: () => void;
   #generation = 0;
   #mutation?: Promise<void>;
@@ -132,12 +138,12 @@ export class TakesController {
     const generation = ++this.#generation;
     const active = () => generation === this.#generation && !this.backend.deviceRemoved;
     if (this.backend.deviceRemoved) {
-      this.#publish({ rows: [], numbers: new Map(), trends: undefined, undoTakeID: undefined, loading: false, message: undefined });
+      this.#publish({ rows: [], numbers: new Map(), reached: new Map(), trends: undefined, undoTakeID: undefined, loading: false, message: undefined });
       return;
     }
     const library = this.#library;
     if (!library) {
-      this.#publish({ rows: [], numbers: new Map(), trends: undefined, loading: false, message: unavailableLibrary });
+      this.#publish({ rows: [], numbers: new Map(), reached: new Map(), trends: undefined, loading: false, message: unavailableLibrary });
       return;
     }
     try {
@@ -155,9 +161,10 @@ export class TakesController {
       const trends = labelled.length ? buildTrends(details.filter(pair => eligible.has(pair.detail.id) && pair.report.reached >= fullRun).map(pair => pair.detail),
         new ScriptDocument(stored.script), this.scriptID) : undefined;
       const numbers = new Map([...rows, ...deleted].sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime()).map((take, index) => [take.id, index + 1]));
-      this.#publish({ rows: labelled, numbers, trends, loading: false, message: undefined });
+      const reached = new Map(details.map(pair => [pair.detail.id, pair.report.reached]));
+      this.#publish({ rows: labelled, numbers, reached, trends, loading: false, message: undefined });
     } catch (error) {
-      if (active()) this.#publish({ rows: [], numbers: new Map(), trends: undefined, loading: false, message: messageForError(error) });
+      if (active()) this.#publish({ rows: [], numbers: new Map(), reached: new Map(), trends: undefined, loading: false, message: messageForError(error) });
     }
   };
 

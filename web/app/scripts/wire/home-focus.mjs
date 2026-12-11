@@ -40,6 +40,14 @@ async function run(base) {
     await byMenu(left.length - 1, "Archive");
     now = await focused();
     ok("Archive of the last card moves focus to the one before it", now.card === left.at(-2), now);
+    // The same with the pointer: the menu is opened and its item clicked, not pressed.
+    const before = await page.locator(".home-card-slot:not([data-leaving]) .home-document").evaluateAll(cards => cards.map(card => card.getAttribute("aria-label")));
+    const slot = page.locator(".home-card-slot:not([data-leaving])").first();
+    await slot.hover(); await slot.locator(".home-more").click(); await page.waitForTimeout(400);
+    await page.getByRole("menuitem", { name: "Delete", exact: true }).click(); await page.waitForTimeout(900);
+    now = await focused();
+    ok(before.length > 1 ? "Delete clicked in a card's menu moves focus to the card now in its place" : "Deleting the last card with the pointer moves focus to New speech",
+      before.length > 1 ? now.card === before[1] : now.on === "New speech" || /home-new/.test(await page.evaluate(() => document.activeElement?.className ?? "")), now);
     ok("no page errors", errors.length === 0, errors);
   } finally { await browser.close(); }
 }

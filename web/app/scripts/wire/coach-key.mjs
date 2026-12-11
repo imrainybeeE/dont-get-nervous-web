@@ -149,6 +149,27 @@ await page.locator(".coach-error").getByRole("button", { name: "Try again" }).cl
 await page.waitForFunction(() => /Here you go\./.test(document.querySelector("#thread")?.textContent ?? ""), null, { timeout: 8000 }).catch(() => {});
 ok("Try again gets the answer and clears the error", /Here you go\./.test(await thread()) && await page.locator(".coach-error").count() === 0, await thread());
 ok("Try again doesn't repeat the student's message", (await thread()).split(" | ").filter(line => line === "And again").length === 1, await thread());
+// A reply that offers a drill and an edit, then can't finish (rate limited): using the edit leaves the drill offer and
+// the error with its Try again, instead of "no reply yet".
+const drillOffer = stream([{ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: "call_drill", type: "function", function: { name: "suggest_drill",
+  arguments: JSON.stringify({ start_sentence: 1, end_sentence: 1, reason: "This line slipped." }) } }] }, finish_reason: "tool_calls" }] }]);
+const opening2 = (await firstLine()).split(/(?<=\.)\s/)[0];
+replies.push(drillOffer, propose(opening2, "Hello to the whole room.", "Greets everyone."));
+let limitedAfter = false;
+await page.route("https://openrouter.ai/**", async route => {
+  if (route.request().method() !== "POST" || replies.length || !limitedAfter) return route.fallback();
+  await route.fulfill(failure(429, "Rate limit exceeded"));
+});
+limitedAfter = true;
+await send("Help me with the opening");
+await page.waitForFunction(() => /too many requests/.test(document.querySelector(".coach-error")?.textContent ?? ""), null, { timeout: 20000 }).catch(() => {});
+ok("the drill and the edit are offered above the error", await page.getByRole("button", { name: "Drill this" }).count() === 1 && await page.locator(".coach-proposal").getByRole("button", { name: "Use this" }).count() === 1, await thread());
+await page.locator(".coach-proposal").getByRole("button", { name: "Use this" }).click();
+await page.waitForTimeout(1200);
+limitedAfter = false;
+ok("using the edit keeps the error and its Try again", /too many requests/.test(await thread()) && await page.locator(".coach-error").getByRole("button", { name: "Try again" }).count() === 1, await thread());
+ok("and doesn't say the message has no reply yet", !/has no reply yet/.test(await thread()), await thread());
+ok("and the drill offer stays", await page.getByRole("button", { name: "Drill this" }).count() === 1, await thread());
 ok("no page errors", errors.length === 0, JSON.stringify(errors));
 await browser.close();
 process.exit(fails ? 1 : 0);

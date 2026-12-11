@@ -10,9 +10,19 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>don't get nervous!</title>
+    <!-- Paints before the app's script and styles arrive; if they never do, a way out appears after a few seconds. -->
+    <style>
+      :where(html, body, #root) { height: 100%; margin: 0; }
+      :where(body) { background: #e4e8e1; color: #4a544d; font: 15px/1.5 system-ui, sans-serif; }
+      @media (prefers-color-scheme: dark) { :where(body) { background: #0f110f; color: #b3beb6; } }
+      .boot-wait { box-sizing: border-box; height: 100%; display: grid; place-content: center; padding: 24px; text-align: center; opacity: 0; animation: boot-wait 300ms 6s forwards; }
+      .boot-wait p { margin: 0 0 8px; }
+      .boot-wait a { color: inherit; font-weight: 600; }
+      @keyframes boot-wait { to { opacity: 1; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot-wait"><p>Still loading. Check your internet connection.</p><p><a href="">Reload</a></p></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

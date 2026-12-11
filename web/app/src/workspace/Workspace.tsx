@@ -9,7 +9,7 @@ import type { Tab } from "./fixtures.ts";
 import { initialLayout, installWorkspace, type LayoutTarget, type WorkspaceMode, type OpenMenu, type WorkspaceView, type Rename, type ToastAction, type ToastActions, type SheetKind } from "./controller.ts";
 import { useDocumentActions, type DocumentView, type StoredScript } from "../data/documents.ts";
 import { workspaceMessages, workspaceTabs, type WorkspaceMessage } from "../data/workspaceTabs.ts";
-import { coachProblem, coachWaitText, drillPart, useCoachThread, withoutSentenceLabels, type CoachProblem } from "../data/coach.ts";
+import { coachProblem, coachWaitText, drillPart, drillStillFits, useCoachThread, withoutSentenceLabels, type CoachProblem } from "../data/coach.ts";
 import type { Range } from "../../../src/Support/Range.ts";
 import { AiInline, AiText } from "../components/AiText.tsx";
 import { useSettings, useSettingsActions } from "../data/settings.ts";
@@ -31,6 +31,7 @@ import type { ScriptSession } from "../script/ScriptView.tsx";
 import type { RehearsalSession } from "../../../src/Rehearsal/index.ts";
 import { ReportSheet } from "../report/ReportSheet.tsx";
 import { ToastBridge } from "../components/Toast.tsx";
+import { CopyName } from "../components/CopyName.tsx";
 import { appearanceData } from "../data/appearance.ts";
 import { showSentence } from "./showSentence.ts";
 import { TakesSheet } from "../sheets/TakesSheet.tsx";
@@ -84,7 +85,7 @@ function Sidebar({title, tabs, current, rename, layout, menu, keyFor, initial}: 
         <span className="lens glass" aria-hidden="true" data-liquid="" data-liquid-bezel="10" data-liquid-strength="8" data-liquid-frost="0"></span>
         {tabs.map(tab => <li key={keyFor(tab.id)}>{rename?.id === tab.id
           ? <div className="tab renaming" data-id={tab.id} aria-current={current === tab.id ? "page" : undefined}><input defaultValue={rename.fresh ? "" : tab.name} placeholder="Tab name" aria-label="Tab name" /></div>
-          : <button className="tab" data-id={tab.id} title={tab.name} aria-current={current === tab.id ? "page" : undefined}>{tab.name}</button>}</li>)}
+          : <button className="tab" data-id={tab.id} title={tab.name} aria-label={tab.name} aria-current={current === tab.id ? "page" : undefined}><CopyName name={tab.name}/></button>}</li>)}
       </ul>
       <button className="glass round sb-close" id="close-sidebar" data-liquid="" data-liquid-bezel="10" data-liquid-strength="10" data-liquid-frost="1" aria-label="Back to the script"><svg className="icon"><use href="#i-fwd"/></svg></button>
       <button className="add-tab" id="add-tab"><svg className="icon"><use href="#i-plus"/></svg>Add tab</button>
@@ -179,8 +180,8 @@ function Toolbar({layout, menu, mode, blank}: {layout: LayoutTarget; menu: OpenM
 <div className="toolbar glass glass--dense" id="toolbar" inert={layout.covered} role="toolbar" aria-label="Script actions" data-liquid="" data-liquid-bezel="14" data-liquid-strength="15.4" data-liquid-frost="3">
       <span className="press-lens" aria-hidden="true"></span>
       <button className="seg" id="toggle-sidebar" aria-controls="sidebar" aria-expanded={layout.side} inert={rehearsing} aria-label="Sidebar" title={`Sidebar (${modifier}\\)`}><svg className="icon"><use href="#i-side"/></svg></button>
-      <button className={rehearsing ? "seg wide glass--tint-whole" : "seg wide glass glass--tint glass--tint-inset"} id="rehearse" disabled={blank} title={rehearsing ? "Stop (R)" : "Rehearse (R)"} aria-label={rehearsing ? "Stop" : "Rehearse"}><span className="swap" aria-hidden="true"><svg className="icon mic"><use href="#i-mic"/></svg><svg className="icon stop"><use href="#i-stop"/></svg></span><span className="swap labels" aria-hidden="true"><span className="start-label">Rehearse</span><span className="stop-label">Stop</span></span></button>
-      <button className="seg" id="blackout" disabled={blank} inert={rehearsing} aria-label="Blackout" title="Blackout (B)"><svg className="icon"><use href="#i-blackout"/></svg></button>
+      <button className={rehearsing ? "seg wide glass--tint-whole" : "seg wide glass glass--tint glass--tint-inset"} id="rehearse" aria-disabled={blank || undefined} title={blank ? "Write your speech in this tab to rehearse it" : rehearsing ? "Stop (R)" : "Rehearse (R)"} aria-label={rehearsing ? "Stop" : "Rehearse"}><span className="swap" aria-hidden="true"><svg className="icon mic"><use href="#i-mic"/></svg><svg className="icon stop"><use href="#i-stop"/></svg></span><span className="swap labels" aria-hidden="true"><span className="start-label">Rehearse</span><span className="stop-label">Stop</span></span></button>
+      <button className="seg" id="blackout" aria-disabled={blank || undefined} inert={rehearsing} aria-label="Blackout" title={blank ? "Write your speech in this tab to rehearse it" : "Blackout (B)"}><svg className="icon"><use href="#i-blackout"/></svg></button>
       <button className="seg" id="toggle-coach" aria-controls="coach" aria-expanded={layout.coach} inert={rehearsing} aria-label="Coach" title={`Coach (${modifier}J)`}><svg className="icon"><use href="#i-coach"/></svg></button>
       <button className="seg" id="more" inert={rehearsing} aria-label="More" aria-haspopup="menu" aria-expanded={menu === "more-menu"} title="More"><svg className="icon"><use href="#i-more"/></svg></button>
     </div>
@@ -193,10 +194,11 @@ function Toolbar({layout, menu, mode, blank}: {layout: LayoutTarget; menu: OpenM
     </div>
     
 </>; }
-function Menus({email}: {email: string | undefined}) { return <>
+function Menus({email, blank}: {email: string | undefined; blank: boolean}) { return <>
 <div className="menu glass glass--dense" id="more-menu" role="menu" tabIndex={-1} data-liquid="" data-liquid-bezel="18" data-liquid-strength="15.4" data-liquid-frost="10" hidden>
-    <button role="menuitem" data-act="drill"><svg className="icon"><use href="#i-target"/></svg>Drill a part</button>
-    <button role="menuitem" data-act="judge"><svg className="icon"><use href="#i-gavel"/></svg>Judge round</button>
+    {/* A tab with no words yet has nothing to drill or be asked about; its takes and options are still there. */}
+    <button role="menuitem" data-act="drill" aria-disabled={blank || undefined}><svg className="icon"><use href="#i-target"/></svg>Drill a part</button>
+    <button role="menuitem" data-act="judge" aria-disabled={blank || undefined}><svg className="icon"><use href="#i-gavel"/></svg>Judge round</button>
     <button role="menuitem" data-act="takes"><svg className="icon"><use href="#i-wave"/></svg>Takes</button>
     <button role="menuitem" data-act="rename"><svg className="icon"><use href="#i-pencil"/></svg>Rename tab</button>
     <button role="menuitem" data-act="delete"><svg className="icon"><use href="#i-trash"/></svg>Delete tab</button>
@@ -276,6 +278,8 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
   const [report, setReport] = useState<{scriptID: string; takeID: string; demo: boolean; open: boolean; reaction?: TakeReaction | undefined; fromTakes?: boolean}>();
   /** The Blackout take being saved; the report opens on it once the light is back. */
   const blackoutTake = useRef<Promise<string | undefined>>(undefined);
+  /** Blackout takes Start over already threw away. */
+  const thrownAway = useRef(new Set<string>());
   /** The drill chosen in the Drill sheet; the next Rehearse on its tab runs it. */
   const nextDrill = useRef<{tabID: string; controller: RehearsalController}>(undefined);
   // The stored document is the truth; tabs still being created or renamed here stay until the store catches up.
@@ -330,7 +334,7 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
     spokenLength.current = partialLength;
     if (chunk > 0) controller.current?.coachSpoke(chunk);
   }, [partialLength]);
-  const coachDrill = coach.state.drill && coach.state.drill.revision === coachDocument?.revision ? coach.state.drill : undefined;
+  const coachDrill = coach.state.drill && coachDocument && drillStillFits(coach.state.drill, coachDocument) ? coach.state.drill : undefined;
   const coachPanel: CoachPanel = {
     messages: coachMessages, partial: withoutSentenceLabels(coach.state.partialReply, coachDocument),
     wait: coach.state.wait && coachWaitText[coach.state.wait], notes: coach.state.providerNotes.map(note => note.text),
@@ -507,6 +511,7 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
   };
   /** Start over in Blackout: the old take is thrown away (releasing its lock) before the next one is made. */
   const startBlackoutOver = async (old: RehearsalSession) => {
+    thrownAway.current.add(old.takeID);
     await backend.discardRehearsal(old.takeID).catch(() => undefined);
     try {
       const next = await view.current.createBlackout(view.current.current);
@@ -548,9 +553,14 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
         <article className="script" id="script" inert={layout.covered}>
           {mode === "read" && <RecoveryNotice toast={(text, action) => controller.current?.toast(text, action)}
             onKept={(takeID, scriptID) => {
-              if (scriptID === view.current.current) controller.current?.toast("Take kept", {label: "See report", run: () => view.current.showReport(takeID)});
+              const here = scriptID === view.current.current;
+              if (here) controller.current?.toast("Take kept", {label: "See report", run: () => view.current.showReport(takeID)});
               else controller.current?.toast("Take kept. It's in that tab's Takes.");
-              requestAnimationFrame(() => controller.current?.refocus());
+              // The notice's See report is the next step, so it takes focus; without one, focus goes back to the script.
+              requestAnimationFrame(() => {
+                const report = here ? document.querySelector<HTMLElement>("#toast:not([hidden]) .toast-action") : null;
+                if (report) report.focus(); else controller.current?.refocus();
+              });
             }}
             onThrown={() => requestAnimationFrame(() => controller.current?.refocus())} />}
           {tab && (editingHere || !tab.document) && mode === "read" && !isTemp(tab.id)
@@ -562,6 +572,8 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
                   // Focusable only while it holds that focus, so clicks on the script still behave as clicks on the page.
                   const script = byKey ? document.getElementById("script") : null;
                   if (script) {
+                    // Safari types into the caret's field even when focus is elsewhere, so the caret goes too.
+                    getSelection()?.removeAllRanges();
                     script.tabIndex = -1;
                     script.addEventListener("blur", () => script.removeAttribute("tabindex"), {once: true});
                     script.focus({preventScroll: true});
@@ -610,6 +622,7 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
           }}
           onRehearseAgain={mode => {
             closeReport();
+            if (TakeMode.isBlackout(mode)) { controller.current?.blackout(); return; }
             if (mode.kind !== "drill") { controller.current?.rehearse(); return; }
             // The same part, asking for the same clean runs in a row; if the script has changed so that part is gone,
             // Drill a part opens instead, to choose again.
@@ -624,7 +637,7 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
           }} /></ToastBridge>}
       </main>
       <Coach panel={coachPanel} layout={layout} />
-      <Menus email={account.email} />
+      <Menus email={account.email} blank={!tab?.document} />
     </div>
     <p className="sr-only" id="announce" inert={!!blackout} role="status" aria-live="polite"></p>
 {earlier.length > 0 && <div className="toast-earlier-stack" inert={!!blackout}>{earlier.map(notice => <div key={notice.id} className="toast glass glass--dense toast-earlier" role="status">{notice.text}{notice.actions.map(action => <button key={action.label} type="button" className="toast-action" onClick={() => { dropEarlier(notice.id); action.run(); }}>{action.label}</button>)}
@@ -635,7 +648,8 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
     {blackout && <Blackout session={blackout} onFinish={() => { blackoutTake.current = saveBlackout(blackout); }}
       onExit={() => {
         controller.current?.leaveBlackout();
-        const saving = blackoutTake.current;
+        // Left with no outcome (during the dim, before a word): thrown away with a word, as when left later.
+        const saving = blackoutTake.current ?? (thrownAway.current.has(blackout.takeID) ? undefined : saveBlackout(blackout));
         blackoutTake.current = undefined;
         // No take to report: Blackout hands focus back to what opened it; if that was nothing (Safari never focuses a
         // tapped button), focus goes to the Blackout button rather than the page.

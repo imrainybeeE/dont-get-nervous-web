@@ -4,16 +4,16 @@ import { Button } from "../components/Button.tsx";
 import { coachWaitText } from "../data/coach.ts";
 import { Segmented } from "../components/Segmented.tsx";
 import { useJudgeRound, type JudgeFeedback, type JudgeRoundSnapshot, type JudgeSentence, type JudgeSession } from "../data/judge.ts";
-import { settingsHash } from "../data/messages.ts";
+import { fixBeside, settingsHash } from "../data/messages.ts";
 import { useSettings, useSettingsActions } from "../data/settings.ts";
 import { Buddy, type BuddyHandle } from "../mascot/Buddy.tsx";
 import { toughness } from "../settings/ai.ts";
-import { CheckIcon, CloseIcon, HalfIcon } from "../icons/Icons.tsx";
+import { CheckIcon, CloseIcon, PartlyIcon } from "../icons/Icons.tsx";
 import type { LiquidState } from "../mascot/liquid.ts";
 import { Sheet } from "./Sheet.tsx";
 
 const coverage: Record<JudgeFeedback["coverage"], string> = { strong: "Strong answer", partial: "Partly there", missing: "Missed it" };
-const verdictMark: Record<JudgeFeedback["coverage"], React.ReactNode> = { strong: <CheckIcon/>, partial: <HalfIcon/>, missing: <CloseIcon/> };
+const verdictMark: Record<JudgeFeedback["coverage"], React.ReactNode> = { strong: <CheckIcon/>, partial: <PartlyIcon/>, missing: <CloseIcon/> };
 const day = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
 
 function face(state: JudgeRoundSnapshot): LiquidState {
@@ -35,7 +35,7 @@ function PastRounds({ rounds, current }: { rounds: readonly JudgeSession[]; curr
         <details className="judge-past">
           <summary className="sheet-row">
             <span className="sheet-row-text"><AiInline text={exchange.question.text}/></span>
-            <span><span className="judge-dot" data-verdict={exchange.feedback!.coverage} aria-hidden="true"/>{coverage[exchange.feedback!.coverage]} · {day.format(round.startedAt)}</span>
+            <span><span className="judge-dot" data-verdict={exchange.feedback!.coverage} aria-hidden="true">{verdictMark[exchange.feedback!.coverage]}</span>{coverage[exchange.feedback!.coverage]} · {day.format(round.startedAt)}</span>
           </summary>
           <div className="judge-past-body">
             {exchange.answer?.text && <p><span className="sheet-small">You said</span> {exchange.answer.text}</p>}
@@ -95,7 +95,7 @@ export function JudgeSheet({ scriptID, open, onClose, onShowSentence }: {
     </>;
 
   return <Sheet title="Judge round" open={open} onClose={close} footer={footer}>
-    <section className="judge-stage">
+    <section className="judge-stage" data-phase={state.phase}>
       <div className="judge-face-box"><Buddy ref={buddy} role="judge" state={face(state)} className="judge-face-large" /></div>
       {state.question && state.phase !== "idle"
         ? <h1 className="judge-question"><AiInline text={state.question.text}/></h1>
@@ -114,7 +114,7 @@ export function JudgeSheet({ scriptID, open, onClose, onShowSentence }: {
         <p className={state.transcript ? "judge-answer" : "judge-answer judge-answer-empty"}>{state.transcript || "Answer out loud…"}</p>
       </div>}
       {state.phase === "assessing" && <p role="status">{state.wait ? coachWaitText[state.wait] : "Weighing your answer…"}</p>}
-      {error && <div className="sheet-error" role="alert"><p>{error.text}</p><p>{error.fix}</p></div>}
+      {error && <div className="sheet-error" role="alert"><p>{error.text}</p>{(!canRetry || fixBeside(error, "Try again")) && <p>{error.fix}</p>}</div>}
     </section>
     {/* The verdict is one card, tinted by how the answer landed, with what to keep and what to try beside each other. */}
     {state.phase === "feedback" && state.feedback && <section className="judge-feedback judge-card" data-verdict={state.feedback.coverage}>

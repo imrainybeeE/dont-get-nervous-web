@@ -69,8 +69,15 @@ test("a new speech is named from its text: the first heading, else the first sen
     ["My speech is about the importance of reading books every single day.", "The importance of reading books every single day"],
     ["I will talk about rivers today.", "I will talk about rivers today"],
     ["Good morning, Mr. Tan and teachers.", "Good morning, Mr. Tan and teachers"],
+    ["谢谢主持人。今天我的题目是网络安全。", "网络安全"],
+    ["Good morning everyone. My name is Aina and I am from SMK Damansara. Today my topic is the future of farming.", "The future of farming"],
+    ["Technology has changed the way every single student in our school learns and plays.", "Technology has changed"],
   ] as const) expect(titleFromText(opening), opening).toBe(title);
   expect(titleFromText("  \n\n ")).toBe("Untitled speech");
+  // Dictation often comes back unpunctuated, so the thanks at the end runs on from the topic.
+  expect(titleFromText("selamat pagi para hakim hari ini saya ingin bercakap tentang sampah di sekolah terima kasih")).toBe("Sampah di sekolah");
+  expect(titleFromText("good morning everyone today I will talk about why we need more trees thank you very much")).toBe("Why we need more trees");
+  expect(titleFromText("Today I will talk about why we should say thank you more.")).toBe("Why we should say thank you more");
   const { actions } = await open();
   const made = success(await actions.createDocument({ kind: "text", body: "Selamat pagi, para hakim. Hari ini saya ingin bercakap.", language: "ms" }));
   expect(made.title).toBe("Hari ini saya ingin bercakap");
@@ -80,6 +87,22 @@ test("a new speech is named from its text: the first heading, else the first sen
 test("a long opening is cut at its last comma before the limit, else at a word, and never ends in an ellipsis", () => {
   expect(titleFromText("Good morning honourable judges and distinguished guests of this school."), "no dangling joining word")
     .toBe("Good morning honourable judges");
+  expect(titleFromText("Have you ever wondered why the sky turns orange at sunset over the Straits of Malacca every evening?"),
+    "no dangling preposition").not.toMatch(/ over$/);
+  expect(titleFromText("今天我的题目是：保护环境。我们每天都在用塑料。"), "no colon after a lead-in").toBe("保护环境");
+  expect(titleFromText("Good morning. My topic today is: the power of kindness.")).toBe("The power of kindness");
+  expect(titleFromText("Assalamualaikum dan salam sejahtera. Para hakim yang dihormati. Sungai di belakang sekolah kami semakin tercemar."),
+    "a line that only names who is greeted").toBe("Sungai di belakang sekolah kami semakin tercemar");
+  expect(titleFromText("Students should sleep more. Here is why."), "a topic that starts with an addressee word").toBe("Students should sleep more");
+  expect(titleFromText("Hello judges, I want to share why everyone should learn to swim.")).toBe("Why everyone should learn to swim");
+  expect(titleFromText("Hello. I am Wei Jie, and I believe homework should be banned in every school."), "a self-introduction goes")
+    .toBe("I believe homework should be banned");
+  expect(titleFromText("Good morning everyone. The sky at sunset over the sea is something we all love to watch."), "no dangling verb")
+    .not.toMatch(/ is$/);
+  expect(titleFromText("Imagine walking to school the way every student in our town did fifty years ago."), "no dangling \"the way\"")
+    .not.toMatch(/the way$/);
+  expect(titleFromText("Ladies and gentlemen, distinguished guests, the river behind our school is dying."), "the people greeted go with the greeting")
+    .toBe("The river behind our school is dying");
   expect(titleFromText("Selamat pagi kepada semua hakim yang dihormati sekalian."))
     .toBe("Selamat pagi kepada semua hakim");
   expect(titleFromText("Good morning Pn. Aminah, En. Rahman and Dr. Tan.")).toBe("Good morning Pn. Aminah");
@@ -236,11 +259,15 @@ test("routes distinguish invalid, missing, loading, failure, pending payload and
   const doc = success(await actions.createDocument({ kind: "empty" }));
   const id = doc.tabs[0]!.script.id;
   const snap = backend.documents.getSnapshot();
-  expect(resolveDocumentRoute(snap, route(doc.id, id) + "/extra")).toEqual({ kind: "unavailable", reason: "invalidRoute" });
+  for (const link of [route(doc.id, id) + "/extra", "#/doc/" + doc.id + "//x", "#/doc/" + doc.id + "%2F", "#/doc/" + doc.id + "?x=1", "#/doc/" + doc.id + "?", "#/doc/" + doc.id + "#x"])
+    expect(resolveDocumentRoute(snap, link), "a speech that's here, after a garbled tab part, opens at its first tab")
+      .toMatchObject({ kind: "live", canonicalHash: route(doc.id, id) });
   expect(resolveDocumentRoute(snap, "#/doc/not-a-uuid/" + id)).toEqual({ kind: "unavailable", reason: "invalidRoute" });
   expect(resolveDocumentRoute(snap, route(doc.id, missing)), "a link to a speech that's here, with a tab it hasn't, opens its first tab")
     .toMatchObject({ kind: "live", canonicalHash: route(doc.id, id) });
   expect(resolveDocumentRoute(snap, route(missing, missing))).toMatchObject({ kind: "unavailable", reason: "notFound" });
+  expect(resolveDocumentRoute(snap, "#/doc/" + doc.id + "/not-a-tab"), "or a tab part that isn't an ID")
+    .toMatchObject({ kind: "live", canonicalHash: route(doc.id, id) });
   expect(resolveDocumentRoute(snap, "#/doc/" + doc.id), "a link without a tab opens the first tab")
     .toMatchObject({ kind: "live", canonicalHash: route(doc.id, id) });
   expect(resolveDocumentRoute(snap, "#/doc/" + missing)).toMatchObject({ kind: "unavailable", reason: "notFound" });

@@ -23,6 +23,8 @@ test("headline, whole-percent figures, duration, pace and nonzero counts use the
   expect(paceText(evidence)).toBe("3 minutes 12 seconds, 128 words a minute");
   expect(paceText({ ...evidence, paceUnit: "charactersPerMinute", report: { ...report, duration: 48 } })).toBe("48 seconds, 128 characters a minute");
   expect(paceText({ ...evidence, report: { ...report, pace: undefined } })).toBe("3 minutes 12 seconds");
+  expect(paceText({ ...evidence, report: { ...report, duration: 1, pace: 300 } }), "a second's pace is a guess").toBe("1 second");
+  expect(paceText({ ...evidence, report: { ...report, duration: 0, pace: undefined } }), "no time, no line").toBe("");
   expect(durationText(61)).toBe("1 minute 1 second");
   expect(targetText(18)).toBe("18 seconds over your target");
   expect(targetText(-12)).toBe("12 seconds under your target");
@@ -58,6 +60,8 @@ test("trouble text is ranked and linked only to the matching revision; historica
   expect(html).toContain("The script changed since this take");
   const empty = { ...evidence, report: { ...report, troubleSpots: [] } };
   expect(renderToStaticMarkup(<TroubleSpots evidence={empty}/>)).toContain("No sentence stood out. Nice and even.");
+  expect(renderToStaticMarkup(<TroubleSpots evidence={{ ...empty, report: { ...empty.report, reached: 0.2 } }}/>), "a stopped take isn't praised")
+    .toContain("No sentence stood out in what you said.");
 });
 
 test("trends need two eligible points and report the recent trouble window, with calendar labels", () => {
@@ -85,5 +89,6 @@ test("trends need two eligible points and report the recent trouble window, with
 test("a drill's report says what the drill came to", () => {
   expect(drillText({ passes: 3, streak: 3, needed: 3 })).toBe("Drilled this part: 3 clean runs in a row.");
   expect(drillText({ passes: 5, streak: 1, needed: 3 })).toBe("Drilled this part: 1 of 3 clean in a row, over 5 tries.");
+  expect(drillText({ passes: 0, streak: 0, needed: 3 })).toBe("Drilled this part: stopped before a try was finished.");
   expect(drillText({ passes: 1, streak: 0, needed: 2 })).toBe("Drilled this part: 0 of 2 clean in a row, over 1 try.");
 });

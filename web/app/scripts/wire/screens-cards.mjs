@@ -127,7 +127,8 @@ await withApp(async base => {
     ok("11 slider values use tabular numerals", sliders.length > 0 && sliders.every(slider => /tabular-nums/.test(slider.numerals)), sliders);
     ok("11 each slider shows its minimum and maximum under its ends", sliders.every(slider => slider.underEnds), sliders);
     // One scale for both, so the same number of runs sits at the same place on each.
-    ok("11 the two clean-run sliders share one scale", JSON.stringify(sliders.slice(0, 2).map(slider => slider.ends)) === JSON.stringify([["0 runs", "6 runs"], ["0 runs", "6 runs"]]), sliders);
+    // "Disappears" can't be 0, so it runs 1 to 6, drawn from where 1 is on "shrinks" (0 to 6).
+    ok("11 the two clean-run sliders share one scale", JSON.stringify(sliders.slice(0, 2).map(slider => slider.ends)) === JSON.stringify([["0 runs", "6 runs"], ["1 run", "6 runs"]]), sliders);
     await context.close();
   }
 

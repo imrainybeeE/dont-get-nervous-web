@@ -2,11 +2,12 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { ImportError, LanguageDetector, TesseractEngine, type ImportedDraft, type ImportFile,
   type FileImportOptions, type OCREngine } from "../../../src/ScriptImport/index.ts";
 import { ScriptLanguage, type Strictness } from "../../../src/ScriptModel/index.ts";
-import type { RecognitionRequest, SpeechSource } from "../../../src/ScriptTracking/index.ts";
+import type { RecognitionRequest, SpeechSource, TranscriptEvent } from "../../../src/ScriptTracking/index.ts";
+import { AsyncStream } from "../../../src/Support/AsyncStream.ts";
 import { LiveSpeechSource, SpeechIOError } from "../../../src/SpeechIO/index.ts";
 import type { Backend } from "../backend/Backend.ts";
 import { useBackend } from "../backend/BackendContext.tsx";
-import { createDocumentActions, shortTitle, titleFromText, type DocumentActionError } from "./documents.ts";
+import { createDocumentActions, onlyOpens, shortTitle, titleFromText, type DocumentActionError } from "./documents.ts";
 import { messageForError, type StudentMessage } from "./messages.ts";
 
 export type { ScriptLanguage, Strictness, ImportFile };
@@ -27,6 +28,8 @@ export interface ImportSnapshot {
   readonly error?: ImportFailure;
   readonly message?: StudentMessage;
   readonly route?: string;
+  /** While dictating: the last words heard, so the student can see it is listening. */
+  readonly heard?: string;
 }
 export type ImportBackend = Pick<Backend, "importer" | "documents" | "tabEditor" | "speechConsent" | "setSpeechConsent">;
 export interface ImportOptions {
@@ -65,6 +68,14 @@ function draftTitle(imported: ImportedDraft, source: ImportRoute): string {
   const read = (text: string) => text.replace(/(?<=^|\s)[|¦](?=\s|$)/gmu, symbol => likely[symbol] ?? symbol);
   return titleOf({ ...imported, body: read(imported.body), title: imported.title === undefined ? undefined : read(imported.title) });
 }
+/** The importer takes a short first line without a full stop as the title and leaves it out of the
+ *  text. A first line that greets, addresses the room or announces the topic is the speech's own opening, not its title:
+ *  it stays in the text, and the title is read from the opening as a whole. */
+function withOpening(imported: ImportedDraft): ImportedDraft {
+  const line = imported.title?.trim();
+  if (!line || imported.body.split("\n").some(text => headingText(text.trim()) === line)) return imported;
+  return onlyOpens(line) ? { ...imported, title: undefined, body: `${line}\n\n${imported.body}` } : imported;
+}
 function titleOf(imported: ImportedDraft): string {
   const lines = imported.body.split("\n").map(line => line.trim()).filter(Boolean);
   if (imported.title !== undefined && !lines.some(line => headingText(line) === imported.title)) return shortTitle(imported.title);
@@ -73,9 +84,30 @@ function titleOf(imported: ImportedDraft): string {
   return titleFromText(lines.filter(line => headingText(line) === undefined).join("\n"));
 }
 
+/** Text that is mostly not words: a binary file read as text gives control characters, replacement marks and stray
+ *  symbols, and no run of letters long enough to be a word. */
+export function looksBinary(body: string): boolean {
+  const text = body.trim();
+  if (!text) return false;
+  const odd = [...text].filter(character => /[\p{Cc}\p{Cn}\p{Co}\p{Cs}\uFFFD]/u.test(character) && !/[\n\r\t]/u.test(character)).length;
+  const word = /\p{L}{3,}|\p{Script=Han}{2,}/u.test(text);
+  // Bytes read as two-byte text turn into letters from many writing systems at once, run together with no spaces.
+  // A speech that greets in four languages has many writing systems too, but its words are spaced.
+  const scripts = writingSystems.filter(system => system.test(text)).length;
+  const spaced = (text.match(/\s/gu)?.length ?? 0) / [...text].length >= 0.03;
+  return odd > 0 && odd / [...text].length > 0.05 || !word && [...text].length < 20 || scripts >= 4 && !spaced;
+}
+const writingSystems = ["Latin", "Han", "Arabic", "Cyrillic", "Greek", "Hangul", "Thai", "Devanagari", "Tamil", "Hebrew", "Armenian",
+  "Georgian", "Ethiopic", "Bengali", "Hiragana", "Katakana", "Yi", "Tibetan", "Canadian_Aboriginal", "Cherokee"].map(name => new RegExp(`\\p{Script=${name}}`, "u"));
+/** Errors for files that turned out not to be text, which get their own message. */
+const notText = new WeakSet<object>();
+
 /** The student message for a failed import, worded for photos when they were the route (the shared wording is for files). */
 function routeMessage(source: ImportRoute, error: ImportFailure): StudentMessage {
   const message = messageForError(error);
+  // The core's own word for a text file it can't decode is the same case: bytes that aren't text.
+  const undecodable = error instanceof ImportError && error.reason.kind === "unreadable" && error.reason.message.startsWith("This text file couldn't be read");
+  if (notText.has(error) || undecodable) return { ...message, text: "This file isn't text the app can read.", fix: "Choose a text, Word, RTF, web page or PDF file, or paste your speech." };
   if (source !== "photos" || !(error instanceof ImportError)) return message;
   // An unreadable JPEG or PNG is damaged, not the wrong kind: choosing "a JPEG" again wouldn't help.
   if (error.reason.kind === "unreadable") return { ...message, text: "This photo can't be read.", fix: "It may be damaged. Take the photo again, or choose another one." };
@@ -188,7 +220,7 @@ export class ImportController {
       let next: ImportSnapshot = idle;
       try {
         job.abort.signal.throwIfAborted();
-        const imported = await operation(job);
+        const imported = withOpening(await operation(job));
         job.abort.signal.throwIfAborted();
         if (!imported.body.trim()) throw ImportError.empty();
         const detectedLanguage = LanguageDetector.detect(imported.body);
@@ -212,7 +244,10 @@ export class ImportController {
   // With no title of its own, a file is named after itself ("pidato BM final 2"); its first sentence makes a better one.
   fromFile = (file: File | ImportFile): Promise<void> => this.#run("file", job =>
     this.#backend.importer.fromFile(file, { loadPDF: cancellablePDF(job.abort.signal, this.#options.loadPDF) })
-      .then(draft => draft.title !== undefined && draft.title === file.name.replace(/(?<=.)\.[^.\s]+$/u, "") ? { ...draft, title: undefined } : draft));
+      .then(draft => {
+        if (looksBinary(draft.body)) { const error = ImportError.unreadable("This file isn't text."); notText.add(error); throw error; }
+        return draft.title !== undefined && draft.title === file.name.replace(/(?<=.)\.[^.\s]+$/u, "") ? { ...draft, title: undefined } : draft;
+      }));
   fromImages = (images: readonly (Uint8Array | Blob)[], languages?: readonly ScriptLanguage[]): Promise<void> => {
     const pages = [...images];
     return this.#run("photos", async job => {
@@ -257,11 +292,28 @@ export class ImportController {
         const stream = await source.start(req);
         job.abort.signal.throwIfAborted();
         this.#publish({ status: "dictating", source: "dictation" });
-        return stream;
+        return this.#showingHeard(stream);
       }, stop };
       try { return await this.#backend.importer.fromSpeechSource(wrapped, request); }
       finally { await stop(); }
     }, undefined, language);
+  #showingHeard(stream: AsyncStream<TranscriptEvent>): AsyncStream<TranscriptEvent> {
+    const said: string[] = [];
+    return new AsyncStream<TranscriptEvent>(out => void (async () => {
+      try {
+        for await (const event of stream) {
+          if (event.kind === "final") said.push(...event.words.map(word => word.text));
+          if ((event.kind === "final" || event.kind === "volatile") && this.#snapshot.status === "dictating") {
+            const all = [...said, ...event.kind === "volatile" ? event.words.map(word => word.text) : []];
+            const heard = (all.length > 14 ? "…" : "") + all.slice(-14).join(" ").replace(/(?<=\p{Script=Han}) (?=\p{Script=Han})/gu, "");
+            if (heard !== this.#snapshot.heard) this.#publish({ ...this.#snapshot, heard });
+          }
+          out.yield(event);
+        }
+        out.finish();
+      } catch (error) { out.finish(error); }
+    })());
+  }
   /** Finish preserves final words. Cancel discards all words and draft state. */
   finishDictation = async (): Promise<void> => {
     const job = this.#job;

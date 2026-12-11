@@ -53,13 +53,24 @@ await page.waitForTimeout(1500);
 const report = await page.evaluate(() => { const s = document.querySelector(".report-sheet"); return s && !s.hidden && !s.inert ? s.textContent.replace(/\s+/g, " ").slice(0, 80) : null; });
 ok("leaving opens the report of the new take", /Take 1/.test(report ?? ""), report ?? "");
 ok("the report says it was a Blackout take", /Take 1\s*Blackout/.test(report ?? ""), report ?? "");
+ok("its report offers Blackout again", await page.locator(".report-sheet .report-rehearse").innerText() === "Blackout again");
 await page.keyboard.press("Escape"); await page.waitForTimeout(500);
 await page.click("#more"); await page.waitForTimeout(300);
 await page.getByRole("menuitem", { name: "Takes" }).click(); await page.waitForTimeout(800);
 const takes = await page.locator(".slab-sheet .sheet-row").count();
 ok("only one take was kept", takes === 1, String(takes));
 const row = await page.locator(".slab-sheet .sheet-row").first().innerText();
-ok("Takes lists it as Blackout, not a full run", /Blackout/.test(row) && !/Full run/.test(row), row.replace(/\s+/g, " "));
+ok("Takes lists it as Blackout, not a run", /Blackout/.test(row) && !/· Run/.test(row), row.replace(/\s+/g, " "));
+// Left at once, while the room is still dimming: no take, but a word, and focus stays in the page.
+await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+await page.keyboard.press("b");
+await page.waitForSelector(".bo-scene", { timeout: 5000 });
+await page.keyboard.press("Escape");
+await page.waitForFunction(() => !document.querySelector(".bo-scene"), null, { timeout: 6000 }).catch(() => {});
+await page.waitForTimeout(800);
+const quick = await page.evaluate(() => ({ toast: document.querySelector("#toast")?.textContent ?? "", focus: document.activeElement === document.body ? "BODY" : document.activeElement?.id || document.activeElement?.tagName }));
+ok("leaving Blackout at once says nothing was kept", /Nothing was heard/.test(quick.toast), quick.toast);
+ok("and focus isn't dropped to the page", quick.focus !== "BODY", quick.focus);
 if (timed) {
   const mode = await page.evaluate(async () => {
     const { Backend } = await import("/src/backend/Backend.ts");

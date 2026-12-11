@@ -81,7 +81,8 @@ export function buildReport(detail: TakeDetail, document: ScriptDocument, option
   };
 }
 
-/** How one word went, as the report shows it. "memory": said while hidden or reduced to its first letter. */
+/** How one word went, as the report shows it. "memory": said while hidden or reduced to its first letter, even after a
+ *  first-letter peek, as the headline counts it; "hinted": said only after the whole word was shown. */
 export type WordKind = "memory" | "read" | "hinted" | "missed" | "unheard";
 /** Consecutive words that went the same way, with the text between them, so a highlight runs unbroken. */
 export interface SpeechRun { readonly kind: WordKind | undefined; readonly pieces: readonly { readonly text: string; readonly token?: number }[] }
@@ -90,8 +91,8 @@ export interface SpeechParagraph { readonly heading: string | undefined; readonl
 export function wordKind(detail: TakeDetail, token: number): WordKind {
   const outcome = detail.outcomes[token] ?? "notReached";
   if (outcome === "missed") return "missed";
-  if (outcome === "hintedInitial" || outcome === "hintedFull") return "hinted";
-  if (outcome !== "clean") return "unheard";
+  if (outcome === "hintedFull") return "hinted";
+  if (outcome !== "clean" && outcome !== "hintedInitial") return "unheard";
   return (detail.visibility[token] ?? "shown") === "shown" ? "read" : "memory";
 }
 

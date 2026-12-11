@@ -109,6 +109,21 @@ function SettingsScreen({ open: routed = true, over = false, opener, onClosed }:
     control.dataset.settingFocus = "";
     control.addEventListener("blur", () => { delete control.dataset.settingFocus; }, { once: true });
   }, [setting, shown]);
+  // On a phone the list and a section replace each other, so the control that had focus goes: opening a section puts
+  // focus on its way back; going back puts it on the row of the section just left.
+  const left = useRef<SectionID | undefined>(undefined);
+  useLayoutEffect(() => {
+    const was = left.current;
+    left.current = shown;
+    if (!onPhone || !open || was === shown) return;
+    // Focus already on something still shown (a setting a link landed on) stays; the tapped row, now hidden, or the
+    // slab itself (Safari focuses no tapped link) doesn't count.
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active !== document.body && active !== slab.current && active.isConnected && active.getClientRects().length > 0) return;
+    const target = shown ? slab.current?.querySelector<HTMLElement>(".settings-back")
+      : slab.current?.querySelector<HTMLElement>(`.settings-nav a[href="#/settings/${was}"]`);
+    target?.focus({ preventScroll: true });
+  }, [shown, onPhone, open]);
   // Focus goes back once the screen underneath is live again, which is when the route has left Settings.
   useLayoutEffect(() => {
     if (routed) return;

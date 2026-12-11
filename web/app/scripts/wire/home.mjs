@@ -48,6 +48,9 @@ await withApp(async base => {
     await rename(0, "A");
     await duplicate(0);
     ok("Duplicate makes a copy", (await titles()).includes("A (copy)"), await titles());
+    await page.waitForTimeout(300);
+    const focused = await page.evaluate(() => document.activeElement?.closest(".home-document")?.getAttribute("aria-label") ?? document.activeElement?.className);
+    ok("and focus moves to the copy", focused === "A (copy)", focused);
     await rename((await titles()).indexOf("A (copy)"), "B");
     await duplicate((await titles()).indexOf("A"));
     await rename((await titles()).indexOf("A (copy)"), "C");

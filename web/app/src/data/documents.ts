@@ -38,28 +38,40 @@ export type CreateDocumentInput =
  * handwriting often starts a sentence with ("team. we"). */
 const honorific = /\b(?:Mr|Mrs|Ms|Dr|Prof|En|Pn|Tn|Cik)\.\s*$/u;
 /** An opening that only greets the room, which says nothing about the speech. */
-const salutation = /^(?:good (?:morning|afternoon|evening)|ladies and gentlemen|honou?rable|dear |greetings|hello|hi |thank you|thanks|assalamualaikum|salam |selamat (?:pagi|petang|tengah hari|sejahtera)|yang (?:amat )?(?:berbahagia|dihormati|berhormat|mulia)|tuan pengerusi|terima kasih|尊敬的|各位|大家好|早上好|下午好|老师们|同学们|谢谢|感谢)/iu;
+const salutation = /^(?:my name is|nama saya|我叫|我的名字是|good (?:morning|afternoon|evening)|ladies and gentlemen|honou?rable|dear |greetings|hello|hi |thank you|thanks|assalamualaikum|salam |selamat (?:pagi|petang|tengah hari|sejahtera)|yang (?:amat )?(?:berbahagia|dihormati|berhormat|mulia)|tuan pengerusi|terima kasih|尊敬的|各位|大家好|早上好|下午好|老师们|同学们|谢谢|感谢)/iu;
+/** "I am Wei Jie", "Saya Aina": a self-introduction by name (a capital after it), which says nothing about the speech. */
+const introduction = /^(?:I am|I'm|Saya(?: ialah)?) \p{Lu}/u;
+const greets = (text: string) => salutation.test(text) || introduction.test(text);
 /** Who a greeting addresses ("teachers", "para hakim", "同学们"): a greeting's comma followed by these is still the greeting. */
 const addressees = /\b(?:mr|mrs|ms|dr|prof|en|pn|tn|cik|tuan|puan|para|yang|guru|guru-guru|cikgu|rakan|rakan-rakan|hakim|barisan|sekalian|semua|hadirin|judges?|teachers?|friends?|everyone|everybody|all|students?|guests?|audience|principal|members?|panel|ladies|gentlemen|distinguished|honou?rable|dear|fellow|chair(?:person)?)\b|老师|同学|评委|校长|来宾|朋友|各位|大家|主持人/iu;
 /** A sentence without the greeting it opens with ("Ladies and gentlemen, the river is dying" → "The river is dying"). */
 function withoutGreeting(sentence: string): string {
   let rest = sentence;
-  for (;;) {
+  // The greeting goes, and so does each clause after it that only says who it greets ("…, distinguished guests, …").
+  for (let greeted = false; ;) {
     const found = /^([^,，]+)[,，]\s*(\S.*)$/su.exec(rest);
-    if (!found || !salutation.test(found[1]!) || addressees.test(found[2]!.split(/[,，.!?。！？]/u)[0]!)) break;
+    if (!found || !(greets(found[1]!) || (greeted && addressedTo.test(found[1]!)))) break;
+    greeted = true;
     rest = found[2]!;
   }
-  return rest === sentence ? sentence : rest.charAt(0).toLocaleUpperCase() + rest.slice(1);
+  // Nothing but the people greeted is left ("Good morning, teachers and friends."): that is still the greeting.
+  if (rest === sentence || addressedTo.test(rest.split(/[,，.!?。！？]/u)[0]!)) return sentence;
+  rest = rest.replace(/^(?:and|dan)\s+/iu, "").replace(/^和/u, "");
+  return rest.charAt(0).toLocaleUpperCase() + rest.slice(1);
 }
+/** A clause that starts by naming who is greeted. */
+const addressedTo = new RegExp(`^(?:and |dan |和)?(?:the |my |our )?(?:${addressees.source})`, "iu");
 /** Words that only announce the topic ("Today I will talk about …"); what follows them names the speech. */
 const leadIns = [
   /\bI(?:'d| would| will|'ll|'m going to| am going to| want to| wish to| hope to| shall|'m here to| am here to)?(?: like to)? (?:talk|speak|tell you|share|present|discuss)(?: with you| to you| with everyone)? (?:about|on) /iu,
   /\bI(?:'d| would| will|'ll|'m going to| am going to| want to| hope to)?(?: like to)? (?:explain|show you|describe) /iu,
+  // "I want to share why …": the question word starts the topic, so it stays.
+  /\bI(?:'d| would| will|'ll|'m going to| am going to| want to| hope to)?(?: like to)? (?:talk|speak|tell you|share|explain|show you)(?: with you| to you| with everyone)? (?=(?:why|how|what|when|where|who) )/iu,
   /\bhave you ever (?:wondered|thought about|asked yourself) /iu,
-  /\b(?:my speech|this speech|my talk)(?: today)? is (?:about|on) |\bthe (?:topic|title) of my speech(?: today)? is /iu,
+  /\b(?:my speech|this speech|my talk)(?: today)? is (?:about|on) |\bthe (?:topic|title) of my speech(?: today)? is:? |\b(?:today,? )?my (?:topic|title)(?: today)? is:? /iu,
   /\bsaya (?:ingin |mahu |hendak |akan )?(?:bercakap|bercerita|berkongsi|berucap|membincangkan|menyampaikan (?:pidato|ucapan)) (?:tentang|mengenai|berkenaan) /iu,
   /\b(?:tajuk|topik)(?: (?:pidato|ucapan))? saya (?:pada )?(?:hari ini )?(?:ialah|adalah) |\bpidato saya (?:pada )?(?:hari ini )?(?:adalah )?(?:tentang|mengenai|bertajuk) /iu,
-  /我(?:今天)?(?:想|要|将|希望)?(?:和|跟|与|向)?(?:大家)?(?:谈谈|谈一谈|分享|讲讲|讲一讲|说说|聊聊|介绍)(?:一下)?(?:关于)?|我(?:今天)?(?:演讲|讲)的(?:题目|主题)是|我(?:今天)?(?:想|要|将)?(?:讲|说|谈|分享)的是/u,
+  /我(?:今天)?(?:想|要|将|希望)?(?:和|跟|与|向)?(?:大家)?(?:谈谈|谈一谈|分享|讲讲|讲一讲|说说|聊聊|介绍)(?:一下)?(?:关于)?|我(?:今天)?(?:演讲|讲)?的(?:题目|主题)是|我(?:今天)?(?:想|要|将)?(?:讲|说|谈|分享)的是/u,
 ];
 /** The topic a lead-in announces, as a title ("Today I want to talk about why we sleep" → "Why we sleep"), when it is
  *  more than a word. */
@@ -68,14 +80,27 @@ function topicOf(sentence: string): string | undefined {
     const found = leadIn.exec(sentence);
     if (!found) continue;
     // "I will talk about rivers today": the time it is said isn't part of the topic.
-    const topic = sentence.slice(found.index + found[0].length).trim().replace(/[.!?。！？]+$/u, "").replace(/,?\s*(?:today|this morning|hari ini)$|今天$/iu, "");
+    const topic = sentence.slice(found.index + found[0].length).replace(/^[\s:：,，、]+/u, "").trim().replace(/[.!?。！？]+$/u, "").replace(/,?\s*(?:today|this morning|hari ini)$|今天$/iu, "")
+      // Unpunctuated dictation runs on into the closing thanks.
+      .replace(/[\s,，]*(?:\b(?:thank you|thanks|terima kasih|sekian)(?: (?:very much|so much|everyone|all|semua|sekalian))?|谢谢(?:大家)?)$/iu, "")
+      // "…tentang tajuk: Kepentingan Membaca", "…题目是《保护环境》": the label and the title marks aren't the title.
+      .replace(/^\p{L}+\s*[:：]\s*(?=\S)/u, "").replace(/^《(.+)》$/u, "$1");
     const enough = /\p{Script=Han}/u.test(topic) ? [...topic].length >= 2 : topic.split(/\s+/u).length >= 2;
     if (enough) return topic.charAt(0).toLocaleUpperCase() + topic.slice(1);
   }
   return undefined;
 }
-/** The first sentence that isn't only a greeting (the greeting when nothing else follows). */
+/** Words that show a line only addresses people ("Para hakim yang dihormati", "Respected judges:"). */
+const respectful = /dihormati|berbahagia|berhormat|\bhormat|respected|esteemed|honou?rable|distinguished|\bdear\b|尊敬|亲爱/iu;
+const scripts = ["Latin", "Han", "Arabic", "Tamil", "Devanagari", "Thai", "Hangul", "Cyrillic"].map(name => new RegExp(`\\p{Script=${name}}`, "gu"));
+/** The writing system most of the text is in (its index in `scripts`). */
+const mainScript = (text: string) => scripts.map(script => text.match(script)?.length ?? 0).reduce((best, count, index, all) => count > all[best]! ? index : best, 0);
+
+/** The first sentence that isn't only a greeting (the greeting when nothing else follows). A sentence that only
+ * addresses people, or one in another language than the speech (a greeting in each of the audience's languages), is
+ * passed over too. */
 function firstSentence(prose: string): string | undefined {
+  const main = mainScript(prose);
   const parts = [...new Intl.Segmenter(undefined, { granularity: "sentence" }).segment(prose)].map(part => part.segment);
   const next = () => {
     let sentence = parts.shift();
@@ -84,8 +109,32 @@ function firstSentence(prose: string): string | undefined {
   };
   let sentence = next();
   // A greeting that runs into the topic ("Ladies and gentlemen, today I will talk about …") is kept for its topic.
-  while (sentence !== undefined && salutation.test(sentence) && !topicOf(sentence) && parts.some(part => part.trim())) sentence = next() ?? sentence;
+  // So is a short sentence after it that only names who is greeted ("Assalamualaikum. Para hakim yang dihormati. …").
+  let greeted = false;
+  while (sentence !== undefined && !topicOf(sentence) && parts.some(part => part.trim())
+    && (greets(sentence) || mainScript(sentence) !== main
+      || (addressedTo.test(sentence) && sentence.split(/\s+/u).length <= 8 && (greeted || respectful.test(sentence) || /[:：]$/u.test(sentence))))) {
+    greeted = true;
+    sentence = next() ?? sentence;
+  }
   return sentence;
+}
+
+/** Whether a line only opens the speech: it greets, addresses the room, announces the topic or leads into the next line. */
+export function onlyOpens(line: string): boolean {
+  return greets(line) || /[:：]$/u.test(line) || topicOf(line) !== undefined || addressedTo.test(line) && respectful.test(line);
+}
+
+/** Lines as prose: a line break ends a sentence, unless the line runs on into the next (a colon at its end, or a
+ *  sentence wrapped mid-way, so the next line goes on in lowercase or in Han). */
+function runOn(lines: readonly string[]): string {
+  return lines.reduce((text, line, index) => {
+    if (index === 0) return line;
+    const before = lines[index - 1]!;
+    const han = /\p{Script=Han}$/u.test(before) && /^\p{Script=Han}/u.test(line);
+    const continues = /[:：]$/u.test(before) || !/[.!?。！？…;；"”’)）》」]$/u.test(before) && (/^\p{Ll}/u.test(line) || han);
+    return text + (continues ? /[\p{Script=Han}：]$/u.test(before) ? "" : " " : "\n") + line;
+  }, "");
 }
 
 /** A new speech's title from its text: the first heading (without #), else the first sentence, made short enough
@@ -93,7 +142,7 @@ function firstSentence(prose: string): string | undefined {
 export function titleFromText(body: string, limit = 40): string {
   const lines = body.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const heading = lines.find(line => /^#{1,6}\s+\S/.test(line))?.replace(/^#+\s*/, "");
-  const prose = lines.filter(line => !/^#{1,6}\s/.test(line)).join(" ");
+  const prose = runOn(lines.filter(line => !/^#{1,6}\s/.test(line)));
   const first = heading ?? firstSentence(prose);
   if (!first) return "Untitled speech";
   const title = topicOf(first) ?? (heading ? first : withoutGreeting(first));
@@ -275,9 +324,13 @@ export function resolveTab(snapshot: DocumentSnapshot, scriptID: UUID, requested
 }
 
 /** Parse the exact workspace hash. Invalid IDs or extra route segments never select a tab. */
-export function resolveDocumentRoute(snapshot: DocumentSnapshot, hash: string): DocumentRoute {
-  // A link to a speech without a tab opens its first tab (the route then moves to that tab's own link).
-  const speech = /^#\/doc\/([^/]+)\/?$/.exec(hash)?.[1];
+export function resolveDocumentRoute(snapshot: DocumentSnapshot, link: string): DocumentRoute {
+  // A link mangled on its way (an encoded slash, a query added by an app that shared it) still names its speech.
+  let hash = link.replace(/\?.*$/su, "").replace(/(?<=.)#.*$/su, "");
+  try { hash = decodeURIComponent(hash); } catch { /* left as it came */ }
+  // A link to a speech without a tab, or with a tab part that can't be one ("//x", "/a/b"), opens its first tab (the
+  // route then moves to that tab's own link).
+  const speech = /^#\/doc\/([^/]+)(?:\/?|\/(?![^/]+$).*)$/.exec(hash)?.[1];
   if (speech) {
     if (!ready(snapshot)) return resolveTab(snapshot, speech, speech);
     const document = snapshot.documents.find(d => d.id === speech) ?? snapshot.deletedDocuments.find(({ document }) => document.id === speech)?.document;
@@ -287,8 +340,9 @@ export function resolveDocumentRoute(snapshot: DocumentSnapshot, hash: string): 
   const match = /^#\/doc\/([^/]+)\/([^/]+)$/.exec(hash);
   if (!match?.[1] || !match[2]) return { kind: "unavailable", reason: "invalidRoute" };
   const route = resolveTab(snapshot, match[2], match[1]);
-  // The speech is here but the tab isn't (an old link, or a tab removed on another device): the speech opens at its first tab.
-  if (route.kind === "unavailable" && route.reason === "notFound") {
+  // The speech is here but the tab isn't (an old or mistyped link, or a tab removed on another device): the speech
+  // opens at its first tab.
+  if (route.kind === "unavailable" && (route.reason === "notFound" || route.reason === "invalidRoute")) {
     const first = snapshot.documents.find(d => d.id === match[1])?.tabs[0]?.script.id;
     if (first) return resolveTab(snapshot, first, match[1]);
   }

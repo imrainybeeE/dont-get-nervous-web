@@ -114,6 +114,14 @@ test.each(["en", "ms", "zh"] as const)("the %s take's words keep the script's te
   }
 });
 
+test("the word view's from-memory words add up to the headline's count, whatever was peeked at", async () => {
+  const { document, take } = await run("en", "miss");
+  const peeked = { ...take, visibility: take.visibility.map(() => "hidden" as const),
+    outcomes: take.outcomes.map((outcome, i) => i === 1 ? "hintedInitial" as const : i === 2 ? "hintedFull" as const : outcome) };
+  const memory = tokensOf(speechOf(peeked, document, true)).filter(item => item.kind === "memory").length;
+  expect(memory).toBe(buildReport(peeked, document).memoryWords!.said);
+});
+
 test("a drill's words are its part only; an edited script's take shows the words it recorded", async () => {
   const { document, take } = await run("en", "miss");
   const part = document.sentences[1]!.tokenRange;

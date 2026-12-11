@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { LanguageDetector } from "../../../src/ScriptImport/index.ts";
 import { Button } from "../components/Button.tsx";
 import { Dialog } from "../components/Dialog.tsx";
@@ -137,6 +138,7 @@ export function NewDocument({ open, onClose, onSaved, onSample, addingSample }: 
           </form>}
           {screen === "working" && <div className="newdoc-working" role="status">
             <p className={state.status === "dictating" ? "newdoc-listening" : undefined}>{workingText(state)}</p>
+            {state.status === "dictating" && state.heard && <p className="newdoc-heard" aria-hidden="true">{state.heard}</p>}
             <div className="newdoc-actions newdoc-center">
               {state.status === "dictating" && <Button variant="primary" onClick={() => void controller.finishDictation()}>Finish</Button>}
               {state.status !== "cancelling" && <Button variant="quiet" onClick={() => void reset()}>Cancel</Button>}
@@ -156,7 +158,11 @@ export function NewDocument({ open, onClose, onSaved, onSample, addingSample }: 
               <span className="newdoc-label">Language</span>
               <p><span className="newdoc-language-word">{languageName(draft.language)}</span>
                 {draft.detectedLanguage === draft.language && <span className="newdoc-note">, detected from your script</span>}</p>
-              <Button variant="quiet" size="small" aria-label="Change language" onClick={() => setChangingLanguage(true)}>Change</Button>
+              <Button variant="quiet" size="small" aria-label="Change language" onClick={() => {
+                // The button goes with the swap; the language now chosen takes focus instead of the page.
+                flushSync(() => setChangingLanguage(true));
+                document.querySelector<HTMLElement>(".newdoc-language-choice input:checked")?.focus();
+              }}>Change</Button>
             </div>}
             <div>
               <Segmented label="Follow" value={draft.strictness}

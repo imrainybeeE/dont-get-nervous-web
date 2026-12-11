@@ -88,18 +88,20 @@ export async function remove(actions: Pick<DocumentActions, "deleteDocument">, d
   } catch (error) { toast({ message: actionError(error) }); }
 }
 
-export async function duplicate(actions: Pick<DocumentActions, "duplicateDocument">, document: DocumentView, toast: (notice: ToastNotice) => void) {
+/** The copy's ID once it is made. */
+export async function duplicate(actions: Pick<DocumentActions, "duplicateDocument">, document: DocumentView, toast: (notice: ToastNotice) => void): Promise<string | undefined> {
   try {
     const result = await actions.duplicateDocument(document.id);
     toast({ message: result.ok ? `Made “${noticeName(result.value.title)}”` : actionError(result.error) });
-  } catch (error) { toast({ message: actionError(error) }); }
+    return result.ok ? result.value.id : undefined;
+  } catch (error) { toast({ message: actionError(error) }); return undefined; }
 }
 
 export async function archive(actions: Pick<DocumentActions, "setArchived">, document: DocumentView, toast: (notice: ToastNotice) => void) {
   try {
     const result = await actions.setArchived(document.id, true);
     if (!result.ok) { toast({ message: actionError(result.error) }); return; }
-    toast({ message: `Archived “${noticeName(document.title)}”`, action: { label: "Undo", onClick: () => {
+    toast({ message: `Archived “${noticeName(document.title)}”`, subject: `document:${document.id}`, action: { label: "Undo", onClick: () => {
       void actions.setArchived(document.id, false).then(undone => { if (!undone.ok) toast({ message: actionError(undone.error) }); },
         error => toast({ message: actionError(error) }));
     } } });

@@ -80,5 +80,7 @@ await page.click("#more"); await page.waitForTimeout(300);
 await page.getByRole("menuitem", { name: "Takes" }).click(); await page.waitForTimeout(800);
 const takes = await page.locator(".slab-sheet .sheet-row").count();
 ok("only the kept take is in Takes", takes === 1, String(takes));
+const row = await page.locator(".slab-sheet .sheet-row").first().textContent();
+ok("its row shows no 0:00 for the time it never recorded", !/0:00/.test(row ?? ""), row ?? "");
 ok("no page errors", errors.length === 0, JSON.stringify(errors));
 await browser.close();

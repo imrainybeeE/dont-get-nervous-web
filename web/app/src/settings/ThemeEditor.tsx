@@ -40,6 +40,8 @@ export function ThemeEditor({ source, edit, onClose, opener }: {
   const toast = useToast();
   const [open, setOpen] = useState(true);
   const deleting = useRef(false);
+  /** A new theme's card is added at the end of the grid, maybe off-screen: closing goes there, not back to Create theme. */
+  const created = useRef<string | undefined>(undefined);
   const [draft, setDraft] = useState<ThemeDraft>(() => ({
     name: edit ? source.name : copyName(source.name, themes.map(theme => theme.name)),
     light: { ...source.light }, dark: { ...source.dark },
@@ -49,12 +51,20 @@ export function ThemeEditor({ source, edit, onClose, opener }: {
   // Closing with changes asks first, as New speech does: a theme is work the student made.
   const requestClose = () => { if (JSON.stringify(draft) === JSON.stringify(initial.current)) setOpen(false); else setAsking(true); };
   const problems = data.checkTheme(draft);
+  const allColours = useRef<HTMLDetailsElement>(null);
+  const showColour = (scheme: Scheme, role: ColorRole) => {
+    if (allColours.current && !leading.includes(role)) allColours.current.open = true;
+    const picker = allColours.current?.parentElement?.querySelector<HTMLInputElement>(`input[aria-label="${schemeName(scheme)} ${labels[role]}"]`);
+    picker?.scrollIntoView({ block: "center" });
+    picker?.focus({ preventScroll: true });
+  };
   const valid = !!draft.name.trim() && draft.name.length <= 40 && !problems.length;
   const save = () => {
     if (!valid) return;
     try {
       const result = edit ? data.editTheme(source.id, draft) : data.createTheme(draft);
       selectTheme(data, result.id);
+      if (!edit) created.current = result.id;
       setOpen(false);
     } catch (error) { toast({ message: themeError(error) }); }
   };
@@ -77,7 +87,10 @@ export function ThemeEditor({ source, edit, onClose, opener }: {
   </div>;
   return <ModalSheet open={open} labelledBy="theme-editor-heading" onRequestClose={requestClose} footer={footer}
     onClosed={() => {
-      if (deleting.current) remove(); else opener.current?.focus({ preventScroll: true });
+      const card = created.current && document.querySelector<HTMLElement>(`.settings-theme-select[data-theme-id="${CSS.escape(created.current)}"]`);
+      if (deleting.current) remove();
+      else if (card) { card.scrollIntoView({ block: "nearest" }); card.focus({ preventScroll: true }); }
+      else opener.current?.focus({ preventScroll: true });
       onClose();
     }}>
     <div className="settings-editor">
@@ -95,7 +108,7 @@ export function ThemeEditor({ source, edit, onClose, opener }: {
           {leading.map(role => <ColorRow key={role} scheme={scheme} role={role} value={draft[scheme][role]} onChange={value => change(scheme, role, value)}/>)}
         </fieldset>)}
       </div>
-      <details className="settings-all-colours">
+      <details ref={allColours} className="settings-all-colours">
         <summary>All colours</summary>
         <div className="settings-editor-schemes">
           {schemes.map(scheme => <fieldset key={scheme} className="settings-colors">
@@ -105,7 +118,9 @@ export function ThemeEditor({ source, edit, onClose, opener }: {
           </fieldset>)}
         </div>
       </details>
-      {!!problems.length && <ul className="settings-contrast">{problems.map((problem, index) => <li key={index}>{problemText(problem)}</li>)}</ul>}
+      {/* Each problem leads to its colour, which may be inside the closed "All colours". */}
+      {!!problems.length && <ul className="settings-contrast">{problems.map((problem, index) => <li key={index}>{problemText(problem)}
+        <button type="button" className="settings-contrast-show" onClick={() => showColour(problem.scheme, problem.text)}>Change {labels[problem.text]}</button></li>)}</ul>}
     </div>
     <Dialog open={asking} onClose={() => setAsking(false)} title={edit ? "Discard your changes?" : "Discard this theme?"}
       actions={[{ label: "Discard", variant: "primary", onClick: () => { setAsking(false); setOpen(false); } }]}>

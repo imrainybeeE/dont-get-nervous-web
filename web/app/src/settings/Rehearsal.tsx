@@ -38,11 +38,12 @@ export function Rehearsal() {
         </label>)}
       </fieldset>
       <div className="settings-stack">
-        {/* One scale for both (as in a tab's Script options); a word can't be gone from the start. */}
+        {/* One scale for both (as in a tab's Script options); a word can't be gone from the start, so the second starts
+            at 1, drawn from where 1 is on the first. */}
         {fade.style !== "wordsVanish" && <SettingSlider setting="clean-runs-before-a-word-shrinks" label="Clean runs before a word shrinks" min={0} max={6} value={fade.cleanRoundsToInitial} formatValue={runs}
           onChange={value => setFade({ cleanRoundsToInitial: value, cleanRoundsToHidden: Math.max(value, 1, fade.cleanRoundsToHidden) })}/>}
-        <SettingSlider setting="clean-runs-before-a-word-disappears" label="Clean runs before a word disappears" min={0} max={6} value={fade.cleanRoundsToHidden} formatValue={runs}
-          onChange={value => { const hidden = Math.max(1, value); setFade({ cleanRoundsToHidden: hidden, cleanRoundsToInitial: Math.min(hidden, fade.cleanRoundsToInitial) }); }}/>
+        <SettingSlider setting="clean-runs-before-a-word-disappears" className="fade-gone" label="Clean runs before a word disappears" min={1} max={6} value={fade.cleanRoundsToHidden} formatValue={runs}
+          onChange={hidden => setFade({ cleanRoundsToHidden: hidden, cleanRoundsToInitial: Math.min(hidden, fade.cleanRoundsToInitial) })}/>
         <FadePreview text={sampleLines[newScripts.language]} language={newScripts.language} fade={fade}/>
         <div data-setting="when-you-miss-a-word">
           <Segmented label="When you miss a word" value={fade.onMiss}

@@ -34,6 +34,16 @@ await page.locator(".slab-sheet .sheet-row", { hasText: "Today I want" }).click(
 ok("picking a row moves the mark", /Today I want/.test(await page.locator(".slab-sheet .sheet-row[aria-pressed=true]").textContent() ?? ""));
 await page.locator(".slab-sheet-footer label", { hasText: /^2$/ }).click();
 if (out) await page.screenshot({ path: `${out}/drill-sheet-${name}.png` });
+await page.evaluate(() => window.appDemo.toast("Your settings were saved on this device only."));
+await page.waitForTimeout(700);
+const clear = await page.evaluate(() => {
+  const scroller = document.querySelector(".slab-sheet:not([hidden]) .slab-sheet-scroll");
+  scroller.scrollTop = scroller.scrollHeight;
+  const last = [...document.querySelectorAll(".slab-sheet:not([hidden]) .sheet-row")].at(-1).getBoundingClientRect();
+  return { lastBottom: Math.round(last.bottom), noticeTop: Math.round(document.querySelector("#toast").getBoundingClientRect().top) };
+});
+ok("scrolled to the end, the last part clears a notice", clear.lastBottom <= clear.noticeTop, JSON.stringify(clear));
+if (out) await page.screenshot({ path: `${out}/drill-notice-${name}.png` });
 await page.getByRole("button", { name: "Drill this part" }).click();
 await page.waitForTimeout(1500);
 const live = await page.evaluate(() => ({ mode: document.querySelector("#app")?.dataset.mode, outside: document.querySelectorAll("#col .w-outside").length, inside: document.querySelectorAll("#col .w:not(.w-outside)").length, strip: document.querySelector("#listening .ls-word")?.textContent }));

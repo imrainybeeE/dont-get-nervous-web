@@ -48,6 +48,11 @@ await page.click(".slab-sheet:not([inert]) .sheet-row"); await page.waitForTimeo
 await page.getByRole("button", { name: "Close report" }).click(); await page.waitForTimeout(900);
 ok("and after the close button, focus is on that take again", await page.evaluate(() => !!document.activeElement?.matches(".slab-sheet .sheet-row[data-take]")),
   await page.evaluate(() => document.activeElement?.getAttribute("aria-label") || document.activeElement?.className || document.activeElement?.tagName));
+// Takes reopened from a report still hands focus back on close (to More, which opened it), not to the page.
+await page.keyboard.press("Escape"); await page.waitForTimeout(900);
+ok("closing Takes after a report leaves focus on More", await page.evaluate(() => document.activeElement?.id === "more"),
+  await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
+await more("Takes"); await page.waitForTimeout(400);
 await page.click(".slab-sheet:not([inert]) .sheet-row"); await page.waitForTimeout(900);
 await page.getByRole("button", { name: "Delete this take" }).click(); await page.waitForTimeout(1200);
 s = await openSheet();
@@ -100,5 +105,20 @@ const latency = await page.evaluate(() => Promise.race([window.resetLatency, new
 ok("reset shows at once", latency >= 0 && latency < 200, `${latency} ms`);
 const after = await page.evaluate(() => [...document.querySelectorAll(".slab-sheet input[type=range]")].map(i => i.getAttribute("aria-valuetext")));
 ok("reset puts the target back", after[0] === "No target", JSON.stringify(after));
+
+// Deleting a take from a report opened from Takes: its Undo notice doesn't cover the row that now has focus.
+await page.keyboard.press("Escape"); await page.waitForTimeout(600);
+for (let i = 0; i < 3; i++) {
+  await page.click("#rehearse"); await page.waitForTimeout(4000); await page.click("#rehearse"); await page.waitForTimeout(2500);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(700);
+}
+await more("Takes"); await page.waitForTimeout(300);
+await page.locator(".slab-sheet:not([inert]) .sheet-row").nth(1).click(); await page.waitForTimeout(900);
+await page.getByRole("button", { name: "Delete this take" }).click(); await page.waitForTimeout(1500);
+const clear = await page.evaluate(() => {
+  const row = document.activeElement?.closest(".sheet-row")?.getBoundingClientRect(), notice = document.querySelector("#toast:not([hidden])")?.getBoundingClientRect();
+  return { row: row && Math.round(row.bottom), notice: notice && Math.round(notice.top) };
+});
+ok("the deleted take's Undo notice leaves the focused row in view", clear.row !== undefined && clear.notice !== undefined && clear.row <= clear.notice, JSON.stringify(clear));
 ok("no page errors", errors.length === 0, JSON.stringify(errors));
 await browser.close();

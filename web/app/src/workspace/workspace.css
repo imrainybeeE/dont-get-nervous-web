@@ -32,6 +32,8 @@
   border-radius: var(--radius-row); background: transparent; font-size: var(--text-sm); text-align: left; color: var(--ink-2);
   transition: color var(--duration-quick) var(--ease-out);
 }
+/* A long name is cut at a word (CopyName), as on Home's cards. */
+.tab .copy-name { white-space: normal; }
 .tab[aria-current] { color: var(--ink); font-weight: var(--weight-medium); }
 @media (hover: hover) and (pointer: fine) { .tab:not([aria-current]):hover { color: var(--ink); } }
 .tabs > .lens { left: 0; right: 0; top: 0; height: var(--lh, 40px); transform: translateY(var(--lt, 0px)); transition: transform var(--duration-spring-lens) var(--ease-spring-lens); }

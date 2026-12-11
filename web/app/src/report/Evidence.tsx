@@ -10,8 +10,9 @@ export function Evidence({ evidence }: { evidence: ReportEvidence }) {
     <section className="report-headline">
       <h1>{evidenceHeadline(evidence)}</h1>
       {evidence.drill && <p>{drillText(evidence.drill)}</p>}
-      <p>{paceText(evidence)}</p>
+      {paceText(evidence) && <p>{paceText(evidence)}</p>}
       {target !== undefined && <p>{target}</p>}
+      {counts && <p>{counts.charAt(0).toLocaleUpperCase() + counts.slice(1)}</p>}
     </section>
     <section aria-label="Take evidence">
       <dl className="report-numbers">
@@ -20,7 +21,6 @@ export function Evidence({ evidence }: { evidence: ReportEvidence }) {
         <div><dt>Long pauses</dt><dd>{report.longPauses.length}</dd></div>
         <div><dt>Fillers</dt><dd>{fillers.total}</dd>{fillers.total > 0 && <dd className="report-small">{fillers.top}</dd>}</div>
       </dl>
-      {counts && <p className="report-small report-counts">{counts}</p>}
     </section>
   </>;
 }
@@ -29,7 +29,8 @@ export function TroubleSpots({ evidence, onShowSentence }: { evidence: ReportEvi
   const rows = troubleRows(evidence);
   return <section>
     <h2>Sentences to work on</h2>
-    {rows.length === 0 ? <p>No sentence stood out. Nice and even.</p> : <div className="report-rows">
+    {/* Praise only a take that went the distance: a stopped one says less. */}
+    {rows.length === 0 ? <p>{evidence.report.reached >= 0.9 ? "No sentence stood out. Nice and even." : "No sentence stood out in what you said."}</p> : <div className="report-rows">
       {rows.map(row => {
         const position = row.position;
         const contents = <><span className="report-sentence">{row.text}</span><span className="report-small">{row.detail}</span></>;

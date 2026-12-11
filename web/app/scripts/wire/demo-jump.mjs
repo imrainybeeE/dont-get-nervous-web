@@ -29,9 +29,11 @@ await withApp(async base => {
   const passed = await page.evaluate(target => {
     const before = [...document.querySelectorAll("#script .w.pending")].filter(w => Number(w.dataset.wordIndex) < target);
     return { unsaid: before.length, marked: before.filter(w => w.classList.contains("passed")).length,
-      after: [...document.querySelectorAll("#script .w.passed")].filter(w => Number(w.dataset.wordIndex) >= target).length };
+      after: [...document.querySelectorAll("#script .w.passed")].filter(w => Number(w.dataset.wordIndex) >= target).length,
+      // The mark is drawn, not only set: a visible line under the word.
+      drawn: before.filter(w => { const line = getComputedStyle(w, "::after"); return line.content !== "none" && parseFloat(line.height) > 0; }).length };
   }, target);
-  ok("the words jumped past are marked as passed over", passed.unsaid > 0 && passed.marked === passed.unsaid && passed.after === 0, passed);
+  ok("the words jumped past are marked as passed over", passed.unsaid > 0 && passed.marked === passed.unsaid && passed.drawn === passed.unsaid && passed.after === 0, passed);
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => { const s = document.querySelector(".report-sheet"); return s && !s.hidden && !s.inert; }, null, { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(1500);

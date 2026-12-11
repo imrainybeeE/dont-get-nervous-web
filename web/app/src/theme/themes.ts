@@ -133,6 +133,9 @@ const checks: { text: ColorRole; on: ColorRole; minimum: number; what: string }[
 
 export interface ContrastProblem {
   scheme: Scheme;
+  /** The colour that is too faint, and the one it sits on. */
+  text: ColorRole;
+  on: ColorRole;
   what: string;
   ratio: number;
   minimum: number;
@@ -145,7 +148,7 @@ export function contrastProblems(theme: Pick<Theme, "light" | "dark">): Contrast
     const palette = theme[scheme];
     for (const check of checks) {
       const ratio = contrast(palette[check.text], palette[check.on]);
-      if (!(ratio >= check.minimum)) problems.push({ scheme, what: check.what, ratio, minimum: check.minimum });
+      if (!(ratio >= check.minimum)) problems.push({ scheme, text: check.text, on: check.on, what: check.what, ratio, minimum: check.minimum });
     }
   }
   return problems;

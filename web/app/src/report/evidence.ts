@@ -25,12 +25,18 @@ export function evidenceHeadline(evidence: ReportEvidence): string {
 export function drillText(drill: NonNullable<ReportEvidence["drill"]>): string {
   const runs = (n: number) => `${n} clean ${n === 1 ? "run" : "runs"} in a row`;
   if (drill.streak >= drill.needed) return `Drilled this part: ${runs(drill.streak)}.`;
+  // Stopped before the first try through the part had ended: there is nothing yet to count.
+  if (drill.passes === 0) return `Drilled this part: stopped before a try was finished.`;
   const tries = drill.passes === 1 ? "1 try" : `${drill.passes} tries`;
   return `Drilled this part: ${drill.streak} of ${drill.needed} clean in a row, over ${tries}.`;
 }
+/** Shorter than this, a take's pace is a guess from a few words. */
+const shortestPaced = 5;
 export function paceText(evidence: ReportEvidence): string {
   const { report, paceUnit } = evidence;
-  const pace = report.pace;
+  // A take recovered after the page closed may have no time of its own; "0 seconds" would be wrong.
+  if (report.duration < 1) return "";
+  const pace = report.duration >= shortestPaced ? report.pace : undefined;
   return durationText(report.duration) + (pace !== undefined && paceUnit !== undefined
     ? `, ${Math.round(pace)} ${paceUnit === "charactersPerMinute" ? "characters" : "words"} a minute` : "");
 }

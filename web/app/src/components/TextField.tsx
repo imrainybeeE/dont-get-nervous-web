@@ -13,7 +13,7 @@ export function TextField({ label, help, error, validate, initiallyTouched = fal
   const message = touched ? error ?? validation : undefined;
   return <div className={`dgn-field ${className}`}>
     <label htmlFor={fieldId}>{label}</label>
-    <input {...props} id={fieldId} className="dgn-field-input" aria-invalid={!!message}
+    <input {...props} id={fieldId} className="dgn-field-input" aria-invalid={props["aria-invalid"] ?? !!message}
       aria-describedby={[describedBy, help && fieldId + "-help", message && fieldId + "-error"].filter(Boolean).join(" ") || undefined}
       onBlur={e => { setTouched(true); setValidation(validate?.(e.currentTarget.value)); onBlur?.(e); }} />
     {help && <span className="dgn-field-help" id={fieldId + "-help"}>{help}</span>}

@@ -180,6 +180,14 @@ export function createWordMotion(col: HTMLElement) {
       word.title = "You said “" + (state.heard ?? "") + "”";
       word.append(tag);
       fitTag(word, tag, col, scroller);
+      // Two wrong words side by side would print their labels over each other ("you said twoyou said two"): the
+      // newest keeps its label; the older word still says what was heard in its title.
+      const placed = tag.getBoundingClientRect();
+      for (const other of col.querySelectorAll<HTMLElement>(".heard")) {
+        if (other === tag) continue;
+        const box = other.getBoundingClientRect();
+        if (box.right > placed.left && box.left < placed.right && box.bottom > placed.top && box.top < placed.bottom) other.remove();
+      }
     }
     if (reduced) {
       animate(word, word, [{ opacity: 0.6 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });

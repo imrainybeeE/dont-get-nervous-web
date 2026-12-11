@@ -34,7 +34,8 @@
 #col .w.miss { color: var(--wrong); }
 #col .w.skipped { color: var(--skipped); }
 /* Jumped past with a tap ahead: not said, and the report will count it missed, so it reads as skipped. */
-#col .w.passed { text-decoration: underline var(--skipped); text-decoration-thickness: var(--word-passed-line); text-underline-offset: var(--word-passed-offset); text-decoration-skip-ink: none; }
+/* Drawn as a line of its own: a word's letters are inline blocks, which a text underline doesn't reach. */
+#col .w.passed::after { content: ""; position: absolute; inset: auto 0 0.08em; height: var(--word-passed-line); border-radius: var(--radius-small); background: var(--skipped); pointer-events: none; }
 /* A drill sets its part apart: the rest of the script recedes well below the part's unsaid words. */
 #col .w.w-outside { color: var(--ink-3); opacity: 0.38; }
 /* Only a missed word gets the wash and the stacking context that keeps it behind the letters: one per word makes

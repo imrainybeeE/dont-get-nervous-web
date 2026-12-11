@@ -32,7 +32,8 @@ await withApp(async base => {
     await page.reload(); await page.waitForSelector("#account", { timeout: 20000 }); await page.waitForTimeout(800);
     await page.getByRole("button", { name: /Recently deleted/ }).click(); await page.waitForTimeout(600);
     // Closed by its button, the sheet gives focus back to what opened it (Safari never focused that tapped button).
-    await page.getByRole("button", { name: "Close" }).last().click(); await page.waitForTimeout(700);
+    await page.locator("dialog[open]").getByRole("button", { name: "Close" }).click(); await page.waitForTimeout(1500);
+    ok(`${label}: its Close button closes it`, await page.locator("dialog[open]").count() === 0);
     ok(`${label}: closing it gives focus back to Recently deleted`, await page.evaluate(() => /Recently deleted/.test(document.activeElement?.textContent ?? "")),
       await page.evaluate(() => document.activeElement?.textContent?.slice(0, 40) || document.activeElement?.tagName));
     await page.getByRole("button", { name: /Recently deleted/ }).click(); await page.waitForTimeout(600);
@@ -41,7 +42,7 @@ await withApp(async base => {
     const trash = page.getByRole("button", { name: "Delete “Science fair pitch for the regional round” for good" });
     const row = await page.locator(".deleted-list li").first().boundingBox();
     const fits = await page.evaluate(() => [...document.querySelectorAll(".deleted-list li > *")].every(el => el.getBoundingClientRect().right <= innerWidth));
-    ok(`${label}: the row keeps its title, Restore and delete on one line`, !!row && row.height < 80 && fits, row);
+    ok(`${label}: the row keeps its title (up to two lines), Restore and delete side by side`, !!row && row.height < 100 && fits, row);
 
     await trash.click(); await page.waitForTimeout(400);
     const dialog = await page.evaluate(() => ({ title: document.querySelector(".dgn-dialog[open] h2")?.textContent, focus: document.activeElement?.textContent?.trim() }));
@@ -54,6 +55,10 @@ await withApp(async base => {
     await page.getByRole("button", { name: "Delete for good", exact: true }).click(); await page.waitForTimeout(800);
     const after = await page.evaluate(() => ({ text: document.getElementById("deleted-heading")?.parentElement?.textContent ?? "", focus: document.activeElement?.id }));
     ok(`${label}: the row leaves and focus returns to the heading`, !/Science fair pitch/.test(after.text) && /Nothing here/.test(after.text) && after.focus === "deleted-heading", after);
+    // Emptied, its link is gone; closing it puts focus on New speech, not the page.
+    await page.keyboard.press("Escape"); await page.waitForTimeout(1500);
+    ok(`${label}: closing the emptied list puts focus on New speech`, await page.evaluate(() => !!document.activeElement?.closest(".home-new")),
+      await page.evaluate(() => document.activeElement?.className || document.activeElement?.tagName));
     if (shots) await page.screenshot({ path: `${shots}/deleted-empty-${engine.name()}-${label}.png` });
 
     await page.goto(base + gone); await page.waitForTimeout(1500);

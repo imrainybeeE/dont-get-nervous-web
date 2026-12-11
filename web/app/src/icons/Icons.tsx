@@ -185,8 +185,9 @@ export function GavelIcon(props: IconProps) {
   return <Glyph {...props}><path d="m14 5 5 5M11.5 7.5l5 5M13 6.5l-6 6 4.5 4.5 6-6M9.25 14.75 4 20"/></Glyph>;
 }
 
-export function HalfIcon(props: IconProps) {
-  return <Glyph {...props}><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></Glyph>;
+/** "Partly": a tilde, so it can't be mistaken for Blackout's half-filled circle. */
+export function PartlyIcon(props: IconProps) {
+  return <Glyph {...props}><path d="M4.5 13.5c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0"/></Glyph>;
 }
 
 export function ExportIcon(props: IconProps) {

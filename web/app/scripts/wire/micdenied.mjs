@@ -44,6 +44,8 @@ const strip = page => page.evaluate(() => ({ word: document.querySelector("#list
   const after = await toastText(page);
   ok("a refused microphone is reported as refused", /Microphone access was denied/.test(after), after);
   ok("and not as silence", !/Nothing was heard/.test(after), after);
+  ok("it says where an iPad allows the microphone", /Settings › Apps › Safari › Microphone/.test(after), after);
+  ok("it offers Try again", await page.locator("#toast").getByRole("button", { name: "Try again" }).count() === 1);
   ok("the take ends", await page.evaluate(() => document.querySelector("#app")?.dataset.mode) !== "rehearse");
   ok("the script is back to reading, not greyed out", (await readingAgain(page)).mode === "read", JSON.stringify(await readingAgain(page)));
   // Remembered: the next take goes straight to the microphone and is refused the same way.

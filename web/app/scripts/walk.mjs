@@ -753,9 +753,11 @@ await probe(22,"long tab name",laptop,{},async p => {
   const state = await tab.evaluate(e => {
     const s = getComputedStyle(e), children = [...e.children];
     const clip = [e,...children].find(n => n.scrollWidth>n.clientWidth && getComputedStyle(n).textOverflow==="ellipsis"&&getComputedStyle(n).whiteSpace==="nowrap"&&["hidden","clip"].includes(getComputedStyle(n).overflowX));
-    return {name:e.textContent,title:e.title,height:e.getBoundingClientRect().height,others:[...document.querySelectorAll("#tabs .tab")].filter(n=>n!==e).map(n=>n.getBoundingClientRect().height),scroll:e.scrollWidth,client:e.clientWidth,ellipsis:s.textOverflow,clipped:!!clip};
+    return {name:e.getAttribute("aria-label"),shown:e.textContent,title:e.title,height:e.getBoundingClientRect().height,others:[...document.querySelectorAll("#tabs .tab")].filter(n=>n!==e).map(n=>n.getBoundingClientRect().height),scroll:e.scrollWidth,client:e.clientWidth,ellipsis:s.textOverflow,clipped:!!clip};
   });
-  check(22,"60-character tab stays single-line with ellipsis and title",state.name===name && state.title===name && state.others.every(h=>Math.abs(h-state.height)<1) && state.clipped,state);
+  // The name is cut at a word with "…" (CopyName) or clipped by the browser; either way it keeps one line and its full name.
+  const cut = state.shown.endsWith("…") && name.startsWith(state.shown.slice(0,-1).trimEnd()) && state.scroll<=state.client;
+  check(22,"60-character tab stays single-line with ellipsis and title",state.name===name && state.title===name && state.others.every(h=>Math.abs(h-state.height)<1) && (state.clipped||cut),state);
 });
 await probe(23,"iPad mini coach",mini,{touch:true},async p => {
   await layout(p,"sheet");

@@ -7,6 +7,7 @@ import { Backend } from "../src/backend/Backend.ts";
 import { useBackend } from "../src/backend/BackendContext.tsx";
 import { ImportController, useImport } from "../src/data/importing.ts";
 import { resolveDocumentRoute } from "../src/data/documents.ts";
+import { looksBinary } from "../src/data/importing.ts";
 import { ImportError, type TextObservation } from "../../src/ScriptImport/index.ts";
 import { SpeechIOError } from "../../src/SpeechIO/index.ts";
 import type { SpeechSource, TranscriptEvent } from "../../src/ScriptTracking/index.ts";
@@ -257,7 +258,10 @@ test("dictation captures confirmed words only, respects locale, and stops withou
   await vi.waitFor(() => expect(controller.getSnapshot().status).toBe("dictating"));
   expect(source.start).toHaveBeenCalledWith({ language: "ms", localeIdentifier: "ms-MY", contextualStrings: [] });
   source.stream.continuation.yield({ kind: "volatile", words: [{ text: "ignored" }], at: 1 });
+  // What it hears shows while it listens: the live guess, then the confirmed words that replace it.
+  await vi.waitFor(() => expect(controller.getSnapshot().heard).toBe("ignored"));
   source.stream.continuation.yield({ kind: "final", words: speech.ms.split(" ").map(text => ({ text })), at: 2 });
+  await vi.waitFor(() => expect(controller.getSnapshot().heard).toBe((speech.ms.split(" ").length > 14 ? "…" : "") + speech.ms.split(" ").slice(-14).join(" ")));
   await controller.finishDictation();
   await job;
   expect(source.stop).toHaveBeenCalledTimes(1);
@@ -408,4 +412,44 @@ test("a title line or opening heading is cut like any other title", async () => 
   const controller = new ImportController(await open());
   await controller.fromText("# 各位评委、各位老师、亲爱的同学们，大家早上好，今天我想和大家谈谈每个学生都有却没人谈的问题\n\n今天我想谈谈。");
   expect((controller.getSnapshot() as { draft: { title: string } }).draft.title).toBe("各位评委、各位老师、亲爱的同学们，大家早上好");
+});
+
+test("an opening line that greets, addresses or announces the topic never becomes the title by itself", async () => {
+  const controller = new ImportController(await open());
+  const titleOf = async (text: string) => {
+    await controller.fromText(text);
+    return (controller.getSnapshot() as { draft: { title: string } }).draft.title;
+  };
+  expect(await titleOf("尊敬的评委，各位老师，同学们：\n\n大家好！今天我演讲的题目是《保护环境，从我做起》。环境是我们共同的家园。"))
+    .toBe("保护环境，从我做起");
+  expect(await titleOf("Para hakim yang dihormati.\n\nSelamat pagi semua. Hari ini saya ingin bercakap tentang kepentingan sukan di sekolah."))
+    .toBe("Kepentingan sukan di sekolah");
+  expect(await titleOf("My topic today is: why recess should be longer\n\nRecess gives us time to rest and talk with friends."))
+    .toBe("Why recess should be longer");
+  expect(await titleOf("Hari ini, saya akan bercakap tentang tajuk: Kepentingan Membaca.\n\nMembaca membuka minda kita."))
+    .toBe("Kepentingan Membaca");
+  expect(await titleOf("Selamat pagi, para hakim dan rakan-rakan. 大家早上好。 அனைவருக்கும் காலை வணக்கம். سلامت ڤاڬي.\n\n"
+    + "Hari ini saya ingin bercakap tentang kepentingan membaca setiap hari. Membaca membuka minda."), "greetings in other languages")
+    .toBe("Kepentingan membaca setiap hari");
+  expect(await titleOf("Plastic in our canteen\n\nEvery day our canteen throws away two hundred plastic cups."), "a real title line stays")
+    .toBe("Plastic in our canteen");
+  await controller.fromText("尊敬的评委，各位老师，同学们：\n\n大家好！今天我演讲的题目是《保护环境，从我做起》。");
+  expect((controller.getSnapshot() as { draft: { body: string } }).draft.body, "the opening stays in the speech")
+    .toMatch(/^尊敬的评委，各位老师，同学们：\n/u);
+});
+
+test("a binary file read as text is refused; a speech, however short, is not", () => {
+  expect(looksBinary("銖 â")).toBe(true);
+  expect(looksBinary("\u0001\u0002PK\u0003\u0004 some\uFFFD\uFFFDbytes")).toBe(true);
+  // 40 bytes of noise, as a file read as two-byte text gives them: letters from many writing systems at once.
+  let seed = 7;
+  const noise = Uint8Array.from({ length: 40 }, () => (seed = (seed * 1103515245 + 12345) % 2147483648) % 256);
+  expect(looksBinary(new TextDecoder("utf-16le").decode(noise)), "noise read as two-byte text").toBe(true);
+  expect(looksBinary(new TextDecoder("utf-8").decode(noise)), "noise read as UTF-8").toBe(true);
+  expect(looksBinary("Good morning, judges. 大家好。 Selamat pagi. வணக்கம்.")).toBe(false);
+  expect(looksBinary("Selamat pagi semua. 大家早上好。 வணக்கம் நண்பர்களே. السلام عليكم. Hari ini saya ingin bercakap tentang perpaduan."),
+    "a speech greeting in Malay, Mandarin, Tamil and Jawi").toBe(false);
+  expect(looksBinary("Good morning, judges.")).toBe(false);
+  expect(looksBinary("大家好。")).toBe(false);
+  expect(looksBinary("Selamat pagi semua.\n\nHari ini saya ingin bercakap.")).toBe(false);
 });

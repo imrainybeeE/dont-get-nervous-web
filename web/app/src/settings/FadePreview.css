@@ -6,3 +6,5 @@
 .fade-word { white-space: pre; }
 /* As on the slab: the hidden part of a word is a line its own width. */
 .fade-blank { color: transparent; text-decoration: underline var(--ink-3); text-decoration-thickness: var(--word-passed-line); text-underline-offset: var(--word-passed-offset); text-decoration-skip-ink: none; }
+/* "Disappears" runs 1 to 6 under a "shrinks" of 0 to 6: its track starts where 1 is on the one above. */
+.dgn-slider.fade-gone .dgn-slider-control, [data-setting="clean-runs-before-a-word-disappears"] .settings-slider-range { margin-inline-start: calc(100% / 6); }

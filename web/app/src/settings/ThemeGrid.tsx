@@ -40,7 +40,7 @@ export function ThemeGrid({ onEdit }: { onEdit: (theme: Theme | undefined, opene
     <div className="settings-section-header">
       <h2 id="settings-themes-heading">Themes</h2>
       <div className="settings-header-actions">
-        <Button size="small" onClick={event => onEdit(undefined, event.currentTarget)}>Create theme</Button>
+        <Button size="small" onClick={event => { setAddError(undefined); onEdit(undefined, event.currentTarget); }}>Create theme</Button>
         <Button size="small" onClick={() => { setAddError(undefined); file.current?.click(); }}>Add theme</Button>
         <input ref={file} type="file" accept=".json,application/json" hidden onChange={async event => {
           const input = event.currentTarget;
@@ -53,7 +53,9 @@ export function ThemeGrid({ onEdit }: { onEdit: (theme: Theme | undefined, opene
     </div>
     {/* Said by Add theme, as a wrong backup is said under Restore a backup. */}
     {addError && <p className="dgn-field-error settings-add-error" role="alert">{addError}</p>}
-    <div className="settings-theme-grid" role="group" aria-label="Theme" ref={grid}>
+    {/* Anything done with a theme moves on from a failed Add theme. */}
+    <div className="settings-theme-grid" role="group" aria-label="Theme" ref={grid} onClickCapture={() => setAddError(undefined)}
+      onKeyDownCapture={event => { if (!["Tab", "Shift"].includes(event.key)) setAddError(undefined); }}>
       {themes.map((theme, index) => <div className="settings-theme-card" key={theme.id} data-custom={!!theme.custom}>
         {/* The whole card chooses the theme; the name and actions are drawn over it. */}
         <button type="button" className="settings-theme-select" aria-label={`Use ${theme.name} in both modes`} title={theme.name}

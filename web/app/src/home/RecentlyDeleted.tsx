@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../components/Button.tsx";
 import { Dialog } from "../components/Dialog.tsx";
 import { IconButton } from "../components/IconButton.tsx";
@@ -39,16 +39,23 @@ export function RecentlyDeleted({ open, onClose }: { open: boolean; onClose(): v
     setConfirm(undefined);
     void run(confirm.id, () => actions.removeForGood(confirm.kind, confirm.id)).then(() => document.getElementById("deleted-heading")?.focus({ preventScroll: true }));
   };
+  // Cancel or Escape goes back to the button that asked; Safari doesn't focus a tapped button, so it is kept here.
+  const asker = useRef<HTMLElement | null>(null);
   const deleteButton = (kind: "document" | "tab", id: string, title: string, disabled = false) =>
     <IconButton variant="quiet" size="small" className="deleted-forever" label={`Delete “${title}” for good`} icon={<DeleteIcon/>}
-      disabled={disabled || busy === id} onClick={() => setConfirm({ kind, id, title })}/>;
-  return <ModalSheet open={open} labelledBy="deleted-heading" onRequestClose={onClose} onClosed={() => setProblem(undefined)}>
+      disabled={disabled || busy === id} onClick={event => { asker.current = event.currentTarget; setConfirm({ kind, id, title }); }}/>;
+  return <ModalSheet open={open} labelledBy="deleted-heading" onRequestClose={onClose} onClosed={() => {
+    setProblem(undefined);
+    // Emptied, the link that opened this goes away with it: New speech takes focus rather than the page.
+    const left = document.activeElement;
+    if (!left || left === document.body || left.closest("dialog:not([open])")) document.querySelector<HTMLElement>(".home-new")?.focus({ preventScroll: true });
+  }}>
     <div className="deleted-content">
       <h2 id="deleted-heading" tabIndex={-1} data-autofocus="">Recently deleted</h2>
       {deleted.status === "error" && <p className="deleted-note" role="alert">Couldn't read your deleted speeches.</p>}
       {problem && <p className="deleted-note" role="alert">{problem}</p>}
       {empty && deleted.status === "ready" && <p className="deleted-note">Nothing here. Speeches and tabs you delete wait here for 30 days in case you want them back.</p>}
-      {(deleted.documents.length > 0 || tabs.length > 0) && <p className="deleted-note">Each is deleted for good 30 days after you deleted it.</p>}
+      {(deleted.documents.length > 0 || tabs.length > 0) && <p className="deleted-note">Anything here is deleted for good 30 days after you deleted it.</p>}
       {entries.length > 0 && <section aria-labelledby="recovery-heading">
         <h3 id="recovery-heading">Needs your attention</h3>
         <ul className="deleted-list">
@@ -67,7 +74,7 @@ export function RecentlyDeleted({ open, onClose }: { open: boolean; onClose(): v
         <ul className="deleted-list">
           {deleted.documents.map(({ document, deleteIDs }) => <li key={document.id}>
             <span className="deleted-text">
-              <strong><CopyName name={document.title}/></strong>
+              <strong><CopyName name={document.title} lines={2}/></strong>
               <span>{[document.tabs.length === 1 ? "1 tab" : `${document.tabs.length} tabs`, dayInWords(document.deletedAt) && `deleted ${dayInWords(document.deletedAt)!.toLowerCase()}`].filter(Boolean).join(", ")}</span>
             </span>
             <Button variant="quiet" size="small" busy={busy === document.id}
@@ -82,7 +89,7 @@ export function RecentlyDeleted({ open, onClose }: { open: boolean; onClose(): v
           {tabs.map(tab => {
             const title = tab.tab?.script.title ?? "A tab still arriving";
             return <li key={tab.scriptID}>
-              <span className="deleted-text"><strong>{title}</strong><span>{tabSource(tab, documents)}</span></span>
+              <span className="deleted-text"><strong><CopyName name={title} lines={2}/></strong><span>{tabSource(tab, documents)}</span></span>
               <Button variant="quiet" size="small" busy={busy === tab.scriptID} disabled={!tab.tab}
                 onClick={() => void run(tab.scriptID, () => tab.legacyDeletedAt
                   ? actions.restoreLegacyTab(tab.scriptID, tab.legacyDeletedAt)
@@ -93,7 +100,7 @@ export function RecentlyDeleted({ open, onClose }: { open: boolean; onClose(): v
         </ul>
       </section>}
     </div>
-    <Dialog open={!!confirm} onClose={() => setConfirm(undefined)} title={confirm ? `Delete “${confirm.title}” for good?` : ""}
+    <Dialog open={!!confirm} onClose={() => setConfirm(undefined)} returnFocusRef={asker} title={confirm ? `Delete “${confirm.title}” for good?` : ""}
       actions={[{ label: "Delete for good", variant: "primary", onClick: removeForGood }]}>
       <p data-destructive="">You can't restore it after this.</p>
     </Dialog>

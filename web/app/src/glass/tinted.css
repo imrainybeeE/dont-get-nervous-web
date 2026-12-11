@@ -18,11 +18,11 @@
   background: linear-gradient(var(--tint-layer), var(--tint-layer)), var(--lg-tint);
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled):hover {
+  :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled, [aria-disabled="true"]):hover {
     --tint-active: min(100%, calc(var(--tint-strength, var(--tint-medium)) + var(--tint-hover-step)));
   }
 }
-:is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled):active {
+:is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled, [aria-disabled="true"]):active {
   --tint-active: min(100%, calc(var(--tint-strength, var(--tint-medium)) + var(--tint-press-step)));
 }
 /* An inset action shares the surrounding glass's optical surface. A second

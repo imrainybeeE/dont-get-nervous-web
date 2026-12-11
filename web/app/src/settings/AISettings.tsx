@@ -50,9 +50,9 @@ function KeyField({ id, saved, optional, onSaved }: { id: ProviderID; saved: boo
     <Button variant="quiet" size="small" onClick={() => setReplacing(true)} disabled={busy}>Replace</Button>
     <Button variant="quiet" size="small" onClick={remove} busy={busy}>Remove</Button>
   </div>;
-  return <form className="settings-key" data-invalid={!!problem || undefined} onSubmit={event => { event.preventDefault(); void save(); }}>
+  return <form className="settings-key" onSubmit={event => { event.preventDefault(); void save(); }}>
     <TextField ref={input} label={optional ? `Your own ${name} key (optional)` : `${name} key`} type="password" autoComplete="off" spellCheck={false} autoFocus={replacing}
-      placeholder={placeholder} aria-describedby={problem ? errorID : undefined}
+      placeholder={placeholder} aria-invalid={!!problem} aria-describedby={problem ? errorID : undefined}
       onChange={event => { setFilled(!!event.currentTarget.value.trim()); setProblem(undefined); }}
       onKeyDown={event => { if (event.key === "Escape" && replacing) { event.preventDefault(); setReplacing(false); } }}/>
     <Button type="submit" size="small" disabled={!filled} busy={busy}>Save</Button>
@@ -112,9 +112,17 @@ export function AISettings() {
     try { await action(); } catch (error) { toast({ message: errorText(error) }); }
   };
   const move = (index: number, by: -1 | 1) => {
-    const next = [...order];
+    const next = [...order], id = order[index]!;
     [next[index], next[index + by]] = [next[index + by]!, next[index]!];
-    void attempt(() => data.setProviderOrder(next));
+    void attempt(async () => {
+      await data.setProviderOrder(next);
+      // At the top or bottom the pressed button turns off under the finger: its partner in the same row takes focus.
+      requestAnimationFrame(() => {
+        const active = document.activeElement;
+        if (active && active !== document.body && !(active as HTMLButtonElement).disabled) return;
+        list.current?.querySelector<HTMLElement>(`[data-setting="${id.toLowerCase()}"] .settings-ai-order button:not(:disabled)`)?.focus({ preventScroll: true });
+      });
+    });
   };
   const allow = (id: ProviderID, on: boolean) => attempt(async () => {
     await data.setAllowedProviders(on ? [...state.allowedProviders, id] : state.allowedProviders.filter(other => other !== id));

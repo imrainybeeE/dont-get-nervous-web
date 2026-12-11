@@ -1,5 +1,5 @@
 // A cut title doesn't end on a word that only leads into the next one ("…judges and").
-const dangling = /(?:\s+(?:and|or|but|the|a|an|of|to|in|on|at|for|with|from|by|about|that|dan|atau|tetapi|serta|yang|di|ke|untuk|dengan|kepada|daripada|tentang|mengenai|bahawa))+$|(?:以及|而且|并且|或者|和|及|与|或|的)+$/iu;
+const dangling = /(?:\s+(?:and|or|but|the|a|an|of|to|in|on|at|for|with|from|by|about|is|are|was|were|the way|over|under|into|onto|upon|across|through|during|between|among|around|behind|beyond|above|below|against|along|toward|towards|within|without|than|as|via|that|every|each|these|those|my|our|your|their|his|her|its|very|setiap|para|sebuah|seorang|dan|atau|tetapi|serta|yang|di|ke|untuk|dengan|kepada|daripada|tentang|mengenai|bahawa))+$|(?:以及|而且|并且|或者|和|及|与|或|的)+$/iu;
 
 /** A title cut, with no ellipsis, at its last comma within about 40 characters (an opening full of names and
  * honorifics), else at the last word that fits. */
@@ -30,6 +30,7 @@ export function copyParts(name: string): { base: string; tag: string } | undefin
 export function noticeName(name: string): string {
   const parts = copyParts(name);
   if (parts) return `${noticeName(parts.base)} ${parts.tag}`;
-  const short = shortTitle(name);
+  // Shorter than a title's 40: on a phone a notice quoting a long name would run to four lines.
+  const short = shortTitle(name, 30);
   return short === name.trim().replace(/[.。]$/u, "") ? name : `${short}…`;
 }

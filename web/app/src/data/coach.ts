@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { ChatMessage, ProviderError, type ProviderErrorReason, type ProviderID, type ScriptEditProposal } from "../../../src/CoachAgent/index.ts";
-import { ScriptRevision, type Script, type ScriptDocument } from "../../../src/ScriptModel/index.ts";
-import type { Range } from "../../../src/Support/Range.ts";
+import { ScriptDocument, ScriptRevision, type Script } from "../../../src/ScriptModel/index.ts";
+import { range, type Range } from "../../../src/Support/Range.ts";
 import { StorageError, type ChatThread, type StorageErrorReason } from "../../../src/Storage/index.ts";
 import type { Backend } from "../backend/Backend.ts";
 import { useBackend } from "../backend/BackendContext.tsx";
@@ -44,6 +44,32 @@ export function sentenceOpening(document: ScriptDocument, index: number): string
   const last = document.tokens[lowerBound + openingWords - 1];
   if (upperBound - lowerBound <= openingWords || !last) return `“${document.textOfSentence(index).trim()}”`;
   return `“${document.body.slice(sentence.utf16Range.lowerBound, last.utf16Range.upperBound).trim()}…”`;
+}
+
+/** The words of the sentences a drill covers, or undefined once the script has fewer sentences. */
+export function drillWords(document: ScriptDocument, sentences: Range): string | undefined {
+  if (sentences.upperBound > document.sentences.length) return undefined;
+  return Array.from({ length: sentences.upperBound - sentences.lowerBound }, (_, offset) => document.textOfSentence(sentences.lowerBound + offset)).join(" ");
+}
+
+/** The drill offered in answer to the student's last message, as the saved conversation records it, so the offer
+ *  survives a reload as it shows before one: whether that answer finished, failed after offering it, or came on Try again. */
+function offeredDrill(history: readonly ChatMessage[], script: Script): CoachDrill | undefined {
+  const asked = history.findLastIndex(message => message.role === "user" && !!ChatMessage.text(message));
+  if (asked < 0) return undefined;
+  const after = history.slice(asked + 1);
+  const refused = new Set(after.flatMap(message => message.parts.flatMap(part => part.kind === "toolResult" && part.isError ? [part.callID] : [])));
+  const call = after.flatMap(message => message.parts).findLast(part => part.kind === "toolCall" && part.name === "suggest_drill" && !refused.has(part.id));
+  if (call?.kind !== "toolCall") return undefined;
+  try {
+    const args = JSON.parse(call.argumentsJSON) as { start_sentence?: unknown; end_sentence?: unknown; reason?: unknown };
+    const start = Number(args.start_sentence), end = Number(args.end_sentence);
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || typeof args.reason !== "string") return undefined;
+    const document = new ScriptDocument(script);
+    if (end > document.sentences.length) return undefined;
+    const sentences = range(start - 1, end);
+    return { sentences, reason: args.reason, revision: ScriptRevision.make(script.body, script.language), words: drillWords(document, sentences), sentenceCount: document.sentences.length };
+  } catch { return undefined; }
 }
 
 /** The sentences a drill covers, by their opening words. */
@@ -121,7 +147,13 @@ export interface CoachThreadSnapshot {
   announcement?: CoachAnnouncement;
 }
 /** Zero-based sentences, as `revision` of the script numbered them. */
-export interface CoachDrill { sentences: Range; reason: string; revision: ScriptRevision }
+export interface CoachDrill { sentences: Range; reason: string; revision: ScriptRevision; words: string | undefined; sentenceCount: number }
+/** Whether a drill offer still points at the part it was offered for: the script is as it was, or the part's words are,
+ *  or an edit reworded sentences without adding or removing any (using the coach's own edit to that part, say). */
+export function drillStillFits(drill: CoachDrill, document: ScriptDocument): boolean {
+  return drill.revision === document.revision || document.sentences.length === drill.sentenceCount
+    || (drill.words !== undefined && drillWords(document, drill.sentences) === drill.words);
+}
 /** What "Use this" changed, so Undo can put the student's words back. */
 export interface AcceptedEdit { id: string; original: string; replacement: string; before: string; after: string }
 
@@ -202,6 +234,7 @@ export class CoachThreadStore {
     signal?.throwIfAborted();
     this.publish({
       thread, messages: visibleHistory(history), proposals, askedFor: questionsForProposals(history, proposals), loading: false,
+      ...(this.state.drill || this.controller ? {} : { drill: offeredDrill(history, stored.script) }),
       provider: history.findLast(message => message.role === "assistant")?.provider,
     });
     return { thread, history, script: stored.script };
@@ -234,7 +267,8 @@ export class CoachThreadStore {
     const controller = new AbortController();
     this.controller = controller;
     const { signal } = controller;
-    this.publish({ sending: true, partialReply: "", providerNotes: [], error: undefined, drill: undefined });
+    // A retry answers the same message, so a drill its failed answer already offered stays until a new one comes.
+    this.publish({ sending: true, partialReply: "", providerNotes: [], error: undefined, drill: again ? this.state.drill : undefined });
     const wait = watchWait(next => this.publish({ wait: next }));
     wait.start();
     try {
@@ -243,9 +277,14 @@ export class CoachThreadStore {
       const { thread, history: stored, script } = await this.read(true, signal);
       signal.throwIfAborted();
       if (!thread) throw StorageError.notFound();
-      const unanswered = stored.at(-1);
-      let resend = again && unanswered?.role === "user" && ChatMessage.text(unanswered) === text;
-      const history = resend ? stored.slice(0, -1) : stored;
+      // A retry leaves out of what the AI is sent the student's message and any tool calls the failed answer began
+      // (they stay stored), and doesn't store the message a second time.
+      // (Tool results are stored as user messages without text.)
+      const said = (message: ChatMessage) => message.role === "user" && !!ChatMessage.text(message);
+      const asked = again ? stored.findLastIndex(said) : -1;
+      let resend = asked >= 0 && ChatMessage.text(stored[asked]!) === text
+        && stored.slice(asked + 1).every(message => !(message.role === "assistant" && visibleMessage(message)));
+      const history = resend ? stored.slice(0, asked) : stored;
       await this.backend.refreshSettings();
       signal.throwIfAborted();
       this.publish({ provider: undefined });
@@ -297,7 +336,9 @@ export class CoachThreadStore {
             if (reply) this.publish({ announcement: { scriptID: this.scriptID, message: reply } });
             break;
           case "drillSuggested":
-            this.publish({ drill: { sentences: event.sentences, reason: event.reason, revision: ScriptRevision.make(script.body, script.language) } });
+            const offeredOn = new ScriptDocument(script);
+            this.publish({ drill: { sentences: event.sentences, reason: event.reason, revision: ScriptRevision.make(script.body, script.language),
+              words: drillWords(offeredOn, event.sentences), sentenceCount: offeredOn.sentences.length } });
             break;
           case "toolStarted": case "toolFinished":
             break;
@@ -316,7 +357,8 @@ export class CoachThreadStore {
 
   private async decide(id: string, accept: boolean): Promise<AcceptedEdit | "kept" | undefined> {
     if (this.controller || this.state.decidingProposal) return;
-    this.publish({ decidingProposal: id, error: undefined });
+    // A failed reply's error stays: deciding an offer doesn't answer the message.
+    this.publish({ decidingProposal: id, error: this.state.error?.source === "provider" ? this.state.error : undefined });
     try {
       await this.loading;
       // Only act on a proposal belonging to this script that is still pending.

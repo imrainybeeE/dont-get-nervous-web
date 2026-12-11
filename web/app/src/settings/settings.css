@@ -28,6 +28,8 @@
 }
 /* What scrolls under the breadcrumb fades out instead of being cut; at rest the fade covers only the top padding. */
 .settings-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-mask-image: var(--mask-settings-edge); mask-image: var(--mask-settings-edge); }
+/* While a notice shows (Deleted "Sage" · Undo), the page can scroll its last cards clear of it. */
+:root:has(.dgn-toast-viewport .dgn-toast) .settings-scroll { padding-bottom: calc(var(--space-toast-height) + var(--space-6)); }
 /* The bottom padding lets the last control scroll clear of a toast rising over it. */
 .settings-content { box-sizing: content-box; max-width: var(--settings-max-width); padding: var(--space-settings-content) var(--space-settings-content) calc(var(--space-settings-content) + var(--space-8)); margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-7); container-type: inline-size; }
 .settings-content h2 { font-size: var(--text-doc-title); font-weight: var(--weight-strong); color: var(--ink); margin: 0 0 var(--space-4); }
@@ -52,7 +54,8 @@
 .settings-mini-side i:nth-child(3) { width: 50%; }
 .settings-mini-page { position: absolute; inset: 7% 24% 0; border-radius: var(--radius-settings-mini-slab) var(--radius-settings-mini-slab) 0 0; background: var(--slab); box-shadow: var(--shadow-settings-mini); display: flex; flex-direction: column; gap: var(--space-2); padding: 18% 7% 0; }
 .settings-mini-page > i:first-child { background: var(--said); width: 70%; }
-.settings-mini-page > i:last-child { background: var(--ink-3); width: 60%; }
+/* Words still to come are drawn in the theme's Text colour, so a theme that can't be read previews as unreadable. */
+.settings-mini-page > i:last-child { background: var(--ink); width: 60%; }
 .settings-mini-line { display: flex; gap: var(--space-1); }
 .settings-mini-line i { width: 45%; background: var(--said); }
 .settings-mini-line b { display: block; width: 22%; height: var(--space-1); border-radius: var(--radius-settings-line); background: var(--live); }
@@ -122,6 +125,7 @@
 .settings-editor-footer { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); max-width: var(--sheet-content-max); margin: 0 auto; padding: var(--space-3) var(--space-6); }
 .settings-editor-footer p { flex: 1; min-width: 0; margin: 0; color: var(--ink-2); font-size: var(--text-xs); }
 .settings-contrast { margin: 0; padding-inline-start: var(--space-5); font-size: var(--text-xs); color: var(--ink-2); }
+.settings-contrast-show { min-height: var(--touch); margin-inline-start: var(--space-2); padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 @media (max-width: 1279px) { .settings-desk { --space-settings-content: var(--space-5); } }
 .settings-stack { display: grid; gap: var(--space-5); }
 /* Each slider's ends, so two sliders over different ranges don't look alike; clear of the slider's focus ring. */
@@ -148,7 +152,7 @@
 .settings-lede { margin: 0 0 var(--space-4); color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-body); }
 .settings-ai-list { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-card); background: var(--settings-group); }
 .settings-ai-card { position: relative; display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); }
-.settings-ai-card + .settings-ai-card::before { content: ""; position: absolute; top: 0; right: 0; left: var(--space-settings-ai-rule); height: var(--hairline); background: var(--report-edge); }
+.settings-ai-card + .settings-ai-card::before { content: ""; position: absolute; top: 0; right: var(--space-3); left: var(--space-settings-ai-rule); height: var(--hairline); background: var(--report-edge); }
 .settings-ai-card > :not(.settings-ai-head) { margin-inline-start: var(--space-settings-ai-rank); }
 .settings-ai-head { display: flex; align-items: center; gap: var(--space-1); }
 .settings-ai-rank { width: var(--space-settings-ai-rank); flex: none; color: var(--ink-3); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
@@ -162,7 +166,6 @@
 .settings-ai-order .icon { width: var(--space-4); height: var(--space-4); }
 .settings-key { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); }
 .settings-key .dgn-field { flex: 1 1 var(--settings-key-min); }
-.settings-key[data-invalid] .dgn-field-input { border-color: var(--wrong); }
 .settings-key-error { flex-basis: 100%; margin: 0; }
 .settings-restore-error, .settings-add-error { margin: var(--space-2) 0 0; }
 .settings-key-link { display: flex; align-items: center; flex-basis: 100%; min-height: var(--touch); margin-block: calc(-1 * var(--space-3)); color: var(--accent); font-size: var(--text-xs); }
@@ -190,7 +193,17 @@
   /* Rows are divided from the label on, as in the device's own lists. */
   .settings-body[data-shown="list"] .settings-nav a + a::before { content: ""; position: absolute; top: 0; right: 0; left: var(--space-settings-root-rule); height: var(--hairline); background: var(--report-edge); }
   .settings-body[data-shown="list"] .settings-nav-icon { color: var(--accent); }
+  /* A summary too long for its row wraps under itself rather than being cut mid-word. */
+  .settings-body[data-shown="list"] .settings-nav-value { padding-block: var(--space-2); white-space: normal; text-overflow: clip; overflow-wrap: break-word; text-wrap: balance; }
   .settings-editor, .settings-editor-footer { padding-inline: var(--space-4); }
+}
+/* On the narrowest phones a summary has no room beside its label: it goes under it, as a second line. */
+@media (max-width: 360px) {
+  .settings-body[data-shown="list"] .settings-nav a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: center; column-gap: var(--space-3); padding-block: var(--space-2); }
+  .settings-body[data-shown="list"] .settings-nav-icon, .settings-body[data-shown="list"] .settings-nav-chevron { grid-row: 1 / span 2; }
+  .settings-body[data-shown="list"] .settings-nav-label { grid-column: 2; }
+  .settings-body[data-shown="list"] .settings-nav-value { grid-column: 2; padding-block: 0; text-align: start; font-size: var(--text-xs); }
+  .settings-body[data-shown="list"] .settings-nav-chevron { grid-column: 3; }
 }
 /* On the narrowest phones the four actions pair up, Export with Delete and Cancel with Save. */
 @media (max-width: 420px) {
@@ -202,3 +215,5 @@
 /* Removing everything can't be undone: its button says so in the wrong-word red, as the confirmation does. */
 .settings-content .settings-danger { color: var(--wrong); background: var(--wrong-wash); }
 @media (hover: hover) and (pointer: fine) { .settings-content .settings-danger:not(:disabled):hover { background: color-mix(in srgb, var(--wrong) 18%, transparent); } }
+/* A key field's label sits under its service's name, so it reads quieter than the name. */
+.settings-key .dgn-field label { color: var(--ink-2); font-size: var(--text-xs); font-weight: var(--weight-regular); }

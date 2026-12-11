@@ -143,6 +143,7 @@ export function installWorkspace(view: WorkspaceView) {
   let run: RehearsalRun | undefined, before: Layout | undefined, ticker: ReturnType<typeof setInterval> | undefined;
   let inBlackout = false, blackoutFocus: HTMLElement | null = null;
   const blank = () => !view.tabs.find(t => t.id === view.current)?.document;
+  const writeFirst = "Write your speech in this tab first.";
   /** The tab whose script and highlight are showing. */
   let shownTab = view.current;
   let held = false;
@@ -506,7 +507,8 @@ export function installWorkspace(view: WorkspaceView) {
       if (b.dataset.act === "delete") { deleteCurrent(); return; }
       if (b.dataset.act === "settings") { window.location.hash = "#/settings"; return; }
       if (b.dataset.act === "sign-in") { window.location.hash = "#/settings/account"; return; }
-      if (b.dataset.act && sheetKinds.includes(b.dataset.act) && !blank()) view.openSheet(b.dataset.act as SheetKind);
+      if (blank() && (b.dataset.act === "drill" || b.dataset.act === "judge")) { toast(writeFirst); return; }
+      if (b.dataset.act && sheetKinds.includes(b.dataset.act)) view.openSheet(b.dataset.act as SheetKind);
     });
   }
   function deleteCurrent() {
@@ -659,7 +661,8 @@ export function installWorkspace(view: WorkspaceView) {
   }
   function beginRehearsal() {
     const document = view.tabs.find(t => t.id === view.current)?.document;
-    if (run || blank() || inBlackout || !document) return;
+    if (run || inBlackout) return;
+    if (blank() || !document) { toast(writeFirst); return; }
     before = [open.side(),open.ai()]; hideMenu(openMenu);
     view.changeMode("rehearse");
     setLayout(0,0);
@@ -701,7 +704,7 @@ export function installWorkspace(view: WorkspaceView) {
         },
         onError: (message, settings) => {
           failed = true;
-          toast(message, settings ? {label: "Open settings", run: () => { window.location.hash = settings; }} : undefined);
+          toast(message, settings ? {label: "Open settings", run: () => { window.location.hash = settings; }} : {label: "Try again", run: () => startRehearsal()});
           if (run === token) stopRehearsal(true);
         },
         // Asked once per device; nothing goes online without the yes. A no is remembered too (Settings changes it).
@@ -820,7 +823,8 @@ export function installWorkspace(view: WorkspaceView) {
   }
   function beginBlackout() {
     const documentModel = view.tabs.find(t => t.id === view.current)?.document;
-    if (inBlackout || run || blank() || !documentModel) return;
+    if (inBlackout || run) return;
+    if (blank() || !documentModel) { toast(writeFirst); return; }
     inBlackout = true; hideMenu(openMenu);
     blackoutFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     recede.set(1,{instant:reduced});
@@ -897,7 +901,7 @@ export function installWorkspace(view: WorkspaceView) {
     toast: text => toast(text),
   }));
   return {
-    leaveBlackout, recoverBlackout, toast, coachChanged, coachSpoke, rehearse: startRehearsal, refocus,
+    leaveBlackout, recoverBlackout, toast, coachChanged, coachSpoke, rehearse: startRehearsal, blackout, refocus,
     /** On a phone the open coach covers the script; it steps aside for what opens there. */
     uncoverScript() { if (phone.matches && open.ai()) toggleCoach(); },
     focusThread() { focusQuietly(thread); },

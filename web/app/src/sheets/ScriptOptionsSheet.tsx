@@ -3,6 +3,7 @@ import { Button } from "../components/Button.tsx";
 import { Segmented } from "../components/Segmented.tsx";
 import { Slider } from "../components/Slider.tsx";
 import { Toggle } from "../components/Toggle.tsx";
+import { fixBeside } from "../data/messages.ts";
 import { scriptOptionMessage, useScriptOptions, type ScriptOptionKey, type ScriptOptionResult, type ScriptOptions, type ScriptOptionValues } from "../data/scriptOptions.ts";
 import type { ScriptLanguage, Strictness } from "../data/settings.ts";
 import { accents, fadeStyles, languages } from "../settings/scriptDefaults.ts";
@@ -77,7 +78,7 @@ export function ScriptOptionsSheet({ scriptID, open, onClose, sample }: {
 
   return <Sheet title="Script options" open={open} onClose={onClose}>
     {!options ? state.message
-        ? <div className="sheet-error" role="alert"><p>{state.message.text}</p><p>{state.message.fix}</p><Button onClick={() => void controller.refresh()}>Try again</Button></div>
+        ? <div className="sheet-error" role="alert"><p>{state.message.text}</p>{fixBeside(state.message, "Try again") && <p>{state.message.fix}</p>}<Button onClick={() => void controller.refresh()}>Try again</Button></div>
         : <p role="status">Loading…</p>
       : <>
         {problem && <div className="sheet-error" role="alert"><p>{problem}</p></div>}
@@ -102,12 +103,13 @@ export function ScriptOptionsSheet({ scriptID, open, onClose, sample }: {
               choose({ fade: { ...options.fade.value, style } }, () => controller.setFade({ style }));
             }} />
           <p className="sheet-small">{fadeStyles.find(style => style.value === options.fade.value.style)?.description}</p>
-          {/* One scale for both, so the same number of runs sits at the same place on each. A word can't be gone from the start. */}
+          {/* One scale for both, so the same number of runs sits at the same place on each; a word can't be gone from the
+              start, so the second starts at 1, drawn from where 1 is on the first. */}
           {options.fade.value.style !== "wordsVanish" &&
             <Slider label="Clean runs before a word shrinks" min={0} max={fadeRunsMax} value={runs.toInitial} formatValue={rounds}
               onChange={value => setRuns({ toInitial: value, toHidden: Math.max(value, 1, runs.toHidden) })} />}
-          <Slider label="Clean runs before a word disappears" min={0} max={fadeRunsMax} value={runs.toHidden} formatValue={rounds}
-            onChange={value => { const toHidden = Math.max(1, value); setRuns({ toHidden, toInitial: Math.min(toHidden, runs.toInitial) }); }} />
+          <Slider label="Clean runs before a word disappears" className="fade-gone" min={1} max={fadeRunsMax} value={runs.toHidden} formatValue={rounds}
+            onChange={toHidden => setRuns({ toHidden, toInitial: Math.min(toHidden, runs.toInitial) })} />
           <FadePreview text={sample ?? sampleLines[options.language.value]} language={options.language.value}
             fade={{ ...options.fade.value, cleanRoundsToInitial: runs.toInitial, cleanRoundsToHidden: runs.toHidden }} />
           <Reset options={options} keys={["fade"]} onReset={() => choose({ fade: options.fade.defaultValue }, () => controller.reset("fade"))} />

@@ -110,7 +110,10 @@
      current workspace notice's height (both measured at run time, boot/UpdateNotice.tsx and workspace/Workspace.tsx). */
   --space-toast-bottom: 28px;
   --space-notice-clear: 0px;
+  --space-sheet-footer: 0px;    /* set while a sheet with a footer is open: its height, the slab's overhang included */
   --space-toast-height: 46px;
+  /* The band a notice covers at the foot of a sheet with no footer (the sheet runs past the window by the overhang). */
+  --space-sheet-notice-clear: calc(max(var(--space-toast-bottom), var(--space-notice-clear) + var(--space-2)) + var(--space-toast-height) + var(--space-2) + var(--space-slab-overhang));
   --toast-stack-width: 440px;
   --space-composer-height: 52px;
   --space-section-before: calc(var(--script-size) * 0.9 + var(--space-3));  /* about 8 px more than a paragraph break */
@@ -248,7 +251,7 @@
   --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
   --wrong-wash: color-mix(in srgb, var(--wrong) 12%, transparent);
   --hint: color-mix(in srgb, var(--live) 55%, transparent);
-  --word-passed-line: max(2px, 0.045em);   /* a word jumped past, drawn like a skipped word's line */
+  --word-passed-line: max(3px, 0.07em);   /* a word jumped past, drawn like a skipped word's line */
   --word-passed-offset: 0.14em;
   --menu-surface: color-mix(in srgb, var(--slab) 55%, #ffffff);
   --menu-rule: color-mix(in srgb, var(--ink) 10%, transparent);
@@ -461,7 +464,7 @@
   --shadow-settings-orb-dark: inset 0 0 0 1px rgb(255 255 255 / .14), 0 1px 2px rgb(0 0 0 / .18);
   --space-settings-badge-offset: -6px;
   --shadow-settings-mini: 0 2px 6px rgb(0 0 0 / .14);
-  --settings-nav-width: 208px;
+  --settings-nav-width: 224px;
   --space-settings-ai-rank: 20px;
   --space-settings-ai-rule: calc(var(--space-4) + var(--space-settings-ai-rank));   /* an AI row's divider starts at its name */
   --settings-key-min: 220px;
@@ -476,17 +479,18 @@
   --space-scroll-fade: var(--space-report-fade);  /* Settings and New speech fade their content under their bars as the report does */
   --mask-scroll-edge: var(--mask-report-edge);
   --report-measure: 720px;
-  --report-buddy: 88px;      /* the buddy at the top of a report */
+  --report-buddy: 64px;      /* the buddy beside a report's headline */
   --report-bar: 56px;
   --radius-report-word: 0.22em;
   --space-report-word: 0.04em 0.1em;
-  --report-unheard: color-mix(in srgb, var(--ink-3) 70%, transparent);   /* words the take never reached */
+  --space-report-word-hit: -0.45em;   /* a word's tap area reaches past its line, to 44 px at 17 px text */
+  --report-unheard: var(--ink-3);   /* words the take never reached: quieter than the rest, still readable (4.5:1) */
   --report-hinted: color-mix(in srgb, var(--ink) 9%, transparent);
   --report-chart-height: 120px;
   --text-report-headline: 28px;
   --text-report-headline-phone: 24px;
   --text-report-value: 20px;
-  --text-report-word: 17px;
+  --text-report-word: max(17px, calc(var(--script-size) * 0.53));   /* the take's words grow with the student's text size */
   --leading-report-headline: 1.25;
   --leading-report-word: 1.6;
   --report-edge: color-mix(in srgb, var(--ink) 8%, transparent);
@@ -506,6 +510,7 @@
   --sheet-bar: 56px;
   --sheet-content-max: 640px;
   --judge-toughness-max: 420px;
+  --judge-face-small: 72px;   /* the judge beside its verdict */
   --judge-column-min: 220px;   /* What worked and Try next time sit side by side when both fit */
   --takes-chart-height: 112px;   /* Takes' timeline */
   --takes-bar-min: 12px;

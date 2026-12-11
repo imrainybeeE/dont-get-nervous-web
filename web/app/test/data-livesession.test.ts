@@ -199,7 +199,7 @@ test("a speech error reaches the workspace in the app's words, with the fix", as
   expect(record.errors).toEqual(["Speech recognition didn't work as expected. Try again. Check your internet connection if you're using online recognition."]);
   state = { ...state, errorMessage: "Microphone access was denied." };
   for (const l of listeners) l();
-  expect(record.errors[1]).toBe("Microphone access was denied. Allow microphone access in your browser, then try again.");
+  expect(record.errors[1]).toBe("Microphone access was denied. Allow the microphone for this site in your browser's settings. On an iPad: Settings › Apps › Safari › Microphone.");
 });
 
 test("a take stopped in its first seconds, short of the end, is a false start and isn't kept", async () => {

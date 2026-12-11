@@ -352,6 +352,40 @@ test("Try again answers the message that failed without a second copy of it", as
   expect(asked).toHaveLength(1);
 });
 
+test("Try again after an answer that offered a drill and then failed stores the message once and keeps the drill", async () => {
+  let calls = 0;
+  const sent: unknown[] = [];
+  const { backend, script, store } = await setup(async (_input, init) => {
+    calls++;
+    sent.push(JSON.parse(String(init?.body)).messages);
+    if (calls === 1) return sse({ choices: [{ index: 0, delta: { tool_calls: [{
+      index: 0, id: "call_drill", function: { name: "suggest_drill", arguments: JSON.stringify({ start_sentence: 1, end_sentence: 1, reason: "This line slipped." }) },
+    }] }, finish_reason: "tool_calls" }] });
+    if (calls === 2) return new Response(JSON.stringify({ error: { code: 401, message: "No auth credentials found" } }), { status: 401 });
+    return sse(delta("Here you go.", "stop"));
+  });
+  await backend.setSecret("openRouter", key);
+  await store.send("Help with my opening.");
+  expect(store.getSnapshot().error).toEqual({ source: "provider", kind: "invalidKey" });
+  expect(store.getSnapshot().drill?.reason).toBe("This line slipped.");
+  // A reload: a new store reads the saved conversation, which still holds the offer the failed answer made.
+  const reloaded = new CoachThreadStore(backend, script.id);
+  await reloaded.refresh();
+  expect(reloaded.getSnapshot().drill?.reason, "the drill offer survives a reload").toBe("This line slipped.");
+  expect(reloaded.getSnapshot().drill?.sentences).toEqual({ lowerBound: 0, upperBound: 1 });
+  await reloaded.retry();
+  expect(reloaded.getSnapshot().error).toBeUndefined();
+  expect(reloaded.getSnapshot().drill?.reason, "the drill offer stays").toBe("This line slipped.");
+  const again = new CoachThreadStore(backend, script.id);
+  await again.refresh();
+  expect(again.getSnapshot().drill?.reason, "and still after another reload, now that it's answered").toBe("This line slipped.");
+  const thread = reloaded.getSnapshot().thread;
+  if (!thread) throw new Error("Missing thread");
+  const stored = await backend.chat.messages(thread.id);
+  expect(stored.filter(message => message.role === "user" && ChatMessage.text(message)).map(ChatMessage.text)).toEqual(["Help with my opening."]);
+  expect((sent.at(-1) as { role: string; content: unknown }[]).filter(m => m.role === "user" && JSON.stringify(m.content).includes("Help with my opening."))).toHaveLength(1);
+});
+
 test("missing key and private endpoint errors are typed without response text", async () => {
   const { backend, store, snapshots } = await setup(async () => new Response(JSON.stringify({
     error: { message: "No eligible endpoints for " + key },
