@@ -37,7 +37,7 @@ test("half-streamed markers stay literal until they close", () => {
 
 test("everything else is literal text, never markup", () => {
   expect(html("2 * 3 * 4 and snake_case_name")).toBe("<p>2 * 3 * 4 and snake_case_name</p>");
-  expect(html("<script>alert(1)</script> & [link](http://x)")).toBe("<p>&lt;script&gt;alert(1)&lt;/script&gt; &amp; [link](http://x)</p>");
+  expect(html("<script>alert(1)</script> & [link](http://x)")).toBe("<p>&lt;script>alert(1)&lt;/script> &amp; [link](http://x)</p>");
 });
 
 test("inline text in a heading keeps emphasis without blocks", () => {

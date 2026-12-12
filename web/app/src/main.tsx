@@ -1,7 +1,8 @@
+import "./styles.ts";
+import "./prewarm.ts";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
-import "./workspace/rehearsal.css";
 import { registerAppWorker } from "./registerAppWorker.ts";
 import { initializeAppearance } from "./data/appearance.ts";
 import { seedExampleTheme } from "./theme/seedExampleTheme.ts";

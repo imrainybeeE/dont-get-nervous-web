@@ -142,6 +142,15 @@ async function metadata(page: Page) {
   });
 }
 
+describe("production build", () => {
+  it("opens the entry script with V8's compile hint", async () => {
+    const html = await readFile(join(first, "index.html"), "utf8");
+    const entry = /<script type="module"[^>]* src="\/([^"]+)"/.exec(html)?.[1];
+    expect(entry).toMatch(/^assets\/index-.*\.js$/);
+    expect(await readFile(join(first, entry!), "utf8")).toMatch(/^\/\/# allFunctionsCalledOnLoad\n/);
+  });
+});
+
 for (const engine of [chromium, webkit]) {
   describe(engine.name() + " production shell", () => {
     it("completes one precache response at a time and retries a truncated body", async () => {

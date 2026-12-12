@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { IDBFactory } from "fake-indexeddb";
-import { act, createElement, StrictMode } from "react";
+import { act } from "preact/test-utils";
+import { createElement, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { Backend } from "../src/backend/Backend.ts";
@@ -340,7 +341,7 @@ test("a failed save retains edits for correction and retries without duplicate d
   expect(backend.documents.getSnapshot().documents).toHaveLength(1);
 });
 
-// ReactDOM runs the real StrictMode lifecycle, but the probe renders no elements.
+// The app's renderer runs the real lifecycle, but the probe renders no elements.
 function nullRoot() {
   const addEventListener = () => undefined;
   const removeEventListener = () => undefined;
@@ -353,7 +354,7 @@ function nullRoot() {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   return createRoot(container as unknown as HTMLElement);
 }
-test("StrictMode hook is stable, performs no work on mount, and reflects explicit changes", async () => {
+test("the hook is stable, performs no work on mount, and reflects explicit changes", async () => {
   const backend = await open();
   vi.mocked(useBackend).mockReturnValue(backend);
   const root = nullRoot();
@@ -376,7 +377,7 @@ test("StrictMode hook is stable, performs no work on mount, and reflects explici
   }
 });
 
-test("StrictMode unmount cancels pending work and prevents a late draft", async () => {
+test("unmounting cancels pending work and prevents a late draft", async () => {
   const backend = await open();
   const started = Promise.withResolvers<void>();
   const pending = Promise.withResolvers<void>();

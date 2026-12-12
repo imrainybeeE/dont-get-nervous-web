@@ -4,11 +4,13 @@
 import { foldGroups, digitGroups, numericTypeExtras, foldAllMarks, foldLowMarks, foldMarkClasses,
   foldAllBases, foldPreserveBases, foldSeparateBases } from "./UnicodeTables.generated.ts";
 
-const graphemeSegmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
+// Made on first use: making one loads ICU's break rules, which held up the app's start by tens of milliseconds.
+let graphemeSegmenter: Intl.Segmenter | undefined;
 
 /** The string's graphemes, in order. */
 export function graphemes(text: string): string[] {
   const result: string[] = [];
+  graphemeSegmenter ??= new Intl.Segmenter("en", { granularity: "grapheme" });
   for (const { segment } of graphemeSegmenter.segment(text)) result.push(segment);
   return result;
 }

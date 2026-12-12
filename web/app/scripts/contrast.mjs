@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 import { selectTarget, withTarget, targetURL, preparePage, requireWorkspace } from './capture.mjs';
 import { launchOptions } from "./browsers.mjs";
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = createRequire(new URL('../../package.json', import.meta.url))('playwright');
 const { values } = parseArgs({ options: { target: { type: 'string' } } });
 const target = selectTarget(values.target);
 

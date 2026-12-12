@@ -2,9 +2,7 @@ import type * as PDFJS from "pdfjs-dist/legacy/build/pdf.mjs";
 import type { PDFDocumentProxy, TextContent } from "pdfjs-dist/types/src/display/api.js";
 import { isWhitespace, graphemes, trimmingWhitespacesAndNewlines } from "../Support/Text.ts";
 import { PageLayout, PageLine } from "./PageLayout.ts";
-import { htmlText as readHTML, rtfText } from "./RichText.ts";
 import { fromText, ImportError, type ImportedDraft } from "./ScriptImporter.ts";
-import { WordDocumentReader } from "./WordDocument.ts";
 
 /** A file to import, from a file picker (`File`) or anywhere else. */
 export interface ImportFile {
@@ -27,9 +25,9 @@ export async function fromFile(file: File | ImportFile, options: FileImportOptio
   try {
     switch (format(file)) {
       case "txt": case "text": case "md": case "markdown": text = decodeText(await read()); break;
-      case "html": case "htm": text = htmlText(decodeText(await read())); break;
-      case "rtf": case "rtfd": text = richText(await read()); break;
-      case "docx": text = WordDocumentReader.text(await read()); break;
+      case "html": case "htm": text = await htmlText(decodeText(await read())); break;
+      case "rtf": case "rtfd": text = await richText(await read()); break;
+      case "docx": text = (await import("./WordDocument.ts")).WordDocumentReader.text(await read()); break;
       case "pdf": text = await pdfText(await read(), options.loadPDF ?? loadPDFJS); break;
       case "pages": throw ImportError.unsupported("Pages files can't be opened directly. In Pages, choose File > Export To > Word, then import that.");
       default: throw ImportError.unsupported("This kind of file can't be opened. Try a text, Word, RTF, web page or PDF file instead.");
@@ -102,13 +100,13 @@ function decodeText(data: Uint8Array): string {
 
 /** A browser hands over a single file, never an .rtfd package folder; a single .rtfd file that holds plain RTF is
  *  read as RTF, and any other fails as unreadable. */
-function richText(data: Uint8Array): string {
-  return scriptParagraphs(rtfText(data));
+async function richText(data: Uint8Array): Promise<string> {
+  return scriptParagraphs((await import("./RichText.ts")).rtfText(data));
 }
 
 /** HTML import never loads anything, remote content included. */
-function htmlText(html: string): string {
-  return scriptParagraphs(readHTML(html));
+async function htmlText(html: string): Promise<string> {
+  return scriptParagraphs((await import("./RichText.ts")).htmlText(html));
 }
 
 /** Rich text ends each paragraph with one newline (line breaks inside one are U+2028); a script needs a blank line. */

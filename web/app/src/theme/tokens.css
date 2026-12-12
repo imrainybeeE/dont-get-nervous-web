@@ -414,6 +414,8 @@
   --home-menu-width: 160px;
   --space-home-menu-top: var(--touch);
   --home-plus: 28px;
+  --home-new-fill: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent));
+  --shadow-home-new: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 0 rgb(0 0 0 / .12), 0 12px 28px -10px color-mix(in srgb, var(--accent) 70%, transparent);
   --space-home-shelf-top: calc(var(--text-home-heading) * var(--leading-body) + var(--space-4));  /* "Your speeches" above the cards */
   --shadow-home-card: inset 1px 1px 4px rgb(var(--shade-rgb) / .08), inset 3px 3px 6px rgb(255 255 255 / .7), inset -2px -2px 6px rgb(var(--shade-rgb) / .2), 2px 3px 9px rgb(var(--shade-rgb) / .16);
 }

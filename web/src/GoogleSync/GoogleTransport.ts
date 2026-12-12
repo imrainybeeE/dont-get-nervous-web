@@ -1,16 +1,11 @@
 // Browser-only deadlines: fetch has no inactivity timeout of its own.
-import { RemoteStoreError } from "../Storage/index.ts";
+import { GoogleTimeoutError } from "./GoogleTimeoutError.ts";
 
 export const responseTimeout = 30_000;
 export const bodyTimeout = 15_000;
 export const interactiveTimeout = 120_000;
 
-export class GoogleTimeoutError extends RemoteStoreError {
-  constructor() {
-    super({ kind: "network", message: "Google Drive isn't responding, your work is saved on this device." });
-    this.name = "GoogleTimeoutError";
-  }
-}
+export { GoogleTimeoutError };
 
 // Race cancellation even when an injected transport or GIS callback doesn't honor the signal.
 export function abortable<T>(operation: () => Promise<T>, signal?: AbortSignal): Promise<T> {

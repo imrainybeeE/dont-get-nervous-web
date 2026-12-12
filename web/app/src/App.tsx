@@ -1,16 +1,12 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type RefObject } from "react";
 import { flushSync } from "react-dom";
-// Base styles precede workspace-specific rules (.glass is positioned by the view).
-import "./theme/tokens.css";
-import "./theme/primitives.css";
 import { BackendProvider, useBackend } from "./backend/BackendContext.tsx";
 import { BootError, BootLoading, NotFound } from "./boot/Boot.tsx";
 import { UpdateNotice } from "./boot/UpdateNotice.tsx";
 import { Button } from "./components/Button.tsx";
 import { useDocumentActions, useDocumentList, useDocumentRoute } from "./data/documents.ts";
-import { Workspace } from "./workspace/Workspace.tsx";
 import { Home } from "./home/Home.tsx";
-import { Settings } from "./settings/Settings.tsx";
+import { settingsScreen, useLazyModule, workspaceScreen } from "./lazyModules.ts";
 import { initialTabs } from "./workspace/fixtures.ts";
 import type { DocumentActions } from "./data/documents.ts";
 import { messageForError } from "./data/messages.ts";
@@ -50,6 +46,9 @@ function useRoute(opener: RefObject<Element | null>) {
     const change = () => {
       const next = window.location.hash, previous = shown.current;
       if (next === previous) return;
+      // The next screen's code must be here before the swap, which happens synchronously inside the transition.
+      const screen = documentOf(next) ? workspaceScreen : isSettingsHash(next) ? settingsScreen : undefined;
+      if (screen && !screen.state().module) { void screen.load().then(change, () => { shown.current = next; setHash(next); }); return; }
       shown.current = next;
       if (isSettingsHash(next) && !isSettingsHash(previous)) opener.current = document.activeElement;
       const motion = routeMotion(previous, next);
@@ -106,8 +105,14 @@ function Routes({ hash, opener }: { hash: string; opener: RefObject<Element | nu
   useLayoutEffect(() => { if (!inSettings) frame.invalidate(); }, [inSettings]);
   return <>
     {under !== undefined && <div className="route-under" inert={inSettings}><Route hash={under} /></div>}
-    {layer && <Settings open={inSettings} over={under !== undefined} opener={opener} onClosed={() => setLayer(false)} />}
+    {layer && <SettingsLayer open={inSettings} over={under !== undefined} opener={opener} onClosed={() => setLayer(false)} />}
   </>;
+}
+
+function SettingsLayer(props: { open: boolean; over: boolean; opener: RefObject<Element | null>; onClosed(): void }) {
+  const { module, error, retry } = useLazyModule(settingsScreen);
+  if (error) return <BootError error={error} retry={retry} />;
+  return module ? <module.Settings {...props} /> : null;
 }
 
 function Route({ hash }: { hash: string }) {
@@ -148,12 +153,15 @@ function OpenFirst() {
 function DocumentRoute({ hash }: { hash: string }) {
   const route = useDocumentRoute(hash);
   const actions = useDocumentActions();
+  const workspace = useLazyModule(workspaceScreen);
   const canonical = route.kind === "live" ? route.canonicalHash : undefined;
   useEffect(() => { if (canonical && canonical !== hash) window.location.replace(canonical); }, [canonical, hash]);
   const home = <Button onClick={goHome}>Go to your speeches</Button>;
   switch (route.kind) {
     case "live":
-      return <Workspace key={route.documentID} document={route.document} tab={route.tab} />;
+      if (workspace.error) return <BootError error={workspace.error} retry={workspace.retry} />;
+      if (!workspace.module) return <BootLoading what="Opening your speech…" />;
+      return <workspace.module.Workspace key={route.documentID} document={route.document} tab={route.tab} />;
     case "deleted": {
       const restore = route.reason === "document"
         ? () => void actions.restoreDocument(route.documentID)

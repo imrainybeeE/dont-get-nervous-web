@@ -1011,3 +1011,8 @@ async function resetState(context: Context): Promise<void> {
         !state.key.startsWith(legacyMasteryPrefix)) await context.delete("syncState", state.key);
   }
 }
+
+/** Whether this library was ever bound to a Drive account. It stays bound after signing out. */
+export function syncEverBound(container: CoachDatabase): Promise<boolean> {
+  return new SyncDatabase(container).everBound();
+}

@@ -1,3 +1,4 @@
+import "../backend/services.ts";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { ImportError, LanguageDetector, TesseractEngine, type ImportedDraft, type ImportFile,
   type FileImportOptions, type OCREngine } from "../../../src/ScriptImport/index.ts";

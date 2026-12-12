@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Buddy, type BuddyHandle } from "../mascot/Buddy.tsx";
 import { Button } from "../components/Button.tsx";
 import { Logo } from "../components/Logo.tsx";
@@ -6,18 +6,18 @@ import { ToastProvider, useToast } from "../components/Toast.tsx";
 import { documentSamples, useDocumentActions, useDocumentList, useRecentlyDeleted, useRecoveryEntries, type CreateDocumentInput } from "../data/documents.ts";
 import { CloseIcon, PlusIcon } from "../icons/Icons.tsx";
 import { ModalSheet } from "../components/ModalSheet.tsx";
-import { HomeCoach } from "./HomeCoach.tsx";
 import { useLiquidGlass } from "../glass/useLiquidGlass.ts";
-import { NewDocument } from "../newdoc/NewDocument.tsx";
 import type { ScriptLanguage } from "../data/importing.ts";
 import { Archived } from "./Archived.tsx";
 import { DocumentCard } from "./DocumentCard.tsx";
 import { RecentlyDeleted } from "./RecentlyDeleted.tsx";
 import { deletedCount } from "./deletedLogic.ts";
+import { messageForError } from "../data/messages.ts";
 import { actionError, documentHash, firstRun, languageNames } from "./homeLogic.ts";
 import { moveBy } from "./reorder.ts";
 import { useCardEvidence } from "./useCardEvidence.ts";
 import { AccountMenu } from "./AccountMenu.tsx";
+import { boxIn, conceal, dock, reveal, undock, type Box } from "./coachFlight.ts";
 import { installLogo } from "../shell/logo.ts";
 import { motionPreferences } from "../motion/preferences.ts";
 import { useGridReorder } from "./useGridReorder.ts";
@@ -25,6 +25,7 @@ import "../glass/tinted.css";
 import "../workspace/workspace.css";
 import "./home.css";
 import { useKeepFocus } from "../components/keepFocus.ts";
+import { homeCoachPanel, newDocumentSheet, preloadWhenIdle, useLazyModule } from "../lazyModules.ts";
 
 const greetingKey = "dgn.home.greeted";
 /** Where home.css gives the buddy a band above the speeches instead of its own column. */
@@ -45,7 +46,12 @@ function HomeScreen() {
   const [addingSample, setAddingSample] = useState<ScriptLanguage>();
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  useEffect(preloadWhenIdle, []);
   const [newDocument, setNewDocument] = useState(false);
+  // The sheet is drawn from its first opening on, so Home's first screen builds none of it.
+  const [newDocumentUsed, setNewDocumentUsed] = useState(false);
+  if (newDocument && !newDocumentUsed) setNewDocumentUsed(true);
+  const NewDocument = useLazyModule(newDocumentSheet, newDocumentUsed).module?.NewDocument;
   const [showDeleted, setShowDeleted] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
   const archived = useDocumentList({ includeArchived: true }).documents.filter(document => document.archived);
@@ -78,9 +84,47 @@ function HomeScreen() {
   const band = useBand();
   const coachInColumn = coachOpen && !band && !empty;
   const coachSheet = coachOpen && !coachInColumn;
-  const openCoach = () => { buddy.current?.greet(); setCoachOpen(true); };
+  const companion = useRef<HTMLDivElement>(null), slot = useRef<HTMLSpanElement>(null);
+  const flight = useRef<{ from: Box; to: "dock" | "undock" }>(undefined), closing = useRef(false);
+  const companionBuddy = () => companion.current?.querySelector<HTMLElement>(":scope > .home-buddy") ?? null;
+  const HomeCoach = useLazyModule(homeCoachPanel, false).module?.HomeCoach;
+  const openCoach = () => {
+    // The coach's panel loads on first need (it is usually preloaded); the buddy flies once it can land in it.
+    if (!homeCoachPanel.state().module) { void homeCoachPanel.load().then(openCoach, (error: unknown) => toast({ message: messageForError(error).text })); return; }
+    const element = companionBuddy(), host = companion.current;
+    if (element && host) flight.current = { from: boxIn(element, host), to: "dock" };
+    buddy.current?.greet(); setCoachOpen(true);
+  };
   const afterCoach = useRef<string>(undefined);
-  const closeCoach = () => { setCoachOpen(false); requestAnimationFrame(() => document.querySelector<HTMLElement>(".home-buddy")?.focus({ preventScroll: true })); };
+  const closeCoach = () => {
+    const finish = () => { setCoachOpen(false); requestAnimationFrame(() => document.querySelector<HTMLElement>(".home-buddy")?.focus({ preventScroll: true })); };
+    if (!coachInColumn) { finish(); return; }
+    if (closing.current) return;
+    closing.current = true;
+    void conceal(companion.current?.querySelector(".home-coach-column")).then(() => {
+      closing.current = false;
+      const element = companionBuddy(), host = companion.current;
+      if (element && host) flight.current = { from: boxIn(element, host), to: "undock" };
+      finish();
+    });
+  };
+  // The one buddy docks into the coach's header and back (coachFlight.ts); while docked it follows the header.
+  useLayoutEffect(() => {
+    const trip = flight.current; flight.current = undefined;
+    const element = companionBuddy(), host = companion.current;
+    if (!element || !host) return;
+    if (!coachInColumn) {
+      element.style.left = element.style.top = "";
+      if (trip?.to === "undock") undock(element, host, trip.from, host.querySelector(".home-buddy-caption"));
+      return;
+    }
+    if (!slot.current) return;
+    dock(element, slot.current, host, trip?.to === "dock" ? trip.from : undefined);
+    if (trip) reveal(host.querySelector(".home-coach-column")!);
+    const follow = new ResizeObserver(() => { if (slot.current) dock(element, slot.current, host); });
+    follow.observe(host);
+    return () => follow.disconnect();
+  }, [coachInColumn]);
   const sheetOpen = newDocument || showDeleted || showArchived || coachSheet;
   useLiquidGlass();
   // The logo opens to "don't get nervous!" as it does in the workspace (on Home a second press stays Home).
@@ -133,7 +177,7 @@ function HomeScreen() {
     const cards = list.current?.querySelectorAll<HTMLElement>(".home-card-slot:not([data-leaving]) > .home-document");
     (cards?.[Math.min(focusedCard.current, cards.length - 1)] ?? document.querySelector<HTMLElement>(".home-new"))?.focus();
   });
-  const newCard = <button type="button" className="glass glass--tint home-new home-page" onClick={startNewDocument} disabled={busy}>
+  const newCard = <button type="button" className="home-new home-page" onClick={startNewDocument} disabled={busy}>
     <PlusIcon /><span>New speech</span>
   </button>;
   // Each list is offered once there is something in it (or it is open, so closing it doesn't lose the way back).
@@ -188,25 +232,26 @@ function HomeScreen() {
             </ul>}
           {status === "ready" && links}
         </div>
-        <div className="home-companion" data-coach={coachInColumn || undefined}>
+        <div ref={companion} className="home-companion" data-coach={coachInColumn || undefined}>
+          <Buddy ref={buddy} className="home-buddy" label={coachInColumn ? "Coach" : "Ask your coach"}
+            tabbable={!coachInColumn} onActivate={coachInColumn ? () => buddy.current?.poke() : openCoach} />
           {coachInColumn ? <section className="home-coach-column" aria-labelledby="home-coach-heading"
             onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); closeCoach(); } }}>
             <header className="home-coach-top">
-              <Buddy ref={buddy} className="home-coach-buddy" label="Coach" tabbable={false} onActivate={() => buddy.current?.poke()} />
+              <span ref={slot} className="home-coach-buddy-slot" aria-hidden="true" />
               <h2 id="home-coach-heading">Coach</h2>
               <button type="button" className="glass round" aria-label="Close the coach" onClick={closeCoach}><CloseIcon/></button>
             </header>
-            <HomeCoach onError={message => toast({ message })} />
+            {HomeCoach && <HomeCoach onError={message => toast({ message })} />}
           </section> : <>
-            <Buddy ref={buddy} className="home-buddy" label="Ask your coach" onActivate={openCoach} />
             {/* The buddy's own name says the same, so the caption is for the eye and the pointer only. */}
             <span className="home-buddy-caption" aria-hidden="true" onClick={openCoach}>Ask your coach</span>
           </>}
         </div>
       </section>}
     </div>
-    <NewDocument open={newDocument} onClose={() => setNewDocument(false)} addingSample={addingSample}
-      onSample={language => void create({ kind: "sample", language })}/>
+    {NewDocument && newDocumentUsed && <NewDocument open={newDocument} onClose={() => setNewDocument(false)} addingSample={addingSample}
+      onSample={language => void create({ kind: "sample", language })}/>}
     {/* Settings opens once the sheet has gone, so the sheet handing focus back can't pull it out of Settings. */}
     <ModalSheet open={coachSheet} labelledBy="home-coach-sheet-heading" onRequestClose={closeCoach} className="home-coach-sheet"
       onClosed={() => { const next = afterCoach.current; afterCoach.current = undefined; if (next) window.location.hash = next; }}>
@@ -215,7 +260,7 @@ function HomeScreen() {
           {coachSheet && <Buddy ref={sheetBuddy} className="home-coach-buddy" label="Coach" tabbable={false} onActivate={() => sheetBuddy.current?.poke()} />}
           <h2 id="home-coach-sheet-heading">Coach</h2>
         </header>
-        {coachSheet && <HomeCoach onError={message => toast({ message })} onOpenSettings={hash => { afterCoach.current = hash; closeCoach(); }} />}
+        {coachSheet && HomeCoach && <HomeCoach onError={message => toast({ message })} onOpenSettings={hash => { afterCoach.current = hash; closeCoach(); }} />}
       </div>
     </ModalSheet>
     <RecentlyDeleted open={showDeleted} onClose={() => setShowDeleted(false)}/>

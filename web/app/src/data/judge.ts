@@ -1,3 +1,4 @@
+import "../backend/services.ts";
 import { useMemo, useSyncExternalStore } from "react";
 import {
   JudgeExchange, ProviderError, type JudgeDifficulty, type JudgeFeedback, type JudgeQuestion,

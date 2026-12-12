@@ -1,5 +1,7 @@
 // Liquid glass optical engine, built from prototypes/look-v2/js/liquid-glass.js.
 // Chromium runs SVG backdrop refraction; other engines retain the CSS frosted surface.
+import { pngDataURL } from './png.ts'
+
 const NS = 'http://www.w3.org/2000/svg'
 const SELECTOR = '[data-liquid]'
 const REDUCED = '(prefers-reduced-transparency: reduce)'
@@ -106,28 +108,27 @@ export function buildMapPixels({ width: w, height: h, radius: r, bezel, dpr, dar
   const peak = Math.max(...profile.map(Math.abs)) || 1
   const lx = -0.42, ly = -0.91 // light from the top left
 
-  // Distance to the edge and the outward normal at a point (scale: pixels per CSS px)
-  const field = (px: number, py: number, scale = 1) => {
+  // Distance to the edge, and the outward normal from the distance field's gradient (scale: pixels per CSS px). The
+  // normal is only worked out where it changes a pixel: within the bezel, and where the rim has light.
+  const distance = (px: number, py: number, scale = 1) => -sdf(px / scale, py / scale, w, h, r)
+  const normal = (px: number, py: number, scale = 1) => {
     const x = px / scale, y = py / scale
-    const s = sdf(x, y, w, h, r)
-    const dist = -s
-    if (dist <= 0) return null
-    // Outward normal from the distance field's gradient
     const gx = sdf(x + 0.5, y, w, h, r) - sdf(x - 0.5, y, w, h, r)
     const gy = sdf(x, y + 0.5, w, h, r) - sdf(x, y - 0.5, w, h, r)
     const gl = Math.hypot(gx, gy) || 1
-    return { dist, nx: gx / gl, ny: gy / gl }
+    return [gx / gl, gy / gl] as const
   }
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4
-      const f = field(x + 0.5, y + 0.5)
+      const dist = distance(x + 0.5, y + 0.5)
       let dx = 0, dy = 0
-      if (f && f.dist < bezel) {
-        const m = profile[Math.round((f.dist / bezel) * steps)]! / peak
-        dx = -f.nx * m // sample inward: a convex edge magnifies toward the rim
-        dy = -f.ny * m
+      if (dist > 0 && dist < bezel) {
+        const [nx, ny] = normal(x + 0.5, y + 0.5)
+        const m = profile[Math.round((dist / bezel) * steps)]! / peak
+        dx = -nx * m // sample inward: a convex edge magnifies toward the rim
+        dy = -ny * m
       }
       disp[i] = 128 + dx * 127
       disp[i + 1] = 128 + dy * 127
@@ -140,14 +141,19 @@ export function buildMapPixels({ width: w, height: h, radius: r, bezel, dpr, dar
   for (let y = 0; y < specHeight; y++) {
     for (let x = 0; x < specWidth; x++) {
       const i = (y * specWidth + x) * 4
-      const f = field(x + 0.5, y + 0.5, dpr)
-      if (!f) continue
-      const facing = f.nx * lx + f.ny * ly
+      const dist = distance(x + 0.5, y + 0.5, dpr)
+      if (dist <= 0) continue
       // A thin bright line on the lit edge, a fainter one opposite (light caught inside the glass), a soft inner sheen
-      const line = Math.max(0, 1 - f.dist / 1.6)
-      const sheen = Math.max(0, 1 - f.dist / (bezel * 0.9)) * 0.08
-      // Quiet: a hairline of light, not a bevel (about 12% peak once the tint is over it)
-      const a = (line * 0.35 + sheen) * (Math.pow(Math.max(0, facing), 1.4) + 0.25 * Math.pow(Math.max(0, -facing), 1.6))
+      const line = Math.max(0, 1 - dist / 1.6)
+      const sheen = Math.max(0, 1 - dist / (bezel * 0.9)) * 0.08
+      const light = line * 0.35 + sheen
+      let a = 0
+      if (light > 0) {
+        const [nx, ny] = normal(x + 0.5, y + 0.5, dpr)
+        const facing = nx * lx + ny * ly
+        // Quiet: a hairline of light, not a bevel (about 12% peak once the tint is over it)
+        a = light * (Math.pow(Math.max(0, facing), 1.4) + 0.25 * Math.pow(Math.max(0, -facing), 1.6))
+      }
       spec[i] = 255; spec[i + 1] = 255; spec[i + 2] = 255
       spec[i + 3] = Math.min(255, a * rimK * 255)
     }
@@ -157,11 +163,13 @@ export function buildMapPixels({ width: w, height: h, radius: r, bezel, dpr, dar
 
 type Root = Document | HTMLElement
 type Update = () => void
-interface EncodedMaps { disp: string; spec: string }
+export interface EncodedMaps { disp: string; spec: string }
 interface Watcher { users: number; refresh: Update; stop: Update }
 
 const watchers = new Map<Root, Watcher>()
 let seq = 0
+/** Maps depend only on their shape, so every screen shares them: a screen opened again finds its maps built. */
+const maps = new MapCache<EncodedMaps>(48)
 
 function chromium(win: Window): boolean {
   const nav = win.navigator as Navigator & { userAgentData?: { brands?: readonly { brand: string }[] } }
@@ -177,22 +185,14 @@ function effectiveDpr(win: Window): number {
   return override > 0 ? Math.max(.5, Math.min(4, override)) : Math.min(p.get('quality') === 'low' ? 1.5 : 2, win.devicePixelRatio || 1)
 }
 
-function encodeMaps(doc: Document, shape: MapShape): EncodedMaps {
+export function encodeMaps(shape: MapShape): EncodedMaps {
   const pixels = buildMapPixels(shape)
-  const encode = (w: number, h: number, data: Uint8ClampedArray) => {
-    const canvas = doc.createElement('canvas')
-    canvas.width = w
-    canvas.height = h
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Liquid glass requires a 2D canvas')
-    const image = ctx.createImageData(w, h)
-    image.data.set(data)
-    ctx.putImageData(image, 0, 0)
-    return canvas.toDataURL()
-  }
+  // These maps were drawn through a canvas, which keeps colour premultiplied: a fully clear pixel came back black.
+  const spec = pixels.spec
+  for (let i = 3; i < spec.length; i += 4) if (spec[i] === 0) spec[i - 3] = spec[i - 2] = spec[i - 1] = 0
   return {
-    disp: encode(shape.width, shape.height, pixels.disp),
-    spec: encode(pixels.specWidth, pixels.specHeight, pixels.spec),
+    disp: pngDataURL(shape.width, shape.height, pixels.disp),
+    spec: pngDataURL(pixels.specWidth, pixels.specHeight, spec),
   }
 }
 
@@ -205,8 +205,9 @@ function el<K extends keyof SVGElementTagNameMap>(
   return n
 }
 
-interface Attachment { update: Update; schedule: Update; stop: Update }
-function attach(node: HTMLElement, defs: SVGDefsElement, cache: MapCache<EncodedMaps>): Attachment {
+interface Measured { w: number; h: number; radius: number }
+interface Attachment { measure(): Measured | undefined; apply(measured: Measured | undefined): void; update: Update; schedule: Update; stop: Update }
+function attach(node: HTMLElement, defs: SVGDefsElement): Attachment {
   const doc = node.ownerDocument
   const win = doc.defaultView!
   const id = `lg-${++seq}`
@@ -221,25 +222,28 @@ function attach(node: HTMLElement, defs: SVGDefsElement, cache: MapCache<Encoded
   let raf = 0
   let last = ''
   const originalFilter = node.style.backdropFilter
-  const update = () => {
-    if (raf) win.cancelAnimationFrame(raf)
-    raf = 0
+  // Reading and writing are separate, so a scan can read every new surface before writing any: one layout, not one each.
+  const measure = (): Measured | undefined => {
     const w = node.offsetWidth, h = node.offsetHeight
-    if (!w || !h) return
+    if (!w || !h) return undefined
     const cs = win.getComputedStyle(node)
-    const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2)
+    return { w, h, radius: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2) }
+  }
+  const apply = (measured: Measured | undefined) => {
+    if (!measured) return
+    const { w, h, radius: r } = measured
     const options = parseLiquidOptions(node.dataset)
     const bezel = Math.min(options.bezel, r || options.bezel, Math.min(w, h) / 2)
     const shape: MapShape = { width: w, height: h, radius: Math.round(r), bezel: Math.round(bezel), dpr: effectiveDpr(win), dark: doc.documentElement.dataset.scheme === 'dark' }
     const key = mapKey(shape)
     if (key !== last) {
-      const maps = cache.getOrBuild(key, () => encodeMaps(doc, shape))
+      const encoded = maps.getOrBuild(key, () => encodeMaps(shape))
       for (const f of [filter, dimg, simg]) {
         f.setAttribute('width', String(w))
         f.setAttribute('height', String(h))
       }
-      dimg.setAttribute('href', maps.disp)
-      simg.setAttribute('href', maps.spec)
+      dimg.setAttribute('href', encoded.disp)
+      simg.setAttribute('href', encoded.spec)
       last = key
     }
     dmap.setAttribute('scale', (options.strength * 2).toFixed(1))
@@ -248,12 +252,16 @@ function attach(node: HTMLElement, defs: SVGDefsElement, cache: MapCache<Encoded
     node.style.backdropFilter = `url(#${id})`
     node.dataset.lg = ''
   }
+  const update = () => {
+    if (raf) win.cancelAnimationFrame(raf)
+    raf = 0
+    apply(measure())
+  }
   const schedule = () => { if (!raf) raf = win.requestAnimationFrame(update) }
   const ro = new ResizeObserver(schedule)
   ro.observe(node)
-  update()
   return {
-    update, schedule,
+    measure, apply, update, schedule,
     stop: () => {
       ro.disconnect()
       if (raf) win.cancelAnimationFrame(raf)
@@ -267,7 +275,6 @@ function attach(node: HTMLElement, defs: SVGDefsElement, cache: MapCache<Encoded
 function createWatcher(root: Root, doc: Document, win: Window): Watcher {
   const solid = win.matchMedia(REDUCED)
   const live = new Map<HTMLElement, Attachment>()
-  const cache = new MapCache<EncodedMaps>()
   let svg: SVGSVGElement | undefined
   let defs: SVGDefsElement | undefined
   let scanFrame = 0
@@ -281,7 +288,6 @@ function createWatcher(root: Root, doc: Document, win: Window): Watcher {
     svg?.remove()
     svg = undefined
     defs = undefined
-    cache.clear()
   }
   const scan = () => {
     if (scanFrame) win.cancelAnimationFrame(scanFrame)
@@ -292,6 +298,7 @@ function createWatcher(root: Root, doc: Document, win: Window): Watcher {
     const nodes = new Set(root.querySelectorAll<HTMLElement>(SELECTOR))
     if (root instanceof HTMLElement && root.matches(SELECTOR)) nodes.add(root)
     for (const [node, a] of live) if (!nodes.has(node)) { a.stop(); live.delete(node) }
+    const added: Attachment[] = []
     for (const node of nodes) {
       if (!(node instanceof HTMLElement) || live.has(node)) continue
       if (!defs) {
@@ -299,8 +306,12 @@ function createWatcher(root: Root, doc: Document, win: Window): Watcher {
         defs = el(doc, 'defs', {}, svg)
         doc.body.append(svg)
       }
-      live.set(node, attach(node, defs, cache))
+      const attachment = attach(node, defs)
+      live.set(node, attachment)
+      added.push(attachment)
     }
+    const measured = added.map(a => a.measure())
+    added.forEach((a, i) => a.apply(measured[i]))
   }
   const refresh = () => { for (const a of live.values()) a.update() }
   const holdsGlass = (n: Node) => n instanceof Element && (n.matches(SELECTOR) || n.querySelector(SELECTOR) !== null)

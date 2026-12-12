@@ -7,9 +7,7 @@ export { GoogleAuthConfig } from "./GoogleAuthConfig.ts";
 export {
   GoogleAccount,
   GoogleAuth,
-  GoogleAuthError,
   loadGoogleIdentityServices,
-  type GoogleAuthErrorReason,
   type GoogleOAuth2,
   type OverridableTokenClientConfig,
   type RevocationResponse,
@@ -19,4 +17,5 @@ export {
   type TokenStorage,
 } from "./GoogleAuth.ts";
 export { GoogleDriveRemoteStore, type Fetch } from "./GoogleDriveRemoteStore.ts";
-export { GoogleTimeoutError } from "./GoogleTransport.ts";
+export { GoogleAuthError, type GoogleAuthErrorReason } from "./GoogleAuthError.ts";
+export { GoogleTimeoutError } from "./GoogleTimeoutError.ts";

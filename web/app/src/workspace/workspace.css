@@ -213,7 +213,7 @@
 .glass-morph { position: absolute; z-index: var(--z-menu); pointer-events: none; }
 .glass-morph[hidden] { display: none; }
 .glass-morph > * { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.app .menu.glass, .glass-morph-glass { --glass-dense: var(--glass-menu); }
+.app .menu.glass, .home-account-menu.glass, .glass-morph-glass { --glass-dense: var(--glass-menu); }
 .glass-morph-glass { background: var(--glass-dense); -webkit-backdrop-filter: var(--glass-blur-dense); backdrop-filter: var(--glass-blur-dense); }
 @media (prefers-reduced-transparency: reduce) { .glass-morph-glass { background: var(--glass-solid); } }
 .glass-morph-shadow { fill: var(--morph-shadow); stroke: none; filter: var(--filter-morph-shadow); translate: 0 var(--space-hairline-2); }

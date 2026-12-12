@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { appRoot, settle } from "./review.mjs";
 import { selectTarget, defaultOutput, outputDirectory, withTarget, targetURL, preparePage, requireWorkspace, targetSnapshot, verifyTarget, publishEvidence, gpuArgs } from "./capture.mjs";
 
-const { chromium, webkit } = createRequire(import.meta.url)("playwright");
+const { chromium, webkit } = createRequire(new URL("../../package.json", import.meta.url))("playwright");
 const schemes = ["light", "dark"];
 const viewports = {
   laptop: { width: 1440, height: 900 },

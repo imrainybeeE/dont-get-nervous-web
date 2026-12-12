@@ -23,7 +23,10 @@ export function installLogo({ logo, host, reduced, onChange }: LogoOptions): Log
   let disposed = false;
   const measure = () => {
     if (disposed) return;
-    logo.querySelectorAll<HTMLElement>(".lx").forEach(x => x.style.setProperty("--w", `${x.firstElementChild?.scrollWidth ?? 0}px`));
+    // All reads before any write: one layout, not one per letter group.
+    const groups = [...logo.querySelectorAll<HTMLElement>(".lx")];
+    const widths = groups.map(x => x.firstElementChild?.scrollWidth ?? 0);
+    groups.forEach((x, i) => x.style.setProperty("--w", `${widths[i]}px`));
   };
   measure();
   void document.fonts?.ready.then(measure);

@@ -88,7 +88,8 @@ interface Piece {
   utf16Offset: number;
 }
 
-const chineseWords = new Intl.Segmenter("zh-Hans", { granularity: "word" });
+// Made on first use, like Support/Text.ts's: making one loads ICU's dictionary.
+let chineseWords: Intl.Segmenter | undefined;
 
 /** Splits a run of Han characters into words. Intl.Segmenter (ICU's dictionary) and other segmenters draw some
  *  word boundaries differently, so token indices of a Mandarin script can differ between segmenters (character
@@ -98,6 +99,7 @@ export type ChineseWordSegmenter = (run: string) => string[];
 const intlSegmenter: ChineseWordSegmenter = (run) => {
   // Some segmenters emit ideographic variation selectors separately. Split them without losing their UTF-16 offsets.
   // Ordinary dictionary boundaries can still differ (e.g. 我想) between segmenters.
+  chineseWords ??= new Intl.Segmenter("zh-Hans", { granularity: "word" });
   return [...chineseWords.segment(run)].flatMap(({ segment }) =>
     segment.split(/([\uFE00-\uFE0F\u{E0100}-\u{E01EF}])/u).filter(Boolean));
 };

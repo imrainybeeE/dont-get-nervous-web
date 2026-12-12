@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 import type { SlabFrame } from "./slabRenderer.ts";
+import { slabRenderer } from "../lazyModules.ts";
 import "./slab.css";
 
 export interface SlabProps {
@@ -30,7 +31,7 @@ export function useSlab(el: SlabProps["el"], frame: SlabFrame): void {
       fallback();
       return;
     }
-    void import("./slabRenderer.ts").then(({ startSlab }) => {
+    void slabRenderer.load().then(({ startSlab }) => {
       if (cancelled || !el.current) return;
       dispose = startSlab({ el: el.current, frame, params });
     }).catch(error => {

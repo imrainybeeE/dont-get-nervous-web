@@ -65,11 +65,6 @@ export class SyncEngine {
     return new SyncDatabase(container).prepareAccount(accountID, accountSubject, true, hasRecovery);
   }
 
-  /** Whether this library was ever bound to a Drive account. It stays bound after signing out. */
-  static everBound(container: CoachDatabase): Promise<boolean> {
-    return new SyncDatabase(container).everBound();
-  }
-
   async prepareAccount(hasRecovery = false) {
     const result = await this.database.prepareAccount(this.accountID, this.accountSubject, true, hasRecovery);
     this.prepared = true;

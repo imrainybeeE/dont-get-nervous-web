@@ -1,6 +1,7 @@
 // The coach on Home, opened from the buddy: it answers about any of the student's speeches. Each turn carries a digest
 // of every speech (its tabs, recent rehearsals, trouble spots and the latest messages of its own coach chat), so it
 // needs no tools. Its own conversation stays on this device.
+import "../backend/services.ts";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { ChatMessage, ProviderError, type ChatPart, type ToolExecutor } from "../../../src/CoachAgent/index.ts";
 import { StoredCoachToolbox } from "../../../src/Storage/index.ts";

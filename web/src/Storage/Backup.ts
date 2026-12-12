@@ -24,9 +24,8 @@ const kinds: readonly RecordKind[] = ["script", "settings", "setting", "take", "
 const stores: StoreName[] = [...kinds, "documentMigration", "documentState", "documentDraft", "recordings"];
 const settingKeys = AppSettings.fields(AppSettings.make());
 
-export class BackupError extends Error {
-  constructor(message: string) { super(message); this.name = "BackupError"; }
-}
+export { BackupError } from "./BackupError.ts";
+import { BackupError } from "./BackupError.ts";
 export interface BackupImportResult {
   inserted: number;
   updated: number;

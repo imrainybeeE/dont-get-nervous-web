@@ -69,15 +69,87 @@ export function slabPixelRatio(params: URLSearchParams, deviceRatio: number): nu
   return Number.isFinite(override) && override > 0 ? override : Math.min(deviceRatio || 1, 2);
 }
 
+/** The slab's canvas, context, renderer and materials: everything that doesn't depend on the slab element. */
+interface SlabGL {
+  canvas: HTMLCanvasElement;
+  gl: WebGL2RenderingContext;
+  renderer: THREE.WebGLRenderer;
+  slabMat: THREE.ShaderMaterial;
+  slabUniforms: { albedo: { value: THREE.Color }; dark: { value: number } };
+  shadowMat: THREE.ShaderMaterial;
+  shadowUniforms: {
+    center: { value: THREE.Vector2 }; halfSize: { value: THREE.Vector2 }; radius: { value: number }; shade: { value: THREE.Color };
+    core: { value: number }; ambient: { value: number }; blur: { value: number }; offset: { value: THREE.Vector2 };
+  };
+  shadow: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
+  /** Releases everything above. */
+  release: () => void;
+}
+
+function createSlabGL(): SlabGL {
+  const canvas = document.createElement("canvas");
+  const release: (() => void)[] = [];
+  const releaseAll = () => { for (const fn of release.reverse()) fn(); };
+  try {
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+    if (!gl) throw Error("WebGL2 unavailable");
+    // Even if the Three constructor throws, release the context we obtained.
+    release.push(() => gl.getExtension("WEBGL_lose_context")?.loseContext());
+    const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: false });
+    release.push(() => renderer.dispose());
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.debug.onShaderError = () => { throw Error("Slab shader compilation failed"); };
+    const slabUniforms = { albedo: { value: new THREE.Color() }, dark: { value: 0 } };
+    const slabMat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: SLAB_FRAG, uniforms: slabUniforms });
+    release.push(() => slabMat.dispose());
+    const shadowUniforms = {
+      center: { value: new THREE.Vector2() }, halfSize: { value: new THREE.Vector2() },
+      radius: { value: 26 }, shade: { value: new THREE.Color() },
+      core: { value: 0.2 }, ambient: { value: 0.15 }, blur: { value: 14 },
+      offset: { value: new THREE.Vector2(5, -8) },
+    };
+    const shadowMat = new THREE.ShaderMaterial({
+      vertexShader: VERT, fragmentShader: SHADOW_FRAG, transparent: true, depthWrite: false,
+      uniforms: shadowUniforms,
+    });
+    release.push(() => shadowMat.dispose());
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
+    release.push(() => shadow.geometry.dispose());
+    return { canvas, gl, renderer, slabMat, slabUniforms, shadowMat, shadowUniforms, shadow, release: releaseAll };
+  } catch (error) {
+    releaseAll();
+    throw error;
+  }
+}
+
+let spare: SlabGL | undefined;
+
+/** Called while Home is idle: builds the renderer and compiles both materials, so opening a speech doesn't. */
+export function prewarmSlab() {
+  if (spare) return;
+  try {
+    const ready = createSlabGL();
+    const probe = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), ready.slabMat);
+    ready.renderer.compile(new THREE.Scene().add(ready.shadow, probe), new THREE.OrthographicCamera());
+    probe.geometry.dispose();
+    ready.shadow.removeFromParent();
+    spare = ready;
+  } catch { /* startSlab tries again and reports. */ }
+}
+
+function takeSlabGL(): SlabGL {
+  const ready = spare;
+  spare = undefined;
+  if (ready && !ready.gl.isContextLost()) return ready;
+  ready?.release();
+  return createSlabGL();
+}
+
 export function startSlab({ el, frame, params = new URLSearchParams(location.search) }: SlabOptions): () => void {
   const html = document.documentElement;
-  const canvas = document.createElement("canvas");
-  canvas.className = "slab-renderer";
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.style.visibility = "hidden";
-  document.body.prepend(canvas);
-
-  const cleanup: (() => void)[] = [() => canvas.remove()];
+  let mounted: HTMLCanvasElement | undefined;
+  const cleanup: (() => void)[] = [() => mounted?.remove()];
   let disposed = false;
   function dispose() {
     if (disposed) return;
@@ -97,35 +169,18 @@ export function startSlab({ el, frame, params = new URLSearchParams(location.sea
   }
 
   try {
-    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
-    if (!gl) throw Error("WebGL2 unavailable");
-    // Even if the Three constructor throws, release the context we obtained.
-    cleanup.push(() => gl.getExtension("WEBGL_lose_context")?.loseContext());
-    const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: false });
-    cleanup.push(() => renderer.dispose());
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NoToneMapping;
-    renderer.debug.onShaderError = () => { throw Error("Slab shader compilation failed"); };
+    const parts = takeSlabGL();
+    const { canvas, gl, renderer, slabMat, slabUniforms, shadowMat, shadowUniforms, shadow } = parts;
+    mounted = canvas;
+    cleanup.push(parts.release);
+    canvas.className = "slab-renderer";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.visibility = "hidden";
+    document.body.prepend(canvas);
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -200, 1000);
     camera.position.z = 500;
-    const slabUniforms = { albedo: { value: new THREE.Color() }, dark: { value: 0 } };
-    const slabMat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: SLAB_FRAG, uniforms: slabUniforms });
-    cleanup.push(() => slabMat.dispose());
-    const shadowUniforms = {
-      center: { value: new THREE.Vector2() }, halfSize: { value: new THREE.Vector2() },
-      radius: { value: 26 }, shade: { value: new THREE.Color() },
-      core: { value: 0.2 }, ambient: { value: 0.15 }, blur: { value: 14 },
-      offset: { value: new THREE.Vector2(5, -8) },
-    };
-    const shadowMat = new THREE.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: SHADOW_FRAG, transparent: true, depthWrite: false,
-      uniforms: shadowUniforms,
-    });
-    cleanup.push(() => shadowMat.dispose());
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
-    cleanup.push(() => shadow.geometry.dispose());
     scene.add(shadow);
 
     let slab: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | undefined;

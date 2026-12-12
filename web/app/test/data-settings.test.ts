@@ -1,3 +1,4 @@
+import "../src/backend/services.ts";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, expect, test, vi } from "vitest";
 import { AppSettings, Backup } from "../../src/Storage/index.ts";

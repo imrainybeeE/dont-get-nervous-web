@@ -1,7 +1,7 @@
 import "./mascot.css";
 import { frame } from "../motion/frame.ts";
 import { motionPreferences } from "../motion/preferences.ts";
-import { fragmentShader, vertexShader } from "./shader.ts";
+import { takeLiquidSurface, type LiquidSurface } from "./surface.ts";
 import type { TakeReaction } from "./reactions.ts";
 import { LiquidSim, MAX_DROPS, MAX_RIPPLES, type LiquidRole, type LiquidState, type SimEvent } from "./sim.ts";
 
@@ -70,6 +70,8 @@ const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 function parseColor(css: string | undefined): number[] | undefined {
   if (!css) return;
+  const opaque = opaqueRgb(css.trim());
+  if (opaque) return opaque.map(c => c / 255);
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -79,6 +81,14 @@ function parseColor(css: string | undefined): number[] | undefined {
   const data = ctx.getImageData(0, 0, 1, 1).data;
   if (!data[3]) return;
   return Array.from(data).slice(0, 3).map(c => c / 255);
+}
+/** Opaque hex and integer rgb() read the same bytes a canvas would, without creating one (a canvas costs Home's first frame). */
+function opaqueRgb(css: string): number[] | undefined {
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(css)?.[1];
+  if (hex) return (hex.length === 3 ? [...hex].map(d => d + d) : [hex.slice(0, 2), hex.slice(2, 4), hex.slice(4)]).map(d => parseInt(d, 16));
+  const rgb = /^rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*(?:[,/]\s*1\s*)?\)$/.exec(css);
+  const channels = rgb?.slice(1, 4).map(Number);
+  return channels?.every(c => c <= 255) ? channels : undefined;
 }
 function rgbToHsl([r = 0, g = 0, b = 0]: number[]): [number, number, number] {
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
@@ -98,10 +108,12 @@ function hslToRgb(h: number, s: number, l: number): number[] {
   return [f(h + 1 / 3), f(h), f(h - 1 / 3)];
 }
 /** The accent's hue at a lightness and saturation that read as liquid on this scheme: a deep light-scheme accent
- * would make a near-black drop, a neon dark-scheme accent a glowing one. sRGB 0..1. */
+ * would make a near-black drop, a neon dark-scheme accent a glowing one. A black or white accent (Mono) gives clear
+ * glass, since a mid lightness would read as murky grey. sRGB 0..1. */
 export function liquidColor(accent: number[], dark: boolean, desat = 0): number[] {
   const [h, s0, l0] = rgbToHsl(accent);
-  const sat = (s0 < 0.08 ? s0 : clamp(s0, 0.42, dark ? 0.6 : 0.66)) * (1 - desat * 0.85);
+  if (s0 < 0.08) return hslToRgb(h, 0, 0.97);
+  const sat = clamp(s0, 0.42, dark ? 0.6 : 0.66) * (1 - desat * 0.85);
   const light = dark ? clamp(l0, 0.44, 0.54) : clamp(l0, 0.54, 0.64);
   return hslToRgb(h, sat, light);
 }
@@ -130,7 +142,7 @@ function listenForPointer() {
 
 class Liquid implements LiquidHandle {
   readonly element: HTMLElement;
-  readonly canvas = document.createElement("canvas");
+  readonly canvas: HTMLCanvasElement;
   mode: LiquidMode = "webgl";
   private sim = new LiquidSim();
   private gl: WebGL2RenderingContext | null = null;
@@ -172,6 +184,8 @@ class Liquid implements LiquidHandle {
     this.overflow = options.overflow ?? 3;
     this.forceFallback = options.forceFallback ?? false;
     this.forceStill = options.forceStill ?? false;
+    const surface = this.forceFallback ? undefined : takeLiquidSurface();
+    this.canvas = surface?.canvas ?? document.createElement("canvas");
     this.sim.extent = BUTTON_HALF * this.overflow;
     this.sim.role = options.role ?? "coach";
     this.sim.setState(options.state ?? "idle");
@@ -206,7 +220,7 @@ class Liquid implements LiquidHandle {
     this.status.setAttribute("aria-live", "polite");
     this.status.setAttribute("aria-atomic", "true");
     if (this.ownsStatus) el.after(this.status);
-    this.initGL();
+    this.initGL(surface);
     this.resize();
     this.readTheme();
     this.syncMode();
@@ -471,28 +485,14 @@ class Liquid implements LiquidHandle {
       this.changed();
     }, Math.max(0, at - performance.now()));
   }
-  private initGL() {
-    if (this.forceFallback) return;
-    const gl = this.canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "high-performance" });
-    if (!gl) return;
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? "shader");
-      return s;
-    };
-    try {
-      const prog = gl.createProgram()!;
-      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertexShader));
-      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragmentShader));
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) ?? "link");
-      this.program = prog;
-    } catch {
+  private initGL(surface: LiquidSurface | undefined) {
+    const gl = surface?.gl;
+    if (!gl || !surface.program) return;
+    if (!gl.getProgramParameter(surface.program, gl.LINK_STATUS)) {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       return;
     }
+    this.program = surface.program;
     this.gl = gl;
     const names = ["uRes", "uExtent", "uTime", "uBody", "uInv", "uDeform", "uLip", "uStep", "uSag", "uModeC", "uModeS", "uWobble", "uAnchor", "uReach",
       "uDrops", "uDropN", "uRipP", "uRipW", "uRipN", "uDent", "uCym", "uCymPhase", "uEyeL", "uEyeR", "uMouth", "uEye", "uMood", "uCurrents", "uGlow",

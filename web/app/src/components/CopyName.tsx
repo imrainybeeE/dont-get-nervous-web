@@ -15,7 +15,8 @@ export function CopyName({ name, lines = 1 }: { name: string; lines?: number }) 
     const units = /\s/u.test(full) ? full.split(/(?<=\s)/u) : [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(full)].map(part => part.segment);
     const fits = () => element.scrollHeight <= element.clientHeight + 1;
     const fit = () => {
-      text.textContent = full;
+      // Writing the same text would still throw away the layout that fits() reads.
+      if (text.textContent !== full) text.textContent = full;
       if (fits()) return;
       let low = 1, high = units.length - 1;
       while (low < high) {

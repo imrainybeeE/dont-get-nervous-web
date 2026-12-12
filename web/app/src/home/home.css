@@ -106,7 +106,14 @@
 }
 /* Cards being opened or closed into take part in the transition without their menu button. */
 :root[data-route-motion] .home-card-slot:has([data-route-card]) .home-more { visibility: hidden; }
-.home-new.glass { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-2); color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); --tint: var(--accent); --tint-strength: var(--tint-light); --tint-ink: var(--ink); transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
+.home-new { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-2); border: 0; cursor: pointer;
+  background: var(--home-new-fill); color: var(--accent-ink);
+  font: inherit; font-size: var(--text-sm); font-weight: var(--weight-strong);
+  box-shadow: var(--shadow-home-new);
+  transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
+.home-new:disabled { opacity: .6; cursor: default; }
+/* On the first-run welcome, New speech is a bar the width of the samples' column, not a big empty card. */
+.home-welcome .home-welcome-new .home-new.home-page { aspect-ratio: auto; height: calc(var(--space-7) + var(--space-3)); flex-direction: row; font-size: var(--text-md); }
 .home-new .icon { width: var(--home-plus); height: var(--home-plus); }
 .home-placeholder { background: color-mix(in srgb, var(--slab) 60%, transparent); }
 .home-error p { color: var(--ink); }
@@ -172,6 +179,6 @@
 .deleted-list .deleted-forever { color: var(--ink-2); }
 @media (max-width: 700px) { .deleted-content { padding: var(--space-2) var(--space-4) var(--space-6); } }
 
-/* The account circle's menu hangs from it, right-aligned (plan 4.9). */
+/* The account circle opens into its menu over its own place, right-aligned (plan 4.9). */
 .home-account { position: relative; }
-.home-account-menu { right: 0; top: calc(100% + var(--space-2)); }
+.home-account-menu { right: 0; top: 0; }

@@ -1,10 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { GoogleAuthError, GoogleTimeoutError, type GoogleAuth, type GoogleAuthConfig } from "../../../src/GoogleSync/index.ts";
 import {
-  AppSettings, Backup, Persistence, RemoteStoreError,
+  AppSettings, Persistence, RemoteStoreError,
   type BackupImportResult, type PersistenceStatus, type SyncReport,
 } from "../../../src/Storage/index.ts";
-import type { Backend, AccountSwitchChoice, AccountSwitchState } from "../backend/Backend.ts";
+import { backendServicesLoaded, loadBackendServices, type Backend, type AccountSwitchChoice, type AccountSwitchState } from "../backend/Backend.ts";
 import { useBackend } from "../backend/BackendContext.tsx";
 
 export type { AccountSwitchChoice, AccountSwitchState, GoogleAuthConfig, PersistenceStatus, SyncReport, BackupImportResult };
@@ -168,6 +168,7 @@ export class AccountData {
   /** Configure and restore a remembered account once. Does not open a Google popup or upload. */
   restore = async (config: GoogleAuthConfig): Promise<void> => {
     this.#live();
+    await loadBackendServices();
     const auth = this.#configured(config);
     this.#restore ??= this.#accountOperation("restoring", async () => {
       const account = await auth.currentAccount;
@@ -180,7 +181,7 @@ export class AccountData {
   /** Load GIS before the sign-in button is tapped. */
   prepare = async (config?: GoogleAuthConfig): Promise<void> => {
     this.#live();
-    try { await this.#configured(config).prepare(); }
+    try { await loadBackendServices(); await this.#configured(config).prepare(); }
     catch (error) {
       const safe = syncError(error);
       if (!this.#backend.deviceRemoved) this.#publish({lastError: safe});
@@ -213,6 +214,8 @@ export class AccountData {
 
   /** Call directly from the click/tap, after prepare. Never resolves a switch implicitly. */
   signIn = (config?: GoogleAuthConfig): Promise<void> => this.#accountOperation("signingIn", async () => {
+    // Prepare has loaded it; awaiting only when it hasn't keeps the tap and the popup in one task.
+    if (!backendServicesLoaded()) await loadBackendServices();
     const auth = this.#configured(config);
     const account = await auth.signIn();
     if (this.#backend.deviceRemoved) return;
@@ -221,6 +224,7 @@ export class AccountData {
   });
 
   startSync = (): Promise<void> => this.#accountOperation("startingSync", async () => {
+    await loadBackendServices();
     const auth = this.#configured();
     this.#publish({email: (await auth.currentAccount)?.email});
     await this.#backend.startSync(auth);
@@ -240,6 +244,7 @@ export class AccountData {
     });
 
   signOut = (): Promise<void> => this.#accountOperation("signingOut", async () => {
+    await loadBackendServices();
     const auth = this.#configured();
     try { await this.#backend.signOut(auth); }
     finally { this.#publish({email: (await auth.currentAccount)?.email}); }
@@ -327,14 +332,16 @@ export class AccountData {
     return status;
   };
 
-  exportBackup = (options?: {includeRecordings?: boolean}): Promise<Blob> => {
+  exportBackup = async (options?: {includeRecordings?: boolean}): Promise<Blob> => {
     this.#live();
+    const { Backup } = await loadBackendServices();
     return new Backup(this.#backend.database).export(options);
   };
 
   importBackup = async (file: Blob): Promise<BackupImportResult> => {
     this.#live();
     if (this.#snapshot.operation) throw new Error("Wait for the account operation to finish.");
+    const { Backup } = await loadBackendServices();
     const result = await new Backup(this.#backend.database).import(file);
     await Promise.all([this.#backend.documents.refresh(), this.#backend.refreshSettings(), this.refreshSafety()]);
     return result;

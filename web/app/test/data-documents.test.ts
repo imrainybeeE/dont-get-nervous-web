@@ -1,5 +1,6 @@
 import { IDBFactory } from "fake-indexeddb";
-import { act, createElement, StrictMode } from "react";
+import { act } from "preact/test-utils";
+import { createElement, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
 import { Backend } from "../src/backend/Backend.ts";
@@ -11,7 +12,7 @@ import {
 } from "../src/data/documents.ts";
 import { DocumentError, StorageError } from "../../src/Storage/index.ts";
 
-// The real React hooks run under a real StrictMode root; only context lookup is injected.
+// The real hooks run under the app's renderer; only context lookup is injected.
 vi.mock("../src/backend/BackendContext.tsx", () => ({ useBackend: vi.fn() }));
 
 const opened: Backend[] = [];
@@ -325,7 +326,7 @@ test("action failures preserve known error objects and normalize unexpected fail
 });
 
 // Node has no DOM package. A null-rendering probe needs only the root's event and focus
-// interfaces; ReactDOM itself runs the real hook subscription and StrictMode effect replay.
+// interfaces; the renderer itself runs the real hook subscriptions and effects.
 function nullRoot() {
   const addEventListener = () => undefined;
   const removeEventListener = () => undefined;
@@ -342,7 +343,7 @@ function nullRoot() {
   return createRoot(container as unknown as HTMLElement);
 }
 
-test("real React StrictMode replay subscribes once per hook, updates all views, and cleans up", async () => {
+test("each hook subscribes once, every view updates, and unmounting cleans up", async () => {
   const { backend, actions } = await open();
   const doc = success(await actions.createDocument({ kind: "empty" }));
   const id = doc.tabs[0]!.script.id;
@@ -366,8 +367,7 @@ test("real React StrictMode replay subscribes once per hook, updates all views, 
   const root = nullRoot();
   try {
     await act(async () => root.render(createElement(StrictMode, null, createElement(Probe))));
-    expect(subscribed).toBe(14);
-    expect(unsubscribed).toBe(7);
+    expect(subscribed).toBe(7);
     expect(active).toBe(7);
     expect(view?.list.documents).toHaveLength(1);
     expect(view?.document.document?.id).toBe(doc.id);
@@ -385,7 +385,7 @@ test("real React StrictMode replay subscribes once per hook, updates all views, 
     expect(view?.drafts.recoveryDrafts).toHaveLength(1);
     expect(view?.actions).toBe(stableActions);
     expect(active).toBe(7);
-    expect(subscribed).toBe(14);
+    expect(subscribed).toBe(7);
   } finally {
     try { await act(async () => root.unmount()); }
     finally { vi.unstubAllGlobals(); }

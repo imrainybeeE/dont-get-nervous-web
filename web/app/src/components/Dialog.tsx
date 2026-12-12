@@ -1,8 +1,7 @@
 import { useId, useLayoutEffect, useRef } from "react";
 import type { ReactNode, KeyboardEvent, RefObject } from "react";
-import { motion } from "motion/react";
 import { Button, type ButtonProps } from "./Button.tsx";
-import { useCalmMotion, liftSpring, fade } from "./useCalmMotion.ts";
+import { motionParts, useLazyModule } from "../lazyModules.ts";
 import "./Dialog.css";
 
 export interface DialogAction {
@@ -13,21 +12,27 @@ export interface DialogProps {
   /** Supply the opener when opening via a pointer on browsers that don't focus clicked buttons. */
   returnFocusRef?: RefObject<HTMLElement | null>;
 }
+function StillPanel({ children }: { children: ReactNode }) {
+  return <div className="glass glass--dense dgn-dialog-panel">{children}</div>;
+}
 export function Dialog({ open, onClose, title, children, actions = [], returnFocusRef }: DialogProps) {
   const id = useId(), dialog = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
-  const calm = useCalmMotion();
+  const { module: parts, error } = useLazyModule(motionParts, open);
+  // It opens once Motion is here, so the backdrop never shows without its panel; if Motion can't load, a still panel.
+  const drawn = open && (!!parts || !!error);
   useLayoutEffect(() => {
     const el = dialog.current;
-    if (!open || !el) return;
+    if (!drawn || !el) return;
     const opener = returnFocusRef?.current ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     if (!el.open) el.showModal();
-    cancel.current?.focus();
     return () => {
       if (el.open) el.close();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [open, returnFocusRef]);
+  }, [drawn, returnFocusRef]);
+  useLayoutEffect(() => { if (drawn) cancel.current?.focus(); }, [drawn]);
+  const Panel = parts?.DialogPanel ?? StillPanel;
   const trap = (e: KeyboardEvent<HTMLDialogElement>) => {
     if (e.key !== "Tab") return;
     const controls = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(
@@ -50,9 +55,7 @@ export function Dialog({ open, onClose, title, children, actions = [], returnFoc
   };
   return <dialog className="dgn-dialog" aria-labelledby={id} ref={dialog}
     onCancel={e => { e.preventDefault(); onClose(); }} onKeyDown={trap}>
-    {open && <motion.div className="glass glass--dense dgn-dialog-panel"
-      initial={{ opacity: 0, y: calm ? 0 : 12, scale: calm ? 1 : .98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }} transition={calm ? fade() : liftSpring()}>
+    {drawn && <Panel>
       <h2 id={id}>{title}</h2>
       <div className="dgn-dialog-body">{children}</div>
       <div className="dgn-dialog-actions">
@@ -60,6 +63,6 @@ export function Dialog({ open, onClose, title, children, actions = [], returnFoc
         {actions.map((action, i) => <Button key={i} variant={action.variant ?? "primary"}
           disabled={action.disabled} busy={action.busy} onClick={action.onClick}>{action.label}</Button>)}
       </div>
-    </motion.div>}
+    </Panel>}
   </dialog>;
 }

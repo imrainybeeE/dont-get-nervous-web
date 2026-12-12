@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { parseArgs } from "node:util";
 import { selectTarget, withTarget, targetURL, preparePage, requireWorkspace, gpuArgs } from "./capture.mjs";
-const { chromium, webkit } = createRequire(import.meta.url)("playwright");
+const { chromium, webkit } = createRequire(new URL("../../package.json", import.meta.url))("playwright");
 // --only <text,text> runs just the items whose number and label contain one of them.
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { target: { type: "string" }, only: { type: "string" } } });
 const target = selectTarget(values.target);
@@ -1378,6 +1378,17 @@ await probe("idle","callback counter calibration",laptop,{},async p=>{
     return {delta,executed};
   });
   check("idle","counter counts executed callback, excludes canceled callback",result.executed===1&&result.delta===1,result);
+});
+await probe("dialog","never opens without its panel, even when Motion can't load",laptop,{},async p => {
+  if (target !== "app") return skip("dialog", "the components gallery is the app's");
+  await p.route(/motionParts/, route => route.fulfill({ status: 200, contentType: "text/javascript", body: "throw new Error('walk: Motion withheld')" }));
+  await p.goto(targetURL(base, target, "scheme=light", "components"));
+  await p.getByRole("button", { name: "Open dialog", exact: true }).first().click();
+  const seen = await p.evaluate(() => new Promise(done => { const frames = []; const look = () => {
+    const d = document.querySelector("dialog.dgn-dialog[open]"); frames.push(d ? !!d.querySelector(".dgn-dialog-panel h2") : null);
+    frames.length < 30 ? requestAnimationFrame(look) : done(frames); }; look(); }));
+  check("dialog","no frame shows the backdrop without the panel",!seen.includes(false),{seen});
+  check("dialog","it opens with a still panel",seen.at(-1)===true,{seen});
 });
 await probe("idle","no idle animation callbacks",laptop,{},async p => {
   await wait(p,1000);

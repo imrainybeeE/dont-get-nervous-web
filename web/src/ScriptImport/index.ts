@@ -10,7 +10,8 @@ import { fromFile } from "./FileImport.ts";
 import { fromImages } from "./ImageImport.ts";
 import { fromText } from "./ScriptImporter.ts";
 
-export { ImportedDraft, ImportError, type ImportErrorReason } from "./ScriptImporter.ts";
+export { ImportedDraft } from "./ScriptImporter.ts";
+export { ImportError, type ImportErrorReason } from "./ImportError.ts";
 export { LanguageDetector } from "./LanguageDetector.ts";
 export type { FileImportOptions, ImportFile } from "./FileImport.ts";
 export { TesseractEngine, type ImageImportOptions, type OCREngine, type TextObservation } from "./ImageImport.ts";

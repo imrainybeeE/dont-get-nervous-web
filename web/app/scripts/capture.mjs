@@ -244,8 +244,8 @@ export async function publishEvidence(out, stage, names, revision, kind, check, 
 }
 
 async function main() {
-const { chromium, webkit } = createRequire(import.meta.url)('playwright');
-const { PNG } = createRequire(import.meta.url)('pngjs');
+const { chromium, webkit } = createRequire(new URL('../../package.json', import.meta.url))('playwright');
+const { PNG } = createRequire(new URL('../../package.json', import.meta.url))('pngjs');
 // Rasterisation can move single edge pixels (text, fractional-height bars) between two screenshots of one frozen frame.
 // Same picture means: same size, and at most 0.05% of pixels differ by more than 2% in any channel. A word advancing
 // changes thousands of pixels.

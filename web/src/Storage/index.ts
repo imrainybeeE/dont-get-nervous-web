@@ -12,7 +12,8 @@
 export * from "./Types.ts";
 export { AI, AppSettings, NewScripts, Recordings, SettingsRepository } from "./AppSettings.ts";
 export { AudioStore } from "./AudioStore.ts";
-export { Backup, BackupError, type BackupImportResult } from "./Backup.ts";
+export { Backup, type BackupImportResult } from "./Backup.ts";
+export { BackupError } from "./BackupError.ts";
 export { Persistence, type PersistenceStorage, type PersistenceStatus } from "./Persistence.ts";
 export { ChatRepository } from "./ChatRepository.ts";
 export * from "./DocumentRepository.ts";
@@ -23,5 +24,6 @@ export { CoachDatabase, CoachStore, type DocumentChannelFactory } from "./Schema
 export { ScriptRepository } from "./ScriptRepository.ts";
 export { StoredCoachToolbox } from "./StoredCoachToolbox.ts";
 export { SyncEngine, SyncReport, type SyncLock } from "./SyncEngine.ts";
+export { syncEverBound } from "./SyncDatabase.ts";
 export { TakeRepository } from "./TakeRepository.ts";
 export { StorageError, StoredScript, type ChatThread, type StorageErrorReason, type StoredTake } from "./Values.ts";

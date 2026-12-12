@@ -1,29 +1,44 @@
-import { CoachAgent, Judge, ProviderRouter, type ProviderID, type SecretStore } from "../../../src/CoachAgent/index.ts";
+import type { CoachAgent, Judge, ProviderRouter, ProviderID, SecretStore } from "../../../src/CoachAgent/index.ts";
 import { builtInOpenRouterKey } from "./builtInAI.ts";
-import { GoogleAuth, GoogleDriveRemoteStore, type GoogleAccount, type GoogleAuthConfig } from "../../../src/GoogleSync/index.ts";
+import type { GoogleAuth, GoogleAccount, GoogleAuthConfig } from "../../../src/GoogleSync/index.ts";
 import { FadeSettings, MasterySnapshot } from "../../../src/Memorise/index.ts";
-import { AnswerSession, LocalRehearsalCheckpointStore, RehearsalSession, SessionClock, type RecoveredRehearsal, type RehearsalResult } from "../../../src/Rehearsal/index.ts";
+import { LocalRehearsalCheckpointStore, SessionClock, type AnswerSession, type RecoveredRehearsal, type RehearsalResult, type RehearsalSession } from "../../../src/Rehearsal/index.ts";
 import { TakeMode } from "../../../src/RehearsalAnalysis/index.ts";
-import { ScriptImporter } from "../../../src/ScriptImport/index.ts";
 import { ScriptDocument, type Script } from "../../../src/ScriptModel/index.ts";
 import type { SpeechSource, TranscriptEvent } from "../../../src/ScriptTracking/index.ts";
-import { ContextualStrings, LiveSpeechSource, TakeAudio, type SpeechSourceOptions, type SpeechPlatform } from "../../../src/SpeechIO/index.ts";
+import type { SpeechSourceOptions, SpeechPlatform } from "../../../src/SpeechIO/index.ts";
 import {
   AppSettings, AudioStore, ChatRepository, CoachStore, JudgeRepository, SecretItem, DeviceSecretStore,
-  DocumentRepository, ScriptRepository, SettingsRepository, StorageError, StoredCoachToolbox, SyncEngine, TakeRepository,
-  type CoachDatabase, type DocumentChannelFactory, type DocumentSnapshot, type StoredScript, type StoredTake,
+  DocumentRepository, ScriptRepository, SettingsRepository, StorageError, syncEverBound, TakeRepository,
+  type CoachDatabase, type DocumentChannelFactory, type SyncEngine, type DocumentSnapshot, type StoredScript, type StoredTake,
 } from "../../../src/Storage/index.ts";
 import { Observable } from "../../../src/Support/Observable.ts";
 import type { SpeechConsent } from "../../../src/Support/LiveCaptureState.ts";
 import { RecordingJournal } from "../../../src/Support/RecordingJournal.ts";
-import { buildDemoTranscript, DemoSpeechSource, type DemoTranscriptOptions } from "./DemoSpeechSource.ts";
+import type { DemoTranscriptOptions } from "./DemoSpeechSource.ts";
+import type { BackendServices } from "./services.ts";
 import { sampleScripts } from "./sampleScripts.ts";
 import { TabEditor } from "./TabEditor.ts";
-import { RehearsalLocks, recoveredAudio } from "./RehearsalRecovery.ts";
+import { RehearsalLocks } from "./RehearsalRecovery.ts";
 import { clearAllowedProviders, readAllowedProviders } from "../data/settings.ts";
 import { forgetAllTyping } from "../data/pendingTyping.ts";
 import { clearAppearanceStorage } from "../data/appearance.ts";
 import type { TakeLibrary } from "../data/takes.ts";
+
+let registered: BackendServices | undefined;
+let loadingServices: Promise<BackendServices> | undefined;
+/** services.ts calls this as it evaluates. */
+export function registerBackendServices(services: BackendServices): void { registered = services; }
+/** Coaching, rehearsing, signing in, importing and backups: loaded on first need, or ahead while Home is idle. */
+export function loadBackendServices(): Promise<BackendServices> {
+  return registered ? Promise.resolve(registered) : loadingServices ??= import("./services.ts").then(module => module.services,
+    (error: unknown) => { loadingServices = undefined; throw error; });
+}
+export function backendServicesLoaded(): boolean { return registered !== undefined; }
+function services(): BackendServices {
+  if (!registered) throw new Error("Import backend/services.ts before calling this.");
+  return registered;
+}
 
 export interface BackendOptions {
   indexedDB?: IDBFactory;
@@ -204,7 +219,7 @@ export class Backend extends Observable {
   readonly settings: SettingsRepository;
   readonly audio: AudioStore;
   readonly secrets: DeviceSecrets;
-  readonly importer = ScriptImporter;
+  get importer(): BackendServices["ScriptImporter"] { return services().ScriptImporter; }
   readonly #demoJumps = new WeakMap<RehearsalSession, (index: number) => void>();
   readonly #demoDatabase: CoachDatabase;
   readonly #demoLibrary: TakeLibrary;
@@ -235,7 +250,7 @@ export class Backend extends Observable {
   readonly #now: () => Date;
   readonly #storage: BackendOptions["storage"];
   #settings: AppSettings;
-  #router: ProviderRouter;
+  #router: ProviderRouter | undefined;
   #demoMode = false;
   #sync: SyncEngine | undefined;
   #pendingAccount: { state: PendingAccount; engine: SyncEngine; auth: GoogleAuth; account: GoogleAccount } | undefined;
@@ -295,7 +310,6 @@ export class Backend extends Observable {
     this.chat = new ChatRepository(database);
     this.judges = new JudgeRepository(database);
     this.settings = new AppSettingsRepository(database, (updated) => this.#applySettings(updated));
-    this.#router = this.#makeRouter();
     // Keep the original DeviceSecretStore for AI.makeProviders: it can read the authoritative
     // IndexedDB credential at the point of each request. The UI facade invalidates the router on writes.
     this.secrets = {
@@ -338,7 +352,7 @@ export class Backend extends Observable {
         await backend.refreshRehearsalRecovery();
         // A library that has synced clears these after a pull instead (syncNow), so a restore made elsewhere wins.
         // Clearing never stops the app from opening.
-        if (!await SyncEngine.everBound(database)) await backend.#clearExpired().catch(() => {});
+        if (!await syncEverBound(database)) await backend.#clearExpired().catch(() => {});
         return backend;
       } catch (error) {
         backend.close();
@@ -353,7 +367,7 @@ export class Backend extends Observable {
 
   takeLibrary(demo: boolean): TakeLibrary { return demo ? this.#demoLibrary : this.#realLibrary; }
 
-  get router(): ProviderRouter { return this.#router; }
+  get router(): ProviderRouter { return this.#router ??= this.#makeRouter(); }
   /** A snapshot for UI selectors; make changes through settings.update. */
   get currentSettings(): Readonly<AppSettings> { return this.#settings; }
   get demoMode(): boolean { return this.#demoMode; }
@@ -401,7 +415,9 @@ export class Backend extends Observable {
       // Recheck saved IDs after acquiring locks. A newly started take might have
       // checkpointed during the scan; expose only IDs whose locks we acquired.
       for (const id of await this.#savedTakeIDs()) excluded.add(id);
-      const candidates = await RehearsalSession.recoverInterrupted(this.#recoveryCheckpoints, this.database.factory, excluded);
+      // Only takes whose locks are held are kept below, so with none held there is nothing to load the rehearsal code for.
+      const candidates = held.size === 0 ? []
+        : await (await loadBackendServices()).RehearsalSession.recoverInterrupted(this.#recoveryCheckpoints, this.database.factory, excluded);
       if (this.#closed) return;
       this.#recoveredRehearsals = candidates.filter(({checkpoint}) =>
         held.has(checkpoint.takeID) && checkpoint.result.take.id === checkpoint.takeID);
@@ -419,7 +435,7 @@ export class Backend extends Observable {
   async #recoverOne(takeID: string): Promise<RecoveredRehearsal | undefined> {
     const saved = await this.#savedTakeIDs();
     if (saved.has(takeID)) return undefined;
-    return (await RehearsalSession.recoverInterrupted(this.#recoveryCheckpoints, this.database.factory, saved))
+    return (await (await loadBackendServices()).RehearsalSession.recoverInterrupted(this.#recoveryCheckpoints, this.database.factory, saved))
       .find(({checkpoint}) => checkpoint.takeID === takeID && checkpoint.result.take.id === takeID);
   }
 
@@ -433,7 +449,7 @@ export class Backend extends Observable {
       const recovery = await this.#recoverOne(takeID);
       if (!recovery) throw StorageError.notFound();
       const settings = await this.refreshSettings();
-      const audio = settings.recordings.keepAudio ? await recoveredAudio(recovery, this.#recoveryAudioPlatform) : undefined;
+      const audio = settings.recordings.keepAudio ? await (await loadBackendServices()).recoveredAudio(recovery, this.#recoveryAudioPlatform) : undefined;
       const { take, report } = recovery.checkpoint.result;
       const saved = await this.takeLibrary(this.#demoMode).takes.save(take, report, audio);
       // Saving recovery resolves the prompt, even when only the report is recoverable.
@@ -453,6 +469,7 @@ export class Backend extends Observable {
     if (!release) throw new Error("This rehearsal is open in another tab.");
     try {
       if (!await this.#recoverOne(takeID)) throw StorageError.notFound();
+      const { RehearsalSession } = await loadBackendServices();
       await RehearsalSession.acknowledgeRecoveredTake(takeID, this.database.factory);
       await RehearsalSession.acknowledgeCheckpoint(takeID, this.#recoveryCheckpoints);
     } finally {
@@ -462,6 +479,7 @@ export class Backend extends Observable {
   }
 
   async #acknowledgeSaved(takeID: string, audio: boolean, checkpoints = this.#checkpointStore): Promise<void> {
+    const { RehearsalSession } = await loadBackendServices();
     // Independent cleanup: a failure cannot undo a durable take or prevent the other journal being cleared.
     await Promise.allSettled([
       RehearsalSession.acknowledgeCheckpoint(takeID, checkpoints),
@@ -526,21 +544,23 @@ export class Backend extends Observable {
       readSecret: async id => (await secretVault.readSecret(id)) ?? builtIn(id),
       setSecret: (value, id) => secretVault.setSecret(value, id),
     };
-    return new ProviderRouter(AppSettings.AI.makeProviders(this.#settings.ai, keys, this.#fetch), this.#now, {
+    return new (services().ProviderRouter)(AppSettings.AI.makeProviders(this.#settings.ai, keys, this.#fetch), this.#now, {
       allowedProviders: () => this.#deviceRemoved ? [] : readAllowedProviders(this.#documentStorage),
     });
   }
 
   #rebuildRouter(): void {
-    this.#router = this.#makeRouter();
+    // The next use builds it from the current settings.
+    this.#router = undefined;
     this.changed();
   }
 
   /** Create at the start of each judge round or coach turn to use the current AI settings. */
-  createJudge(): Judge { return new Judge(this.#router); }
+  createJudge(): Judge { return new (services().Judge)(this.router); }
 
   createCoachAgent(script: Script | string, threadID?: string): CoachAgent {
-    return new CoachAgent(this.#router, new StoredCoachToolbox({
+    const { CoachAgent, StoredCoachToolbox } = services();
+    return new CoachAgent(this.router, new StoredCoachToolbox({
       scriptID: typeof script === "string" ? script : script.id, threadID,
       scripts: this.scripts, takes: this.takes, chat: this.chat,
     }));
@@ -554,6 +574,7 @@ export class Backend extends Observable {
   }
 
   #speech(script: Script, options: SessionSpeechOptions, mode?: TakeMode): SpeechSource {
+    const { DemoSpeechSource, buildDemoTranscript, LiveSpeechSource } = services();
     if (options.demo ?? this.#demoMode) {
       const transcript = mode?.kind === "drill"
         ? { ...options.demoTranscript, tokenRange: mode.tokens, repetitions: mode.cleanPassesNeeded }
@@ -582,6 +603,7 @@ export class Backend extends Observable {
   async createRehearsalSession(scriptOrID: Script | string, requested: TakeMode = TakeMode.fullRun, options: SessionSpeechOptions = {}): Promise<RehearsalSession> {
     const mode = options.blackout ? TakeMode.withBlackout(requested) : requested;
     const demo = options.demo ?? this.#demoMode;
+    const { RehearsalSession, ContextualStrings, DemoSpeechSource, buildDemoTranscript } = await loadBackendServices();
     let script = await this.#storedScript(scriptOrID);
     const library = this.takeLibrary(demo);
     if (demo) {
@@ -639,6 +661,7 @@ export class Backend extends Observable {
   demoJumped(session: RehearsalSession, index: number): void { this.#demoJumps.get(session)?.(index); }
 
   createAnswerSession(script: Script, options: SessionSpeechOptions = {}): AnswerSession {
+    const { AnswerSession, ContextualStrings } = services();
     return new AnswerSession({
       script, speech: this.#speech(script, options),
       contextualStrings: ContextualStrings.from(new ScriptDocument(script)),
@@ -674,12 +697,12 @@ export class Backend extends Observable {
         }
       }
       const audio = !demo && !discardAudio && settings.recordings.keepAudio && result.recordingSegments.length > 0
-        ? await TakeAudio.join(result.recordingSegments) : undefined;
+        ? await (await loadBackendServices()).TakeAudio.join(result.recordingSegments) : undefined;
       const saved = await this.takeLibrary(demo).takes.save(result.take, result.report, audio);
       if (demo) {
         // Demo never creates real capture journals or recordings, only its own checkpoint.
         this.#demoRehearsals.delete(saved.id);
-        await RehearsalSession.acknowledgeCheckpoint(saved.id, this.#demoSessionCheckpointStore).catch(() => undefined);
+        await (await loadBackendServices()).RehearsalSession.acknowledgeCheckpoint(saved.id, this.#demoSessionCheckpointStore).catch(() => undefined);
         this.changed();
         await this.refreshRehearsalRecovery();
         return saved;
@@ -702,7 +725,7 @@ export class Backend extends Observable {
     if (demo) {
       this.#demoRehearsals.delete(takeID);
       await demo.finish().catch(() => undefined);
-      await RehearsalSession.acknowledgeCheckpoint(takeID, this.#demoSessionCheckpointStore);
+      await (await loadBackendServices()).RehearsalSession.acknowledgeCheckpoint(takeID, this.#demoSessionCheckpointStore);
       await this.refreshRehearsalRecovery();
       return;
     }
@@ -712,6 +735,7 @@ export class Backend extends Observable {
     this.#settlingRehearsals.add(takeID);
     try {
       await active.session.finish();
+      const { RehearsalSession } = await loadBackendServices();
       await RehearsalSession.acknowledgeRecoveredTake(takeID, this.database.factory);
       await RehearsalSession.acknowledgeCheckpoint(takeID, this.#checkpointStore);
       await this.#releaseRehearsal(takeID);
@@ -763,13 +787,13 @@ export class Backend extends Observable {
   }
 
   createGoogleAuth(config: GoogleAuthConfig): GoogleAuth {
-    return new GoogleAuth({
+    return new (services().GoogleAuth)({
       config, tokenItem: new SecretItem(this.database, "dontgetnervous.google", "tokens"),
       fetch: this.#fetch, now: this.#now,
       onSignIn: async (account, subject) => {
         if (this.#closed || this.#deviceWipe) throw new Error("Backend is closed.");
         this.stopSync();
-        await SyncEngine.prepareAccountBinding(this.database, account.email, subject, await this.#hasUnownedRecovery());
+        await services().SyncEngine.prepareAccountBinding(this.database, account.email, subject, await this.#hasUnownedRecovery());
       },
     });
   }
@@ -780,6 +804,8 @@ export class Backend extends Observable {
     this.stopSync();
     const generation = this.#syncGeneration;
     if (this.#closed || this.#deviceWipe || !await auth.currentAccount || generation !== this.#syncGeneration) return undefined;
+    const { GoogleDriveRemoteStore, SyncEngine } = await loadBackendServices();
+    if (generation !== this.#syncGeneration) return undefined;
     const { store, account } = await GoogleDriveRemoteStore.forCurrentAccount(auth, this.#fetchOverride);
     if (generation !== this.#syncGeneration) return undefined;
     const subject = auth.subjectForAccount(account);

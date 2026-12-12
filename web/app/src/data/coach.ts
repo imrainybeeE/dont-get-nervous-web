@@ -1,3 +1,4 @@
+import "../backend/services.ts";
 import { useMemo, useSyncExternalStore } from "react";
 import { ChatMessage, ProviderError, type ProviderErrorReason, type ProviderID, type ScriptEditProposal } from "../../../src/CoachAgent/index.ts";
 import { ScriptDocument, ScriptRevision, type Script } from "../../../src/ScriptModel/index.ts";

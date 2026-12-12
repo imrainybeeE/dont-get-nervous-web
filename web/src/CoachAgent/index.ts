@@ -10,7 +10,8 @@ export { CoachToolError, InMemoryCoachToolbox, TakeSummary, type CoachToolbox } 
 export { CoachTools } from "./CoachTools.ts";
 export { GeminiProvider } from "./GeminiProvider.ts";
 export { JSONValue } from "./JSONValue.ts";
-export { Judge, JudgeAnswer, JudgeDifficulty, JudgeExchange, JudgeFeedback, JudgeFeedbackCoverage, JudgeQuestion } from "./Judge.ts";
+export { Judge } from "./Judge.ts";
+export { JudgeAnswer, JudgeDifficulty, JudgeExchange, JudgeFeedback, JudgeFeedbackCoverage, JudgeQuestion } from "./JudgeTypes.ts";
 export { OpenRouterProvider } from "./OpenRouterProvider.ts";
 export { ProviderError, ToolSpec, type LanguageModelProvider, type ProviderAvailability, type ProviderErrorReason, type ProviderEvent, type ToolExecutor } from "./Provider.ts";
 export { ProviderRouter, type ProviderRouterOptions, type RouterEvent } from "./ProviderRouter.ts";

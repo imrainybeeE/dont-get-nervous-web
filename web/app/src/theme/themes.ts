@@ -79,8 +79,8 @@ export const vintagePaper: Theme = { id: "vintage-paper", name: "Vintage paper",
 };
 /** Black and white: said words in full ink, unsaid in grey; only wrong words keep a colour. */
 export const mono: Theme = { id: "mono", name: "Mono",
-  light: palette("light", { desk: "#e8e8e8", slab: "#fafafa", ink: "#0d0d0d", ink2: "#474747", ink3: "#666666", controlEdge: "#707070", accent: "#0d0d0d", accentInk: "#ffffff" }),
-  dark: palette("dark", { desk: "#0b0b0b", slab: "#1c1c1c", ink: "#f5f5f5", ink2: "#bdbdbd", ink3: "#939393", controlEdge: "#858585", accent: "#f5f5f5", accentInk: "#0d0d0d" }),
+  light: palette("light", { desk: "#f4f4f4", slab: "#ffffff", ink: "#000000", ink2: "#3a3a3a", ink3: "#5c5c5c", controlEdge: "#6e6e6e", accent: "#000000", accentInk: "#ffffff" }),
+  dark: palette("dark", { desk: "#000000", slab: "#121212", ink: "#ffffff", ink2: "#c8c8c8", ink3: "#9a9a9a", controlEdge: "#8a8a8a", accent: "#ffffff", accentInk: "#000000" }),
 };
 /** Built in, in this order; Quiet desk (green) is the default. */
 export const builtInThemes: readonly Theme[] = [quietDesk, lime, night, peony, vintagePaper, mono];

@@ -10,7 +10,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { selectTarget, defaultOutput, outputDirectory, withTarget, targetURL, preparePage, requireWorkspace, targetSnapshot, verifyTarget, publishEvidence } from "./capture.mjs";
 
-const { chromium } = createRequire(import.meta.url)("playwright");
+const { chromium } = createRequire(new URL("../../package.json", import.meta.url))("playwright");
 const { values: options, positionals } = parseArgs({ allowPositionals: true, options: {
   target: { type: "string" }, gpu: { type: "boolean" }, steps: { type: "string" },
   viewport: { type: "string", default: "1440x900" }, fps: { type: "string", default: "60" },

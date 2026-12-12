@@ -1,7 +1,9 @@
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
+import { reactAliases } from "./app/reactAliases.ts";
 
 export default defineConfig({
+  resolve: { alias: reactAliases },
   test: {
     projects: [
       {

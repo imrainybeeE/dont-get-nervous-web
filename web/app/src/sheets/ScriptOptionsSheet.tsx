@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useOptimistic, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/Button.tsx";
 import { Segmented } from "../components/Segmented.tsx";
 import { Slider } from "../components/Slider.tsx";
@@ -66,10 +66,15 @@ export function ScriptOptionsSheet({ scriptID, open, onClose, sample }: {
   const run = (work: Promise<ScriptOptionResult<ScriptOptions>>) => work.then(result => {
     setProblem(result.ok ? undefined : scriptOptionMessage(result.error).text);
   });
-  // Choices show at once; the saved options replace them when the write lands (or the error explains why not).
-  const [options, showChange] = useOptimistic(state.options, withChange);
-  const choose = (change: Partial<ScriptOptionValues>, work: () => Promise<ScriptOptionResult<ScriptOptions>>) =>
-    startTransition(async () => { showChange(change); await run(work()); });
+  // Choices show at once; the saved options replace them when every write in flight lands (or the error explains why not).
+  const [shown, setShown] = useState<Partial<ScriptOptionValues>[]>([]);
+  const writing = useRef(0);
+  const options = shown.reduce(withChange, state.options);
+  const choose = (change: Partial<ScriptOptionValues>, work: () => Promise<ScriptOptionResult<ScriptOptions>>) => {
+    writing.current++;
+    setShown(changes => [...changes, change]);
+    void run(work()).finally(() => { if (--writing.current === 0) setShown([]); });
+  };
   const [target, setTarget] = useSettled(options?.targetDuration.value ?? 0, seconds => run(controller.set("targetDuration", seconds > 0 ? seconds : undefined)));
   // Saved together, so a word never disappears before it shrinks (as in Settings → Rehearsal).
   const [runs, setRuns] = useSettled({ toInitial: options?.fade.value.cleanRoundsToInitial ?? 1, toHidden: options?.fade.value.cleanRoundsToHidden ?? 2 },
