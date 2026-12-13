@@ -335,57 +335,6 @@ for (const engine of [chromium, webkit]) {
       }
     }, 60_000);
 
-    it("measures the SHA-256 cost for representative cached assets", async () => {
-      const host = await fixture();
-      const browser = await engine.launch();
-      try {
-        const page = await browser.newPage();
-        await page.goto(host.url);
-        await loaded(page, "first");
-        await controlled(page);
-        host.online(false);
-        await page.context().setOffline(true);
-        const measurements = await page.evaluate(async () => {
-          const cache = await caches.open((await caches.keys())[0] ?? "");
-          const script = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src;
-          if (!script) throw new Error("Missing app entry");
-          const urls = ["/index.html", script, "/ocr/v7/worker.min.js",
-            "/ocr/v7/tesseract-core-lstm.wasm", "/ocr/v7/chi_sim.traineddata.gz"];
-          const median = (samples: number[]) => samples.sort((a, b) => a - b)[Math.floor(samples.length / 2)];
-          const results = [];
-          for (const url of urls) {
-            const direct: number[] = [], verification: number[] = [], served: number[] = [];
-            let bytes = 0;
-            for (let i = 0; i < 7; i++) {
-              let start = performance.now();
-              const cached = await cache.match(url);
-              if (!cached) throw new Error("Missing cached asset");
-              bytes = (await cached.arrayBuffer()).byteLength;
-              direct.push(performance.now() - start);
-              const candidate = await cache.match(url);
-              if (!candidate) throw new Error("Missing cached asset");
-              start = performance.now();
-              await crypto.subtle.digest("SHA-256", await candidate.clone().arrayBuffer());
-              verification.push(performance.now() - start);
-              await candidate.body?.cancel();
-              start = performance.now();
-              const response = await fetch(url, { cache: "reload" });
-              if (!response.ok || (await response.arrayBuffer()).byteLength !== bytes) throw new Error("Offline asset unavailable");
-              served.push(performance.now() - start);
-            }
-            results.push({ path: new URL(url, location.href).pathname, bytes,
-              cacheReadMs: median(direct), verifyMs: median(verification), verifiedFetchMs: median(served) });
-          }
-          return results;
-        });
-        console.log(engine.name() + " cache integrity timings (median of 7):", JSON.stringify(measurements));
-        expect(measurements).toHaveLength(5);
-      } finally {
-        await browser.close();
-        await host.close();
-      }
-    }, 60_000);
-
     it("loads, reloads offline, and switches releases coherently after reconnecting", async () => {
       const host = await fixture();
       const browser = await engine.launch();

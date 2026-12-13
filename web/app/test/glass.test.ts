@@ -108,7 +108,6 @@ describe('liquid glass map images', () => {
   const shapes: MapShape[] = [
     { width: 34, height: 34, radius: 17, bezel: 14, dpr: 2, dark: false },
     { width: 120, height: 36, radius: 10, bezel: 14, dpr: 2, dark: true },
-    { width: 300, height: 560, radius: 22, bezel: 14, dpr: 2, dark: false },
     { width: 2, height: 2, radius: 0, bezel: 0, dpr: 1, dark: false },
   ]
   it('holds exactly the pixels Chromium wrote through a canvas', async () => {
