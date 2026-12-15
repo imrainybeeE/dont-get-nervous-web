@@ -110,7 +110,6 @@
   /* The slab runs --space-slab-overhang past the bottom of the window (primitives.css); keep the actions above it. */
   padding: var(--space-3) var(--space-6) calc(var(--space-3) + var(--space-slab-overhang));
 }
-.report-sheet .report-rehearse { --tint: var(--accent); --tint-strength: var(--tint-light); --tint-ink: var(--ink); }
 .report-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .report-demo-slab { position: relative; height: 100%; overflow: hidden; background: var(--slab); box-shadow: var(--shadow-slab); }
 .report-demo-script { margin: 0 auto; max-width: var(--report-measure); padding: var(--space-5) var(--space-6); color: var(--ink); }

@@ -9,10 +9,9 @@
 .newdoc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .newdoc-tiles .dgn-tile { flex-direction: column; justify-content: center; gap: var(--space-3); height: auto; min-height: var(--newdoc-tile-height); padding: var(--space-4);
   border: 0; border-radius: var(--radius-card); color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); text-align: center; }
-.newdoc-tiles .dgn-tile.glass--tint { --tint: var(--accent); --tint-strength: var(--tint-light); --tint-ink: var(--ink); }
 .newdoc-tiles .dgn-tile-icon { color: var(--accent); }
 .newdoc-tiles .dgn-tile-icon svg { width: var(--newdoc-tile-icon); height: var(--newdoc-tile-icon); }
-.newdoc-tiles .dgn-tile.newdoc-lead .dgn-tile-icon { color: var(--ink); }
+.newdoc-tiles .dgn-tile.newdoc-lead, .newdoc-tiles .dgn-tile.newdoc-lead .dgn-tile-icon { color: var(--accent-ink); }
 .newdoc-tiles .dgn-tile[aria-expanded="true"] { box-shadow: var(--newdoc-tile-chosen); }
 
 /* The writing page: the speech in its own type, on paper. */

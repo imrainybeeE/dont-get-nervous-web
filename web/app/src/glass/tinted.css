@@ -1,12 +1,12 @@
 /* Set --tint, --tint-strength and --tint-ink together for a new palette.
-   Default: accent medium, validated for Quiet desk. No optical filter or
+   Default: solid accent with its own ink. No optical filter or
    shadow override: the glass engine and existing primitive own those. */
 :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)) {
-  --tint-active: var(--tint-strength, var(--tint-medium));
+  --tint-active: var(--tint-strength, var(--tint-strong));
   --tint-pigment: var(--tint, var(--accent));
   --tint-layer: color-mix(in srgb, var(--tint-pigment) var(--tint-active), transparent);
   --tint-solid: color-mix(in srgb, var(--tint-pigment) var(--tint-active), var(--slab));
-  color: var(--tint-ink, var(--ink));
+  color: var(--tint-ink, var(--accent-ink));
   background: var(--tint-solid);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
@@ -19,12 +19,25 @@
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled, [aria-disabled="true"]):hover {
-    --tint-active: min(100%, calc(var(--tint-strength, var(--tint-medium)) + var(--tint-hover-step)));
+    --tint-active: min(100%, calc(var(--tint-strength, var(--tint-strong)) + var(--tint-hover-step)));
   }
 }
 :is(.glass.glass--tint, .glass:has(> .glass--tint-whole)):not(:disabled, [aria-disabled="true"]):active {
-  --tint-active: min(100%, calc(var(--tint-strength, var(--tint-medium)) + var(--tint-press-step)));
+  --tint-active: min(100%, calc(var(--tint-strength, var(--tint-strong)) + var(--tint-press-step)));
 }
+/* By night, accent actions wear Home's New speech fill. A soft tint (Rehearse) and a recoloured one (Stop) stay glass. */
+:root[data-scheme="dark"] :is(.glass.glass--tint, .glass.glass--tint.glass--tint-inset, [data-lg].glass.glass--tint):not(.glass--tint-soft) {
+  background: var(--home-new-fill);
+  box-shadow: var(--shadow-home-new);
+  color: var(--accent-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-scheme="dark"] :is(.glass.glass--tint, [data-lg].glass.glass--tint):not(.glass--tint-soft)::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scheme="dark"] .glass.glass--tint:not(.glass--tint-soft):not(:disabled, [aria-disabled="true"]):hover { filter: brightness(1.06); }
+}
+:root[data-scheme="dark"] .glass.glass--tint:not(.glass--tint-soft):not(:disabled, [aria-disabled="true"]):active { filter: brightness(.94); }
 /* An inset action shares the surrounding glass's optical surface. A second
    backdrop filter would filter the bar instead of the scene behind it. */
 .glass.glass--tint.glass--tint-inset {

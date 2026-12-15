@@ -9,7 +9,6 @@
 :root:has(.slab-sheet:not([inert]), .report-sheet:not([inert])) .update-notice { top: calc(var(--space-3) + env(safe-area-inset-top)); bottom: auto; }
 .update-notice p { margin: 0 var(--space-2) 0 0; }
 .update-notice .seg { min-height: var(--tap); padding: 0 var(--space-4); border-radius: var(--radius-row); white-space: nowrap; }
-.update-notice .glass--tint { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .update-notice .seg:not(.glass--tint):not(:disabled):hover { background: var(--hover); } }
 @media (max-width: 480px) {
   .update-notice { flex-wrap: wrap; justify-content: flex-end; padding-left: var(--space-4); }

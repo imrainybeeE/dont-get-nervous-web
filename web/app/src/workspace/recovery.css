@@ -11,6 +11,5 @@
 .recovery .recovery-title { color: var(--ink); font-weight: var(--weight-strong); }
 .recovery-actions { display: flex; justify-content: flex-end; gap: var(--space-1); }
 .recovery-actions .seg { border-radius: var(--radius-row); padding: 0 var(--space-4); }
-.recovery-actions .glass--tint { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); color: var(--ink); }
 .recovery-error { color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .recovery-actions .seg:not(.glass--tint):not(:disabled):hover { background: var(--hover); } }

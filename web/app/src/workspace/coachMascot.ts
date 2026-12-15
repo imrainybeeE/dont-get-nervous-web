@@ -29,13 +29,14 @@ export function createCoachMascot(coach: HTMLElement, announce: (text: string) =
     const current = document.createElement("span");
     current.textContent = previous + "…";
     verb.replaceChildren(current);
-    if (!motionPreferences.reduced && old) {
+    // A verb that has left the document computes no style, so there is no duration to fade with.
+    const timing = getComputedStyle(verb).getPropertyValue("--duration-quick").trim();
+    const duration = parseFloat(timing) * (timing.endsWith("ms") ? 1 : 1000);
+    if (!motionPreferences.reduced && old && duration >= 0) {
       const ghost = document.createElement("span");
       ghost.className = "thinking-ghost";
       ghost.textContent = old;
       verb.append(ghost);
-      const timing = getComputedStyle(verb).getPropertyValue("--duration-quick").trim();
-      const duration = parseFloat(timing) * (timing.endsWith("ms") ? 1 : 1000);
       animations = [
         ghost.animate([{opacity: 1}, {opacity: 0}], {duration}),
         current.animate([{opacity: 0}, {opacity: 1}], {duration}),

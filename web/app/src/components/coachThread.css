@@ -28,7 +28,7 @@
 .coach-proposal-change ins { margin-top: var(--space-1); color: var(--ink); text-decoration: none; }
 .coach-proposal-actions { display: flex; justify-content: flex-end; gap: var(--space-1); margin-inline-end: calc(-1 * var(--space-1)); }
 .coach-proposal-actions .seg { border-radius: var(--radius-row); }
-.coach-proposal-actions .glass--tint { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); padding: 0 var(--space-4); color: var(--ink); }
+.coach-proposal-actions .glass--tint { padding: 0 var(--space-4); }
 /* A coach error reads as part of the conversation: the warning sign beside it (primitives.css), no red box */
 .coach-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); max-width: 30ch; }
 /* Turning on the free AI is the student's choice, not a failure: a calm note with its button. */

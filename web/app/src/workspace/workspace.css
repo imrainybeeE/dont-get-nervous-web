@@ -238,11 +238,6 @@
 .thinking-mascot { width: var(--space-panel-x); height: var(--space-panel-x); flex: none; }
 .thinking-verb { position: relative; }
 .thinking-ghost { position: absolute; inset: 0; white-space: nowrap; pointer-events: none; }
-.coach .send {
-  --tint: var(--accent);
-  --tint-strength: var(--tint-medium);
-  --tint-ink: var(--ink);
-}
 .coach .send { transition: transform var(--duration-spring-pop) var(--ease-spring-pop); }
 .coach .send:active { transform: scale(.92); transition-duration: var(--duration-press); transition-timing-function: var(--ease-out); }
 :root[data-motion="calm"] .coach .send { transition: none; transform: none; }

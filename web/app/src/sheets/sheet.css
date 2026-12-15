@@ -66,7 +66,6 @@
 .sheet-row-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { button.sheet-row:not(:disabled):hover { background: var(--hover); } }
 .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.slab-sheet .sheet-primary { --tint: var(--accent); --tint-strength: var(--tint-medium); --tint-ink: var(--ink); }
 /* The main action sits at the end of the footer even when it is alone there. */
 .slab-sheet-footer :is(.sheet-primary, .sheet-end) { margin-inline-start: auto; }
 .sheet-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }

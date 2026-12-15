@@ -10,11 +10,11 @@
 .dgn-button-label { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-width: 0; overflow-wrap: break-word; text-align: center; }
 @media (hover: hover) and (pointer: fine) {
   /* A main button is tinted glass, as Rehearse is, and keeps its tint on hover (glass/tinted.css). */
-  .dgn-button:not(.glass--tint):not(:disabled):not([aria-busy="true"]):hover, .dgn-control:not(:disabled):hover { background: var(--hover); color: var(--ink); }
+  .dgn-button:not(.glass--tint):not(:disabled):not([aria-busy="true"]):hover, .dgn-control:not(.glass--tint):not(:disabled):hover { background: var(--hover); color: var(--ink); }
   .dgn-button.glass:not(.glass--tint):not(:disabled):hover { background: var(--glass-solid); }
 }
 .dgn-button.dgn-preview-hover:not(:disabled), .dgn-control.dgn-preview-hover:not(:disabled) { background: var(--hover); color: var(--ink); }
-.dgn-button:not(:disabled):not([aria-busy="true"]):active, .dgn-button.dgn-preview-pressed:not(:disabled), .dgn-control:not(:disabled):active, .dgn-control.dgn-preview-pressed:not(:disabled) { background: var(--lens-press); color: var(--ink); }
+.dgn-button:not(.glass--tint):not(:disabled):not([aria-busy="true"]):active, .dgn-button.dgn-preview-pressed:not(:disabled), .dgn-control:not(.glass--tint):not(:disabled):active, .dgn-control.dgn-preview-pressed:not(:disabled) { background: var(--lens-press); color: var(--ink); }
 .dgn-button:focus-visible, .dgn-control:focus-visible, .dgn-preview-focused:is(.dgn-button,.dgn-control) { outline: var(--focus-width) solid var(--accent); outline-offset: var(--space-1); }
 .dgn-button:disabled, .dgn-control:disabled { cursor: default; opacity: .5; }
 .dgn-button[aria-busy="true"] { cursor: progress; }
