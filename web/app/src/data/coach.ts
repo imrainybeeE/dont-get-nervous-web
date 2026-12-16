@@ -155,6 +155,10 @@ export function drillStillFits(drill: CoachDrill, document: ScriptDocument): boo
   return drill.revision === document.revision || document.sentences.length === drill.sentenceCount
     || (drill.words !== undefined && drillWords(document, drill.sentences) === drill.words);
 }
+/** The student's questions that another question followed before any reply: the coach never answered them. */
+export function skippedQuestions<M extends { id: string; role: string }>(messages: readonly M[], asked: M["role"]): Set<string> {
+  return new Set(messages.filter((message, index) => message.role === asked && messages[index + 1]?.role === asked).map(message => message.id));
+}
 /** What "Use this" changed, so Undo can put the student's words back. */
 export interface AcceptedEdit { id: string; original: string; replacement: string; before: string; after: string }
 

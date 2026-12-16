@@ -176,20 +176,19 @@
 @media (min-width: 701px) and (max-width: 900px) {
   :root { --coach-w: 300px; }
 }
-/* Phones: the strip's Pause button needs the room, so its items sit a little closer */
+/* Phones: the strip's Pause button needs the room, so its items sit a little closer, and the status word is left to
+   screen readers (the dot and the meter show it is listening). "Waiting for your answer" would run under Stop. */
 @media (max-width: 700px) {
   .listening { gap: var(--space-2); }
-  /* A timed run shows its pace in place of the target and the meter ("0:42  3 s behind"; the dot still shows it is
-     listening); the status word is left to screen readers */
+  .listening .ls-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* A timed run shows its pace in place of the target and the meter ("0:42  3 s behind") */
   .listening .ls-target { display: none; }
-  .listening:has(.ls-pace:not([hidden])) .ls-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .listening:has(.ls-pace:not([hidden])) .meter { display: none; }
 }
 /* Small phones: the bar takes its room from padding, never from the 44 px targets */
 @media (max-width: 380px) {
   .toolbar { gap: 0; }
   .listening { gap: var(--space-2); padding: 0 var(--space-listening-small) 0 var(--space-listening-small); }
-  .listening .ls-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* ...and a timed run shows its pace alone, which already says where the take stands against the target */
   .listening:has(.ls-pace:not([hidden])) .time { display: none; }
   .toolbar .seg { padding: 0 var(--space-seg-small); }

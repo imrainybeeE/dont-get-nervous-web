@@ -151,8 +151,12 @@ test("a photo read with a stray symbol where a letter belongs gets a warning tha
   const controller = new ImportController(backend, { createOCR: () => ({ lines, terminate: async () => {} }) });
   await controller.fromImages([fixture("english.png")]);
   expect(controller.getSnapshot().draft?.warnings).toEqual([
-    "Some letters may be misread, such as “|” in “Today | want”, which is probably “I”. Check the draft against your photos."]);
+    "A letter may be misread: “|” in “Today | want”, which is probably “I”. Check the draft against your photos."]);
   expect(controller.getSnapshot().draft?.title, "the suggested title reads the likely letter").toBe("The garden");
+  lines.mockResolvedValueOnce([observation("Today | want to say | can.", .9), observation("Then | stop.", .9)]);
+  await controller.fromImages([fixture("english.png")]);
+  expect(controller.getSnapshot().draft?.warnings, "the count covers every line").toEqual([
+    "3 letters may be misread, such as “|” in “Today | want”, which is probably “I”. Check the draft against your photos."]);
   // Typed or pasted text is the student's own: a "|" there is left alone.
   await controller.fromText("Pros | cons of homework");
   expect(controller.getSnapshot().draft?.warnings).toEqual([]);
@@ -268,6 +272,16 @@ test("dictation captures confirmed words only, respects locale, and stops withou
   expect(source.stop).toHaveBeenCalledTimes(1);
   expect(controller.getSnapshot()).toMatchObject({ status: "review", draft: { body: speech.ms, language: "ms", detectedLanguage: "ms" } });
   expect(backend.documents.getSnapshot().documents).toHaveLength(0);
+});
+
+test("dictation that hears nothing says so, instead of asking for a file", async () => {
+  const source = dictation();
+  const controller = new ImportController(await open(), { createSpeech: () => source });
+  const job = controller.fromSpeechSource("en");
+  await vi.waitFor(() => expect(controller.getSnapshot().status).toBe("dictating"));
+  await controller.finishDictation();
+  await job;
+  expect(controller.getSnapshot()).toMatchObject({ status: "error", message: { text: "Nothing was heard." } });
 });
 
 test("cancel dictation releases the microphone and discards confirmed words", async () => {

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { BackIcon, CloseIcon } from "../icons/Icons.tsx";
 import { motionPreferences } from "../motion/preferences.ts";
 import "./ModalSheet.css";
+import { durationMs } from "../motion/duration.ts";
 
 // Interrupting reverses from wherever the element is: each animation starts at the computed style.
 type Snapshot = { transform: string; opacity: string } | undefined;
@@ -15,7 +16,7 @@ function move(el: HTMLElement, show: boolean, keyframes: (from: Snapshot) => Key
 }
 function springOf(el: HTMLElement) {
   const style = getComputedStyle(el);
-  return { duration: parseFloat(style.getPropertyValue("--duration-spring-panel")), easing: style.getPropertyValue("--ease-spring-panel").trim() };
+  return { duration: durationMs(style, "--duration-spring-panel"), easing: style.getPropertyValue("--ease-spring-panel").trim() };
 }
 
 // Safari doesn't focus a button it clicks, so the dialog has nothing to give focus back to when it closes: the last
@@ -52,7 +53,7 @@ export function ModalSheet({ open, labelledBy, onRequestClose, onClosed, onBack,
     const dialog = layer.current, panel = sheet.current, shade = dim.current;
     if (!dialog || !panel || !shade) return;
     if (!open && !dialog.open) return;
-    const fade = { duration: parseFloat(getComputedStyle(panel).getPropertyValue("--duration-sheet-dim")), easing: "linear" };
+    const fade = { duration: durationMs(getComputedStyle(panel), "--duration-sheet-dim"), easing: "linear" };
     if (open && !dialog.open) {
       const active = document.activeElement;
       opener.current = active instanceof HTMLElement && active !== document.body ? active : pressed;

@@ -1,12 +1,12 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentPropsWithRef } from "react";
-import type { FieldDetails } from "./TextField.tsx";
+import { useAutoFocus, type FieldDetails } from "./TextField.tsx";
 import "./TextField.css";
 import "./TextArea.css";
 
 export type TextAreaProps = ComponentPropsWithRef<"textarea"> & FieldDetails;
 export function TextArea({ label, help, error, validate, initiallyTouched = false, id, ref,
-  className = "", onBlur, onInput, rows = 2, "aria-describedby": describedBy, ...props }: TextAreaProps) {
+  className = "", onBlur, onInput, rows = 2, autoFocus, "aria-describedby": describedBy, ...props }: TextAreaProps) {
   const generated = useId();
   const fieldId = id ?? generated;
   const node = useRef<HTMLTextAreaElement>(null);
@@ -20,6 +20,7 @@ export function TextArea({ label, help, error, validate, initiallyTouched = fals
     el.style.height = Math.max(el.scrollHeight + el.offsetHeight - el.clientHeight, el.offsetHeight) + "px";
   };
   useLayoutEffect(resize);
+  useAutoFocus(autoFocus, fieldId);
   useLayoutEffect(() => {
     const el = node.current;
     if (!el) return;

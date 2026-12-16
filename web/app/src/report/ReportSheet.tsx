@@ -15,6 +15,7 @@ import { Buddy, type BuddyHandle } from "../mascot/Buddy.tsx";
 import type { TakeReaction } from "../mascot/reactions.ts";
 import "../glass/tinted.css";
 import "./report.css";
+import { durationMs } from "../motion/duration.ts";
 
 export interface ReportSheetProps {
   scriptID: string;
@@ -58,7 +59,7 @@ export function ReportSheet({ scriptID, takeID, demo = false, open, onClose, onS
     if (!element) return;
     const style = getComputedStyle(element);
     const timing = {
-      duration: parseFloat(style.getPropertyValue("--duration-spring-panel")),
+      duration: durationMs(style, "--duration-spring-panel"),
       easing: style.getPropertyValue("--ease-spring-panel").trim(),
     };
     present(element, open, {

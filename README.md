@@ -25,7 +25,7 @@ The app has no accounts, analytics or tracking. Scripts, recordings and rehearsa
 
 - The app is TypeScript and Preact, built with Vite. It is a static site with no backend server, and you can install it as a PWA.
 - Speech recognition uses the browser's Web Speech API, on the device where the browser supports it. A custom tracker matches what you said against the script. It handles skipped words, restarts, either/or words such as "morning/afternoon", and word splitting in Malay and Chinese.
-- The AI coach and judge use OpenRouter's free models. If you add your own keys, Claude and Gemini are the backups. When the free daily limit runs out, the app moves to the next provider.
+- The AI coach and judge use OpenRouter's free models, so the live demo needs no key. If you add your own keys, Claude and Gemini are the backups. When a free limit runs out, the app moves to the next provider.
 - Tesseract.js reads photos in English, Malay and Simplified Chinese, and pdf.js reads PDFs.
 - `web/src/` is the engine, and `web/app/` is the interface.
 - More than 1,600 tests run in Vitest, in Node and in real Chromium and WebKit browsers.

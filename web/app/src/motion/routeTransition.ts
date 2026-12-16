@@ -1,6 +1,7 @@
 import { motionPreferences } from "./preferences.ts";
 import { FADE } from "./presence.ts";
 import "./routeTransition.css";
+import { durationMs } from "./duration.ts";
 
 /** How the screen changes between Home and a speech: the opened card grows into the script's page ("open"), the
  * page goes back to Home ("close"), or one screen crossfades into the next ("fade"). Calm and reduced motion always
@@ -74,7 +75,7 @@ export function transitionRoute(motion: RouteMotion, update: () => void, landing
     if (target && active === transition) { target.style.viewTransitionName = SPEECH; target.dataset.routeCard = ""; named = target; }
   });
   if (!calm && motion === "close") void transition.ready.then(() => {
-    const spring = parseFloat(getComputedStyle(root).getPropertyValue("--duration-spring-logo")) || 0;
+    const spring = durationMs(getComputedStyle(root), "--duration-spring-logo") || 0;
     setTimeout(() => { if (active === transition && named?.dataset.routeCard !== undefined) revealCard(named); }, spring * LANDED);
   }, () => undefined);
   active = transition;

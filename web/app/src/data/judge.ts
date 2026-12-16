@@ -380,7 +380,11 @@ export class JudgeRoundStore {
 
   #cancel(): Promise<void> {
     if (this.#stopping) return this.#stopping;
-    if (!this.#controller && !this.#task) return Promise.resolve();
+    if (!this.#controller && !this.#task) {
+      // A round that already failed has nothing to cancel, but its error would greet the next opening.
+      if (this.#state.error) this.#publish({ phase: "idle", question: undefined, transcript: "", feedback: undefined, feedbackSentences: [], error: undefined });
+      return Promise.resolve();
+    }
     const controller = this.#controller;
     const pending = this.#task;
     const task = Promise.resolve().then(async () => {

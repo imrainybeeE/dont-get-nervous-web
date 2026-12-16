@@ -9,7 +9,7 @@ import type { Tab } from "./fixtures.ts";
 import { initialLayout, installWorkspace, type LayoutTarget, type WorkspaceMode, type OpenMenu, type WorkspaceView, type Rename, type ToastAction, type ToastActions, type SheetKind } from "./controller.ts";
 import { useDocumentActions, type DocumentView, type StoredScript } from "../data/documents.ts";
 import { workspaceMessages, workspaceTabs, type WorkspaceMessage } from "../data/workspaceTabs.ts";
-import { coachProblem, coachWaitText, drillPart, drillStillFits, useCoachThread, withoutSentenceLabels, type CoachProblem } from "../data/coach.ts";
+import { coachProblem, coachWaitText, drillPart, drillStillFits, skippedQuestions, useCoachThread, withoutSentenceLabels, type CoachProblem } from "../data/coach.ts";
 import type { Range } from "../../../src/Support/Range.ts";
 import { AiInline, AiText } from "../components/AiText.tsx";
 import { useSettings, useSettingsActions } from "../data/settings.ts";
@@ -137,6 +137,7 @@ function ProposalCard({proposal, panel}: {proposal: CoachPanel["proposals"][numb
 }
 function Coach({panel, layout}: {panel: CoachPanel; layout: LayoutTarget}) {
   const keepFocus = useKeepFocus(layout.coach, panel.onFocusLost);
+  const skipped = skippedQuestions(panel.messages, "me");
   return (
 <aside className="coach" id="coach" aria-label="Coach" inert={!layout.coach} {...keepFocus}>
     <div className="co-in">
@@ -146,6 +147,7 @@ function Coach({panel, layout}: {panel: CoachPanel; layout: LayoutTarget}) {
         {panel.messages.length === 0 && !panel.partial && <p className="coach-note" id="coach-hint" aria-hidden="true">Ask about your speech: a line that won't stick, how to open, or what judges might ask.</p>}
         {panel.messages.map(message => <Fragment key={message.id}>
           {message.role === "coach" ? <div className="said-coach"><AiText text={message.text}/></div> : <p className="said-me">{message.text}</p>}
+          {skipped.has(message.id) && <p className="coach-note said-skipped">No reply</p>}
           {panel.proposals.filter(proposal => proposal.after === message.id).map(proposal => <ProposalCard key={proposal.id} proposal={proposal} panel={panel}/>)}
         </Fragment>)}
         {panel.notes.map(note => <p key={note} className="coach-note">{note}</p>)}

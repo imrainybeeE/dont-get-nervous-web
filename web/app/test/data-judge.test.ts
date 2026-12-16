@@ -276,3 +276,15 @@ test("a demo answer says the question's sentence and is assessed when the replay
   expect(answer.toLowerCase()).toContain("practise every day");
   expect(answer.toLowerCase()).not.toContain("morning");
 });
+
+test("closing the round after a failure clears the error, so reopening it offers a fresh question", async () => {
+  const { store, backend } = await setup([question]);
+  await backend.setSecret("openRouter", undefined);
+  await store.start();
+  expect(store.getSnapshot().error).toMatchObject({ kind: "missingKey" });
+  await store.stop();
+  expect(store.getSnapshot()).toMatchObject({ phase: "idle", error: undefined });
+  await backend.setSecret("openRouter", "synthetic-judge-key");
+  await store.start();
+  expect(store.getSnapshot().phase).toBe("listening");
+});

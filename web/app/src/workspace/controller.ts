@@ -19,6 +19,7 @@ import { appearanceData } from "../data/appearance.ts";
 import { reactionForTake, type TakeReaction } from "../mascot/reactions.ts";
 import type { Tab, Message } from "./fixtures.ts";
 import { noticeName } from "../data/shortTitle.ts";
+import { durationMs } from "../motion/duration.ts";
 
 /** One rehearsal take as the workspace drives it: real (data/liveSession.ts) or replayed in demo mode. */
 /** A pace gap as the strip says it: "12 s", or past a minute "4 min 39 s". */
@@ -213,7 +214,7 @@ export function installWorkspace(view: WorkspaceView) {
     side.set(s, {instant: instant || reduced}); ai.set(a, {instant: instant || reduced});
     // Calm and reduced motion: the layout changes in place, and a panel that opens fades in.
     if (reduced && !instant) {
-      const fade = {duration: parseFloat(getComputedStyle(html).getPropertyValue("--duration-fade")), easing: "linear"};
+      const fade = {duration: durationMs(getComputedStyle(html), "--duration-fade"), easing: "linear"};
       if (s && !wasSide) sidebar.animate([{opacity: 0}, {opacity: 1}], fade);
       if (a && !wasAi) coach.animate([{opacity: 0}, {opacity: 1}], fade);
     }
@@ -606,7 +607,7 @@ export function installWorkspace(view: WorkspaceView) {
     const last = [...thread.querySelectorAll<HTMLElement>(".said-me, .said-coach")].at(-1);
     if (!reduced) {
       const css = getComputedStyle(thread);
-      const duration = parseFloat(css.getPropertyValue("--duration-spring-pop"));
+      const duration = durationMs(css, "--duration-spring-pop");
       last?.animate([{opacity:0,transform:role === "me" ? "translateY(12px)" : "translateY(6px)"},{opacity:1,transform:"none"}],
         {duration, easing: css.getPropertyValue("--ease-spring-pop").trim()});
     }
@@ -713,8 +714,8 @@ export function installWorkspace(view: WorkspaceView) {
           stripText = "Waiting for your answer";
           if (!paused) stripWord.textContent = stripText;
           toast("This browser can only recognise speech online, which may send your voice to Apple or Google. Allow it?", [
-            {label: "Allow", run: () => { stripText = "Starting"; stripWord.textContent = stripText; void token.setSpeechConsent?.("allowed"); }},
-            {label: "Don't allow", run: () => { void token.setSpeechConsent?.("onDeviceOnly"); }},
+            {label: "Allow", run: () => { dropQuestion(); stripText = "Starting"; stripWord.textContent = stripText; void token.setSpeechConsent?.("allowed"); }},
+            {label: "Don't allow", run: () => { dropQuestion(); void token.setSpeechConsent?.("onDeviceOnly"); }},
           ], {stay: true});
         },
         onDrill: ({cleanStreak, needed, complete}) => {

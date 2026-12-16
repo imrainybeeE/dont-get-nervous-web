@@ -4,6 +4,7 @@ import { CloseIcon } from "../icons/Icons.tsx";
 import { present } from "../motion/presence.ts";
 import "./sheet.css";
 import { useKeepFocus } from "../components/keepFocus.ts";
+import { durationMs } from "../motion/duration.ts";
 
 export interface SheetProps {
   title: string;
@@ -28,7 +29,7 @@ export function Sheet({ title, open, onClose, detail, footer, children }: SheetP
     if (!element) return;
     const style = getComputedStyle(element);
     const timing = {
-      duration: parseFloat(style.getPropertyValue("--duration-spring-panel")),
+      duration: durationMs(style, "--duration-spring-panel"),
       easing: style.getPropertyValue("--ease-spring-panel").trim(),
     };
     present(element, open, {

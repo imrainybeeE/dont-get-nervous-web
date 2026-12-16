@@ -2,7 +2,7 @@ import { IDBFactory } from "fake-indexeddb";
 import { afterEach, expect, test, vi } from "vitest";
 import { ChatMessage, ProviderError, type ProviderErrorReason } from "../../src/CoachAgent/index.ts";
 import { Backend } from "../src/backend/Backend.ts";
-import { CoachThreadStore, type CoachThreadSnapshot } from "../src/data/coach.ts";
+import { CoachThreadStore, skippedQuestions, type CoachThreadSnapshot } from "../src/data/coach.ts";
 
 const backends: Backend[] = [];
 const unsubscribers: (() => void)[] = [];
@@ -424,4 +424,10 @@ test.each<ProviderErrorReason>([
   });
   expect(JSON.stringify(snapshots)).not.toContain(key);
   expect(store.getSnapshot().sending).toBe(false);
+});
+
+test("a question that a later question followed before any reply is marked as skipped", () => {
+  const said = (id: string, role: "me" | "coach") => ({ id, role });
+  expect([...skippedQuestions([said("a", "me"), said("b", "me"), said("c", "coach"), said("d", "me"), said("e", "me"), said("f", "me")], "me")]).toEqual(["a", "d", "e"]);
+  expect(skippedQuestions([said("a", "me"), said("b", "coach")], "me").size).toBe(0);
 });

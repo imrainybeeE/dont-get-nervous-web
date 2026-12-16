@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { durationMs } from "../motion/duration.ts";
 
 const query = "(prefers-reduced-motion: reduce)";
 const getCalm = () => typeof window !== "undefined" &&
@@ -16,8 +17,7 @@ export function useCalmMotion() {
 
 // Motion receives the same physical spring values used by the CSS primitives.
 function seconds(name: string) {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return Number.parseFloat(value) / (value.endsWith("ms") ? 1000 : 1);
+  return durationMs(getComputedStyle(document.documentElement), name) / 1000;
 }
 export function fade() { return { duration: seconds("--duration-fade") }; }
 function spring(name: string) {

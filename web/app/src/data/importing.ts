@@ -44,8 +44,9 @@ export interface ImportOptions {
 // into "I"), so a photo can come back with symbols a printed or handwritten speech never has.
 const misreadSymbol = /[|¦\\]/u;
 const likely: Record<string, string> = { "|": "I", "¦": "I" };
-/** A warning naming the first symbol in a photo's text that is likely a misread letter, with the words around it. */
+/** A warning counting the symbols in a photo's text that are likely misread letters, and naming the first with the words around it. */
 export function misreadWarning(body: string): string | undefined {
+  const count = body.match(new RegExp(misreadSymbol.source, "gu"))?.length ?? 0;
   for (const line of body.split("\n")) {
     const words = line.trim().split(/\s+/);
     const at = words.findIndex(word => misreadSymbol.test(word));
@@ -53,7 +54,8 @@ export function misreadWarning(body: string): string | undefined {
     const symbol = misreadSymbol.exec(words[at]!)![0];
     const near = words.slice(Math.max(0, at - 1), at + 2).join(" ");
     const guess = likely[symbol] ? `, which is probably “${likely[symbol]}”` : "";
-    return `Some letters may be misread, such as “${symbol}” in “${near}”${guess}. Check the draft against your photos.`;
+    const lead = count === 1 ? `A letter may be misread: “${symbol}”` : `${count} letters may be misread, such as “${symbol}”`;
+    return `${lead} in “${near}”${guess}. Check the draft against your photos.`;
   }
   return undefined;
 }
@@ -109,6 +111,7 @@ function routeMessage(source: ImportRoute, error: ImportFailure): StudentMessage
   // The core's own word for a text file it can't decode is the same case: bytes that aren't text.
   const undecodable = error instanceof ImportError && error.reason.kind === "unreadable" && error.reason.message.startsWith("This text file couldn't be read");
   if (notText.has(error) || undecodable) return { ...message, text: "This file isn't text the app can read.", fix: "Choose a text, Word, RTF, web page or PDF file, or paste your speech." };
+  if (source === "dictation" && error instanceof ImportError && error.reason.kind === "empty") return { ...message, text: "Nothing was heard.", fix: "Check the microphone and dictate again, or paste your speech." };
   if (source !== "photos" || !(error instanceof ImportError)) return message;
   // An unreadable JPEG or PNG is damaged, not the wrong kind: choosing "a JPEG" again wouldn't help.
   if (error.reason.kind === "unreadable") return { ...message, text: "This photo can't be read.", fix: "It may be damaged. Take the photo again, or choose another one." };

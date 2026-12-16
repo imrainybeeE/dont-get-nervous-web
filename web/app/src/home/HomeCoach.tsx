@@ -1,6 +1,6 @@
 // The coach on Home, opened from the buddy: the same conversation as a speech's coach panel, about every speech at once.
-import { useEffect, useRef, useState } from "react";
-import { coachProblem, coachWaitText, withoutSentenceLabels } from "../data/coach.ts";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { coachProblem, coachWaitText, skippedQuestions, withoutSentenceLabels } from "../data/coach.ts";
 import { AiText } from "../components/AiText.tsx";
 import { useKeepFocus } from "../components/keepFocus.ts";
 import { useHomeCoach } from "../data/homeCoach.ts";
@@ -40,11 +40,12 @@ export function HomeCoach({ onError, onOpenSettings = hash => { window.location.
   // An offer's button goes once it is used ("Turn on the free AI", "Try again"): focus moves to the conversation,
   // which stays inside the coach's sheet on a phone.
   const keepFocus = useKeepFocus(true, () => thread.current?.focus({ preventScroll: true }));
+  const skipped = skippedQuestions(state.messages, "user");
   return <section className="home-coach" aria-label="Coach" {...keepFocus}>
     <div className="thread" ref={thread} role="log" aria-live="polite" aria-label="Coach conversation" tabIndex={-1}>
       {state.messages.length === 0 && !state.partialReply && <p className="coach-note" id="home-coach-hint" aria-hidden="true">Ask about any of your speeches: which one to practise next, a line that won't stick, or how your rehearsals are going.</p>}
       {state.messages.map(message => message.role === "user"
-        ? <p key={message.id} className="said-me">{message.text}</p>
+        ? <Fragment key={message.id}><p className="said-me">{message.text}</p>{skipped.has(message.id) && <p className="coach-note said-skipped">No reply</p>}</Fragment>
         : <div key={message.id} className="said-coach"><AiText text={withoutSentenceLabels(message.text)}/></div>)}
       {state.partialReply && <div className="said-coach streaming"><AiText text={withoutSentenceLabels(state.partialReply)}/></div>}
       {state.sending && !state.partialReply && <p className="coach-note" role="status">{state.wait ? coachWaitText[state.wait] : "Thinking…"}</p>}

@@ -2,6 +2,7 @@ import { createLiquid, type LiquidState } from "../mascot/liquid.ts";
 import type { TakeReaction } from "../mascot/reactions.ts";
 import { nextVerb } from "./spinnerVerbs.ts";
 import { motionPreferences } from "../motion/preferences.ts";
+import { durationMs } from "../motion/duration.ts";
 
 /** One controller-owned lifetime, independent of the reply provider. */
 export function createCoachMascot(coach: HTMLElement, announce: (text: string) => void) {
@@ -30,8 +31,7 @@ export function createCoachMascot(coach: HTMLElement, announce: (text: string) =
     current.textContent = previous + "…";
     verb.replaceChildren(current);
     // A verb that has left the document computes no style, so there is no duration to fade with.
-    const timing = getComputedStyle(verb).getPropertyValue("--duration-quick").trim();
-    const duration = parseFloat(timing) * (timing.endsWith("ms") ? 1 : 1000);
+    const duration = durationMs(getComputedStyle(verb), "--duration-quick");
     if (!motionPreferences.reduced && old && duration >= 0) {
       const ghost = document.createElement("span");
       ghost.className = "thinking-ghost";
