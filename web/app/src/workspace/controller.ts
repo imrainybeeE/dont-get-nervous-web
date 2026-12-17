@@ -8,7 +8,7 @@ import type { RehearsalSession } from "../../../src/Rehearsal/index.ts";
 import type { ScriptSession } from "../script/ScriptView.tsx";
 import { installDemoHooks, type LayoutName } from "./demoHooks.ts";
 import { createGlassMorph } from "./glassMorph.ts";
-import { createCoachMascot } from "./coachMascot.ts";
+import { installCoachThread } from "./coachThread.ts";
 import { installTabDrag } from "./tabDrag.ts";
 import { installEdgeSwipe } from "./edgeSwipe.ts";
 import { installLogo } from "../shell/logo.ts";
@@ -18,7 +18,7 @@ import { messageForError } from "../data/messages.ts";
 import { playSound, unlockSounds, watchTakeSounds } from "../sound/sounds.ts";
 import { appearanceData } from "../data/appearance.ts";
 import { reactionForTake, type TakeReaction } from "../mascot/reactions.ts";
-import type { Tab, Message } from "./types.ts";
+import type { Tab } from "./types.ts";
 import { noticeName } from "../data/shortTitle.ts";
 import { durationMs } from "../motion/duration.ts";
 
@@ -455,68 +455,10 @@ export function installWorkspace(view: WorkspaceView) {
     script.focus({preventScroll:true});
   }
 
-  // Coach messages come from the stored thread and are rendered by React; this animates, announces and moves the buddy.
-  const thread = $("#thread"), composer = $<HTMLFormElement>("#composer"), input = $<HTMLInputElement>("input",composer);
-  const mascot = createCoachMascot(coach, announce);
-  cleanup.push(() => mascot.destroy());
-  let coachBusy = false;
-  let shownMessages = -1;
-  function composerState() {
-    if (coachBusy || mascot.state === "speaking") return;
-    mascot.setState(document.activeElement === input && input.value.trim() ? "listening" : "idle");
-  }
-  listen(input, "input", composerState);
-  listen(input, "focus", composerState);
-  listen(input, "blur", composerState);
-  let coachProblem: string | undefined;
-  let coachOffers = 0;
-  function reveal(role: Message["role"], text: string) {
-    thread.scrollTo({top:thread.scrollHeight,behavior:reduced?"auto":"smooth"});
-    const last = [...thread.querySelectorAll<HTMLElement>(".said-me, .said-coach")].at(-1);
-    if (!reduced) {
-      const css = getComputedStyle(thread);
-      const duration = durationMs(css, "--duration-spring-pop");
-      last?.animate([{opacity:0,transform:role === "me" ? "translateY(12px)" : "translateY(6px)"},{opacity:1,transform:"none"}],
-        {duration, easing: css.getPropertyValue("--ease-spring-pop").trim()});
-    }
-    if (role === "coach" && !open.ai()) announce(`Coach: ${text}`);
-  }
-  /** The thread changed: a message was added, a reply is streaming, or the turn ended or failed. */
-  function coachChanged({count, last, sending, streaming, failed, problem, offers}: {count: number; last?: {role: Message["role"]; text: string} | undefined; sending: boolean; streaming: boolean; failed: boolean; problem?: string | undefined; offers: number}) {
-    if (shownMessages >= 0 && count > shownMessages && last) reveal(last.role, last.text);
-    else if (streaming) thread.scrollTo({top:thread.scrollHeight});
-    // A new offer (an edit, again after Undo, or a drill) or a new problem waits at the end of the thread: show it.
-    else if (offers > coachOffers || (problem && problem !== coachProblem)) thread.scrollTo({top:thread.scrollHeight});
-    coachOffers = offers;
-    // The open thread is a live region itself; a closed panel needs a new problem read out like a reply, including AI
-    // that is off on this device, which isn't a failure (no error face) but still needs the student's answer.
-    // A failed reply also leaves a notice, read out like any other, with the way back to the coach.
-    if (problem && problem !== coachProblem && !open.ai()) {
-      if (failed && !sending) later(() => toast(problem, {label: "Open coach", run: () => { if (!open.ai()) toggleCoach(); }}));
-      else announce(`Coach: ${problem}`);
-    }
-    // The buddy can still be queuing its "thinking" announcement for the next frame; clear it after that.
-    if (coachBusy && !sending) {
-      const id = requestAnimationFrame(() => { if (announcer.textContent === "Coach is thinking") announcer.textContent = ""; });
-      cleanup.push(() => cancelAnimationFrame(id));
-    }
-    coachProblem = problem;
-    shownMessages = count;
-    coachBusy = sending;
-    if (failed && !sending) mascot.setState("error");
-    else if (sending) mascot.setState(streaming ? "speaking" : "thinking");
-    else { if (mascot.state !== "listening") mascot.setState("idle"); composerState(); }
-  }
-  /** Streamed reply text arrived (its length in characters). */
-  function coachSpoke(chars: number) { mascot.speak(Math.min(1, 0.25 + chars / 60)); }
-  listen(composer,"submit",e => {
-    e.preventDefault();
-    const text = input.value.trim(); if (!text || coachBusy) return;
-    input.value = "";
-    coachBusy = true;
-    mascot.setState("thinking");
-    view.sendCoach(text);
-  });
+  const coachThread = installCoachThread({coach, announcer, announce, reduced: () => reduced, isOpen: open.ai, open: () => toggleCoach(),
+    sendCoach: text => view.sendCoach(text), toast, later, listen});
+  cleanup.push(() => coachThread.dispose());
+  const coachChanged = coachThread.changed, coachSpoke = coachThread.spoke;
 
   // Rehearse: preserve the panel targets and wait for the toolbar to narrow.
   const strip = $("#listening"), stripWord = $(".ls-word", strip), clock = $(".time",strip), bars = [...strip.querySelectorAll<HTMLElement>(".meter i")];
@@ -562,7 +504,7 @@ export function installWorkspace(view: WorkspaceView) {
           // The saved take's report says how far the student got and how often they restarted or skipped.
           // Only a kept take gets a reaction: a refusal or an empty take isn't a stumble.
           const reaction = take ? reactionForTake(report ?? {reached: 1, accuracy: said + wrong ? said / (said + wrong) : 0, restarts: 0, skips: 0}) : undefined;
-          if (reaction) mascot.react(reaction);
+          if (reaction) coachThread.react(reaction);
           if (reaction === "clean") playSound("done");
           // A take that ended by itself gets a beat for the panels and the buddy; after Stop, the report follows the press.
           const endedByItself = run === token;
@@ -765,7 +707,7 @@ export function installWorkspace(view: WorkspaceView) {
     layout: name => setLayout(...(layouts[name] || layouts.main)),
     rehearse: startRehearsal, blackout, logo:setLogo,
     menu: () => menus.show($("#more-menu"),$("#more"),"right"),
-    send: (text = "How do I stop rushing the ending?") => { input.value = text; composer.requestSubmit(); },
+    send: (text = "How do I stop rushing the ending?") => coachThread.send(text),
     press: selector => { const s = $(selector); s.dataset.down = ""; lensTo(s,"press"); later(() => { delete s.dataset.down; lensTo(s,"off"); },220); },
     toast: text => toast(text),
   }));
@@ -773,7 +715,7 @@ export function installWorkspace(view: WorkspaceView) {
     leaveBlackout, recoverBlackout, toast, coachChanged, coachSpoke, rehearse: startRehearsal, blackout, refocus,
     /** On a phone the open coach covers the script; it steps aside for what opens there. */
     uncoverScript() { if (phone.matches && open.ai()) toggleCoach(); },
-    focusThread() { focusQuietly(thread); },
+    focusThread() { focusQuietly(coachThread.thread); },
     /** The tabs or the open tab changed without a tap here (Back or Forward, another device, a refused change):
      *  follow them as a tap would. */
     followTab() {
