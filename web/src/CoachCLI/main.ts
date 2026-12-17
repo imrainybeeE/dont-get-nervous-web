@@ -21,7 +21,7 @@ import {
   type ProviderID,
 } from "../CoachAgent/index.ts";
 import { ScriptImporter } from "../ScriptImport/index.ts";
-import { Script, ScriptDocument, ScriptLanguage, type ScriptLanguage as Language } from "../ScriptModel/index.ts";
+import { HanReading, Script, ScriptDocument, ScriptLanguage, type ScriptLanguage as Language } from "../ScriptModel/index.ts";
 import {
   FillerWords,
   ScriptTrackers,
@@ -255,6 +255,8 @@ async function runJudge(options: Options): Promise<void> {
 }
 
 const options = parseOptions(process.argv.slice(2));
+// Chinese scripts read characters through this table, which the app loads when it opens.
+await HanReading.load();
 switch (options.command) {
   case "track":
     runTrack(options);
