@@ -41,9 +41,6 @@ test("every synced setting round-trips and changes are published through the fac
   await data.setAccent("ms", "ms-MY");
   await data.setAccent("zh", "zh-TW");
   await data.setStrictness("meaning");
-  await data.setProviderOrder(["gemini", "claude", "openRouter", "gemini"]);
-  await data.setOpenRouterModel("openrouter/free");
-  await data.setOpenRouterModel("vendor/example");
   await data.setJudgeDifficulty("tough");
   await data.setKeepAudio(false);
   await data.setClearDeletedAfterDays(undefined);
@@ -53,7 +50,7 @@ test("every synced setting round-trips and changes are published through the fac
     newScripts: { language: "zh", accents: { en: "en-SG", ms: "ms-MY", zh: "zh-TW" }, strictness: "meaning",
       fade: { cleanRoundsToInitial: 3, cleanRoundsToHidden: 4, keepSentenceStarts: true },
       hints: { enabled: false, initialDelay: 2, fullDelay: 5, sentenceEndMultiplier: 2 } },
-    ai: { providers: ["gemini", "claude", "openRouter"], openRouterModel: "vendor/example", judgeDifficulty: "tough" },
+    ai: { judgeDifficulty: "tough" },
     recordings: { keepAudio: false, clearDeletedAfterDays: undefined }, allowedProviders: ["gemini", "claude"],
   });
   expect(listener).toHaveBeenCalled();
@@ -163,7 +160,6 @@ test("production Backend router denies by default and observes grants and revoca
     'data: {"choices":[{"index":0,"delta":{"content":"OK"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
     { headers: { "content-type": "text/event-stream" } }));
   const { backend, data } = await open(new IDBFactory(), storage, fetch);
-  await data.setProviderOrder(["openRouter"]);
   await data.setKey("openRouter", "SYNTHETIC-ROUTER-TEST");
   const router = backend.router;
   const run = () => collect(router.respond("system", [user("hello")], [], NoTools));

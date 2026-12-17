@@ -10,6 +10,6 @@ app/prototypes/*
 !app/prototypes/look-v2/
 app/prototypes/blackout-final/evidence/
 .certs/
-# Local environment, including the built-in AI key: never committed.
+# Local build settings: never committed.
 .env.local
 .env.*.local

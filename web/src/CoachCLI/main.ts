@@ -267,7 +267,7 @@ switch (options.command) {
     break;
   case "live":
   case "say":
-    fail(`coach ${options.command} needs a speech recogniser. Record events and run coach track.`);
+    fail(`coach ${options.command} needs a speech recogniser, which the browser has. Rehearse in the web app, or write recognition events to a file and run coach track.`);
     break;
   default:
     console.log(`coach track   <script.txt> <events.json> [--lang en|zh|ms] [--meaning] [--heard]

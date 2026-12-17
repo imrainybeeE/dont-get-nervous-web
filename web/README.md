@@ -55,7 +55,7 @@ From `web/`, after `npm install`:
 
 The compiler is [ts-rust](https://github.com/pingdotgg/ts-rust), installed as the `typescript` package.
 
-`app/.env.local` (git-ignored) holds two optional settings. `VITE_CLAUDE_PROXY=/api/claude` turns on the free AI: a student with no Claude key of their own is answered through `functions/api/claude.ts`, a Cloudflare Pages Function that adds the owner's key (the Pages secret `ANTHROPIC_API_KEY`) and allows only Haiku at low effort, within daily limits kept in the KV store `wrangler.toml` binds. `VITE_GOOGLE_CLIENT_ID` is a Google OAuth web client ID; without it, the app offers no Drive sync.
+`app/.env.local` (git-ignored) holds two optional settings. `VITE_CLAUDE_PROXY=/api/claude` turns on the free AI: a student with no Claude key of their own is answered through `functions/api/claude.ts`, a Cloudflare Pages Function that adds the owner's key (the Pages secret `ANTHROPIC_API_KEY`) and allows only Haiku at low effort, within daily limits counted in the D1 database `wrangler.toml` binds. `VITE_GOOGLE_CLIENT_ID` is a Google OAuth web client ID; without it, the app offers no Drive sync.
 
 The generated Unicode and Chinese tables are checked-in data; edit them only by regenerating them.
 

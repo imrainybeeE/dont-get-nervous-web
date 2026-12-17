@@ -319,7 +319,7 @@ function canonicaliseNumbers(pieces: Piece[], language: ScriptLanguage): Piece[]
       }
       i = j;
     }
-    return out;
+    return canonicalisePrices(out);
   }
   while (i < pieces.length) {
     // 百分之N -> <pct> N
@@ -362,6 +362,39 @@ function canonicaliseNumbers(pieces: Piece[], language: ScriptLanguage): Piece[]
     }
     out.push(at(i));
     i += 1;
+  }
+  return out;
+}
+
+const currencySymbols = new Set(["<usd>", "<myr>", "<gbp>", "<eur>"]);
+const centWords = new Set(["cent", "cents", "sen", "pence"]);
+
+/** A price said in words reads as the written one: "three dollars and fifty cents" and "tiga ringgit lima puluh sen"
+ *  are 3.5 and the currency, like "$3.50" and "RM3.50". Amounts drop trailing zeros, so "$3.00" is "three dollars".
+ *  Cents need their word: a number straight after a price is often its own ("RM8, 42%"). The currency unit takes the
+ *  cents words' source range, so ranges stay in order. */
+function canonicalisePrices(pieces: Piece[]): Piece[] {
+  const out: Piece[] = [];
+  for (let i = 0; i < pieces.length; i++) {
+    const amount = pieces[i] as Piece, currency = pieces[i + 1];
+    if (amount.kind !== "number" || amount.text.startsWith("ord") || currency?.kind !== "symbol" || !currencySymbols.has(currency.text)) {
+      out.push(amount);
+      continue;
+    }
+    let value = amount.text, end = i + 1;
+    const joiner = pieces[i + 2];
+    const k = joiner?.kind === "word" && (joiner.text === "and" || joiner.text === "dan") ? i + 3 : i + 2;
+    const cents = pieces[k], unit = pieces[k + 1];
+    if (/^\d+$/.test(value) && cents?.kind === "number" && /^\d{1,2}$/.test(cents.text)) {
+      if (unit?.kind === "word" && centWords.has(unit.text)) {
+        value = `${value}.${cents.text.padStart(2, "0")}`;
+        end = k + 1;
+      }
+    }
+    if (value.includes(".")) value = value.replace(/0+$/, "").replace(/\.$/, "");
+    out.push(piece(value, "number", amount.source),
+      piece(currency.text, "symbol", { lowerBound: currency.source.lowerBound, upperBound: (pieces[end] as Piece).source.upperBound }));
+    i = end;
   }
   return out;
 }

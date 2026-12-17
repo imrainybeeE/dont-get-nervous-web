@@ -77,6 +77,18 @@ describe("Unitizer", () => {
     expect(keys(["lima", "ringgit"], "ms")).toEqual(["#5", "<myr>"]);
   });
 
+  test("a price said in words matches the written price", () => {
+    for (const said of [["three", "dollars", "and", "fifty", "cents"], ["three", "dollars", "fifty", "cents"], ["three", "point", "five", "dollars"]]) {
+      expect(keys(said, "en")).toEqual(keys(["$3.50"], "en"));
+    }
+    expect(keys(["three", "ringgit", "fifty", "sen"], "en")).toEqual(keys(["RM3.50"], "en"));
+    expect(keys(["tiga", "ringgit", "lima", "puluh", "sen"], "ms")).toEqual(keys(["RM3.50"], "ms"));
+    expect(keys(["tiga", "ringgit", "dan", "lima", "sen"], "ms")).toEqual(keys(["RM3.05"], "ms"));
+    expect(keys(["three", "dollars"], "en")).toEqual(keys(["$3.00"], "en"));
+    // A number after a price without a cents word stays its own number.
+    expect(keys(["RM8", "42%"], "en")).toEqual(["#8", "<myr>", "#42", "<pct>"]);
+  });
+
   test("Chinese characters, numbers and percent", () => {
     expect(keys(["二〇二六年"], "zh")).toEqual(["#2026", "年"]);
     expect(keys(["2026", "年"], "zh")).toEqual(["#2026", "年"]);

@@ -93,7 +93,7 @@ function SettingsScreen({ open: routed = true, over = false, opener, onClosed }:
   useLayoutEffect(() => {
     const view = scroll.current, target = setting && view?.querySelector<HTMLElement>(`[data-setting="${CSS.escape(setting)}"]`);
     if (!view || !target) return;
-    // A setting tucked in a closed disclosure (an AI's key and model) is opened first.
+    // A setting tucked in a closed disclosure is opened first.
     const tucked = target.closest("details");
     if (tucked && !tucked.open) tucked.open = true;
     // A setting near the top of its section brings the section's heading into view with it, so the page still says

@@ -13,7 +13,7 @@ const days = 86400000;
 test("nothing stored reads as the defaults", async () => {
   const d = await Device.make(), settings = await d.settings.settings();
   expect(settings).toEqual(AppSettings.make());
-  expect(settings.ai.providers).toEqual(["openRouter", "claude", "gemini"]);
+  expect(settings.ai.providers).toEqual(["claude", "gemini", "openRouter"]);
   expect(settings.ai.openRouterModel).toBe("nvidia/nemotron-3.5-super-vl:free");
   expect(settings.recordings.keepAudio).toBe(true);
   expect(settings.recordings.clearDeletedAfterDays).toBe(30);

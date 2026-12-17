@@ -4,6 +4,8 @@ name = "dont-get-nervous"
 pages_build_output_dir = "dist-app"
 compatibility_date = "2026-12-17"
 
-[[kv_namespaces]]
-binding = "AI_LIMITS"
-id = "df968f570e2e4e3faba45d8f5d1626b5"
+# The proxy's daily counts (one small table it creates itself).
+[[d1_databases]]
+binding = "AI_COUNTS"
+database_name = "dont-get-nervous-ai-counts"
+database_id = "ddeb5c18-09cd-40bc-922a-0a2fe9a38378"

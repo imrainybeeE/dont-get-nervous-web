@@ -30,7 +30,7 @@ const clip = (text: string, length: number) => {
 const languageNames = { en: "English", ms: "Malay", zh: "Mandarin" } as const;
 
 /** Every speech the student can see on Home, most recently changed first, in words the model can read. */
-export async function libraryDigest(backend: Pick<Backend, "documents" | "scripts" | "takes" | "chat">): Promise<string> {
+export async function libraryDigest(backend: Pick<Backend, "documents" | "scripts" | "currentTakes" | "chat">): Promise<string> {
   const speeches = backend.documents.getSnapshot().documents
     .filter(document => !document.archived)
     .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
@@ -38,7 +38,7 @@ export async function libraryDigest(backend: Pick<Backend, "documents" | "script
   if (!speeches.length) return "The student has no speeches yet.";
   const sections = await Promise.all(speeches.map(async document => {
     const tabs = await Promise.all(document.tabs.slice(0, limits.tabs).map(async ({ script }) => {
-      const toolbox = new StoredCoachToolbox({ scriptID: script.id, scripts: backend.scripts, takes: backend.takes, chat: backend.chat });
+      const toolbox = new StoredCoachToolbox({ scriptID: script.id, scripts: backend.scripts, takes: backend.currentTakes, chat: backend.chat });
       const [history, trouble, chat] = await Promise.all([
         toolbox.rehearsalHistory(3).catch(() => "Rehearsals couldn't be read."),
         toolbox.troubleSpots(3).catch(() => ""),

@@ -41,17 +41,6 @@ function sse(...chunks: unknown[]): Response {
 function delta(text: string, finish: string | null = null) {
   return { choices: [{ index: 0, delta: { content: text }, finish_reason: finish }] };
 }
-function claude(text: string): Response {
-  const chunks = [
-    { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
-    { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
-    { type: "message_delta", delta: { stop_reason: "end_turn" } },
-    { type: "message_stop" },
-  ];
-  return new Response(chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join(""), {
-    headers: { "content-type": "text/event-stream" },
-  });
-}
 
 test("streams in order, commits once and announces completion", async () => {
   const { backend, script, store, snapshots } = await setup(async () => sse(delta("First "), delta("second"), delta(".", "stop")));
@@ -110,27 +99,32 @@ test("restores durable history after reopening and sends it in the next turn", a
   ]);
 });
 
-test("fallback discards an already visible partial and attributes the reply to Claude", async () => {
+test("fallback discards an already visible partial and attributes the reply to the next AI", async () => {
   const hosts: string[] = [];
   const { backend, store, snapshots } = await setup(async input => {
     const host = new URL(String(input)).hostname;
     hosts.push(host);
-    return host === "openrouter.ai"
-      ? sse(delta("Discard this "), { error: { code: 402, message: "Usage exhausted" } })
-      : claude("Claude reply.");
+    // Claude starts a reply, then its usage runs out mid-stream.
+    return host === "api.anthropic.com"
+      ? new Response([
+        { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+        { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "Discard this " } },
+        { type: "error", error: { type: "billing_error", message: "Usage exhausted" } },
+      ].map(event => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } })
+      : sse(delta("OpenRouter reply.", "stop"));
   });
-  await backend.setSecret("openRouter", key);
   await backend.setSecret("claude", "synthetic-claude-key");
+  await backend.setSecret("openRouter", key);
   await store.send("Help.");
-  expect(hosts).toEqual(["openrouter.ai", "api.anthropic.com"]);
+  expect(hosts).toEqual(["api.anthropic.com", "openrouter.ai"]);
   const discarded = snapshots.findIndex(s => s.partialReply === "Discard this ");
-  const switched = snapshots.findIndex(s => s.providerNotes.some(n => n.provider === "claude"));
+  const switched = snapshots.findIndex(s => s.providerNotes.some(n => n.provider === "openRouter"));
   expect(discarded).toBeGreaterThanOrEqual(0);
   expect(switched).toBeGreaterThan(discarded);
   expect(snapshots[switched]?.partialReply).toBe("");
-  expect(store.getSnapshot().providerNotes).toEqual([{ provider: "claude", text: "Claude is answering." }]);
-  expect(store.getSnapshot().messages.map(m => m.text)).toEqual(["Help.", "Claude reply."]);
-  expect(store.getSnapshot().announcement?.message.provider).toBe("claude");
+  expect(store.getSnapshot().providerNotes).toEqual([{ provider: "openRouter", text: "OpenRouter is answering." }]);
+  expect(store.getSnapshot().messages.map(m => m.text)).toEqual(["Help.", "OpenRouter reply."]);
+  expect(store.getSnapshot().announcement?.message.provider).toBe("openRouter");
 });
 
 test("real tool proposals stay pending until accepted or rejected; tool history is persisted", async () => {

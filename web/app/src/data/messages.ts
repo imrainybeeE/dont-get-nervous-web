@@ -89,7 +89,8 @@ export function providerMessage(reason: ProviderErrorReason): StudentMessage {
     case "connectionLost": return { text: "The connection dropped.", fix: "Check your internet and try again.", action: "retry" };
     case "noPrivateEndpoint": return { text: "This AI service couldn't answer within your privacy settings.", fix: "Try again later or choose another AI service in settings.", action: "openSettings.ai" };
     case "providerNotAllowed": return { text: "This AI service is no longer allowed on this device.", fix: "Review which AI services are allowed in settings.", action: "openSettings.ai" };
-    case "usageExhausted": return freeAIProviders().length
+    // The free AI's proxy (functions/api/claude.ts) names "the app's Claude" when it stops for the day.
+    case "usageExhausted": return freeAIProviders().length && /the app's Claude/i.test(reason.message)
       ? { text: "The free AI has used up today's turns.", fix: "It's free again tomorrow. To keep going now, add your own key in AI settings.", action: "openSettings.ai" }
       : { text: "Your AI usage allowance has run out.", fix: "Check your AI usage limits or choose another AI service in settings.", action: "openSettings.ai" };
     case "refused": return { text: "The AI couldn't help with that request.", fix: "Try asking a different question about your speech.", action: "dismiss" };

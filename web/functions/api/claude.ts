@@ -1,18 +1,20 @@
 // A Cloudflare Pages Function: the app's built-in AI, so students need no key. The owner's Anthropic key stays here as
 // a secret (ANTHROPIC_API_KEY) and never reaches a browser. Anyone can call this URL, so it forwards only requests
 // shaped like the app's own (one model at low effort, plain tools, a capped answer) and stops at a daily number of
-// requests per visitor and in all. Nothing is logged or stored except those
-// counts, kept under a one-way hash of the visitor's address that changes daily.
+// requests per visitor and in all. Nothing is logged or stored except those counts, kept under a hash of the visitor's
+// address (an IPv6 visitor's /64) keyed with the server's secret, so the address can't be recovered, and new each day.
 
-interface Counter {
-  get(key: string): Promise<string | null>;
-  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+/** The part of Cloudflare's D1 (SQLite) the counter uses. */
+export interface CountDatabase {
+  prepare(query: string): { bind(...values: string[]): CountStatement };
+  batch(statements: CountStatement[]): Promise<{ results?: unknown[] }[]>;
 }
+export type CountStatement = object;
 
 export interface ClaudeProxyEnv {
   ANTHROPIC_API_KEY?: string;
-  /** A KV namespace for the daily counts. */
-  AI_LIMITS?: Counter;
+  /** A D1 database for the daily counts. */
+  AI_COUNTS?: CountDatabase;
   /** Requests a day across every visitor, and for one visitor. */
   DAILY_LIMIT?: string;
   VISITOR_LIMIT?: string;
@@ -27,9 +29,15 @@ export const ClaudeProxy = {
   visitorLimit: 40,
   upstream: "https://api.anthropic.com/v1/messages",
   fields: new Set(["model", "max_tokens", "stream", "system", "messages", "output_config", "cache_control", "tools"]),
+  /** The content blocks the app sends (ClaudeProvider.messages) and replays from Claude's own replies. */
+  blocks: new Set(["text", "tool_use", "tool_result", "thinking", "redacted_thinking"]),
 
   async handle(request: Request, env: ClaudeProxyEnv, upstream: typeof fetch = fetch, now = new Date()): Promise<Response> {
     if (request.method !== "POST") return error(405, "invalid_request_error", "Only POST is accepted.");
+    // Another site's page can send a text/plain POST without the browser asking first; JSON makes it ask, and this
+    // URL never answers that question, so only the app's own pages get through.
+    if (!/^application\/json\b/i.test(request.headers.get("content-type") ?? "")) return error(415, "invalid_request_error", "Only JSON is accepted.");
+    if (request.headers.get("sec-fetch-site") === "cross-site") return error(403, "permission_error", "Only the app may call this.");
     const key = env.ANTHROPIC_API_KEY?.trim();
     if (!key) return error(503, "api_error", "The app's Claude isn't set up.");
     const text = await request.text();
@@ -39,7 +47,9 @@ export const ClaudeProxy = {
     if (problem || !body) return error(400, "invalid_request_error", problem ?? "The request isn't JSON.");
 
     // A 402 tells the app this provider has used up its day, so it moves on instead of retrying.
-    const limited = await count(request, env, now);
+    let limited: string | undefined;
+    try { limited = await count(request, env, key, now); }
+    catch { return error(503, "api_error", "The app's Claude couldn't check today's limit. Try again soon."); }
     if (limited) return error(402, "billing_error", limited);
 
     const response = await upstream(ClaudeProxy.upstream, {
@@ -85,31 +95,54 @@ function shapeProblem(body: Record<string, unknown>): string | undefined {
   if (!Array.isArray(tools) || tools.some(tool => !tool || typeof tool !== "object" || "type" in tool || typeof (tool as { name?: unknown }).name !== "string")) {
     return "Only the app's own tools are accepted.";
   }
+  // Images and documents (which Anthropic may fetch from a URL) aren't something the app sends.
+  if (!body.messages.every(message => contentAllowed((message as { content?: unknown } | null)?.content))) return "Only text and the app's tools are accepted.";
   return undefined;
 }
 
-async function count(request: Request, env: ClaudeProxyEnv, now: Date): Promise<string | undefined> {
-  const store = env.AI_LIMITS;
-  if (!store) return "The app's Claude has no daily limit set up, so it is off.";
+function contentAllowed(content: unknown): boolean {
+  if (typeof content === "string") return true;
+  return Array.isArray(content) && content.every(block => {
+    const { type, content: inner } = (block ?? {}) as { type?: unknown; content?: unknown };
+    if (typeof type !== "string" || !ClaudeProxy.blocks.has(type)) return false;
+    return type !== "tool_result" || inner === undefined || contentAllowed(inner);
+  });
+}
+
+async function count(request: Request, env: ClaudeProxyEnv, secret: string, now: Date): Promise<string | undefined> {
+  const db = env.AI_COUNTS;
+  if (!db) return "The app's Claude has no daily limit set up, so it is off.";
   const day = now.toISOString().slice(0, 10);
-  const address = request.headers.get("cf-connecting-ip") ?? "unknown";
-  const visitor = `visitor:${day}:${await digest(`${day}:${address}`)}`;
-  const total = `total:${day}`;
-  const [visitorCount, totalCount] = await Promise.all([store.get(visitor), store.get(total)]);
-  const limit = (value: string | undefined, fallback: number) => Number(value) > 0 ? Number(value) : fallback;
-  if (Number(totalCount) >= limit(env.DAILY_LIMIT, ClaudeProxy.dailyLimit)) return "The app's Claude has used up today's turns.";
-  if (Number(visitorCount) >= limit(env.VISITOR_LIMIT, ClaudeProxy.visitorLimit)) return "You've used up today's turns with the app's Claude.";
-  // Counts expire after two days. KV is eventually consistent, so the limits are close, not exact; Anthropic's spend
-  // limit on the key is the hard stop.
-  await Promise.all([
-    store.put(visitor, String(Number(visitorCount) + 1), { expirationTtl: 172_800 }),
-    store.put(total, String(Number(totalCount) + 1), { expirationTtl: 172_800 }),
+  const visitor = `visitor:${day}:${await digest(secret, `${day}:${visitorAddress(request.headers.get("cf-connecting-ip") ?? "unknown")}`)}`;
+  const limit = (value: string | undefined, fallback: number) => Number(value) > 0 ? Math.floor(Number(value)) : fallback;
+  // One batch is one transaction. Each count goes up only while under its limit, in the statement that checks it, so
+  // requests sent at once can't share a count; the total goes up only if the visitor's did, so a visitor past their
+  // limit can't use up everyone's. Only today's counts are kept. A failed batch throws, and the request stops.
+  const [, , visitorRow, totalRow] = await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS ai_counts (key TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL)").bind(),
+    db.prepare("DELETE FROM ai_counts WHERE day <> ?1").bind(day),
+    db.prepare("INSERT INTO ai_counts (key, day, n) VALUES (?1, ?2, 1) ON CONFLICT (key) DO UPDATE SET n = n + 1 WHERE n < CAST(?3 AS INTEGER) RETURNING n")
+      .bind(visitor, day, String(limit(env.VISITOR_LIMIT, ClaudeProxy.visitorLimit))),
+    db.prepare("INSERT INTO ai_counts (key, day, n) SELECT ?1, ?2, 1 WHERE changes() > 0 ON CONFLICT (key) DO UPDATE SET n = n + 1 WHERE n < CAST(?3 AS INTEGER) RETURNING n")
+      .bind(`total:${day}`, day, String(limit(env.DAILY_LIMIT, ClaudeProxy.dailyLimit))),
   ]);
+  if (!visitorRow?.results?.length) return "You've used up today's turns with the app's Claude.";
+  if (!totalRow?.results?.length) return "The app's Claude has used up today's turns.";
   return undefined;
 }
 
-async function digest(text: string): Promise<string> {
-  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+/** An IPv4 address whole; an IPv6 address as its /64, which one visitor's device can move around in. */
+export function visitorAddress(address: string): string {
+  if (!address.includes(":")) return address;
+  const [head = "", tail] = address.toLowerCase().split("::");
+  const left = head ? head.split(":") : [], right = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return groups.slice(0, 4).map(group => (parseInt(group, 16) || 0).toString(16)).join(":") + "::/64";
+}
+
+async function digest(secret: string, text: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const bytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
   return [...bytes.slice(0, 12)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
 

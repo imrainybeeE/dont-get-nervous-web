@@ -245,7 +245,9 @@ test("with the app's built-in AI, AI that is off offers a one-tap turn-on, and a
     expect(off.fix).toContain("Anthropic's Claude");
     // A device left with the old free AI (OpenRouter on, no key) is offered the new one, not sent to find a key.
     expect(providerMessage({ kind: "missingKey" })).toEqual(off);
-    expect(providerMessage({ kind: "usageExhausted" } as Parameters<typeof providerMessage>[0]).fix).toContain("free again tomorrow");
+    expect(providerMessage({ kind: "usageExhausted", message: "You've used up today's turns with the app's Claude." }).fix).toContain("free again tomorrow");
+    // A student's own key running out is their own allowance, not the free AI's day.
+    expect(providerMessage({ kind: "usageExhausted", message: "Your credit balance is too low to access the Anthropic API." }).text).toBe("Your AI usage allowance has run out.");
   } finally { vi.unstubAllEnvs(); }
   expect(providerMessage({ kind: "noneEnabled" }).action).toBe("openSettings.ai");
 });

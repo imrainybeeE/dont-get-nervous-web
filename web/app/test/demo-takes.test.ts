@@ -6,6 +6,7 @@ import { TakeMode } from "../../src/RehearsalAnalysis/index.ts";
 import { Script, ScriptDocument, type ScriptLanguage } from "../../src/ScriptModel/index.ts";
 import { HeardWord, TokenStatus, type TranscriptEvent } from "../../src/ScriptTracking/index.ts";
 import { Backend } from "../src/backend/Backend.ts";
+import "../src/backend/services.ts";
 import { buildDemoTranscript, DemoSpeechSource } from "../src/backend/DemoSpeechSource.ts";
 import { sampleScripts } from "../src/backend/sampleScripts.ts";
 import { demoSample, demoScenarios, scriptedDemoTake, type DemoScenario } from "../src/backend/demoTakes/index.ts";
@@ -250,4 +251,25 @@ test("after a jump, the demo speaker says the new speech from now on instead of 
   await done;
   expect(events.map(event => event.kind === "final" ? event.words.map(word => word.text).join(" ") : event.kind)).toEqual(["first", "sixty", "ended"]);
   expect(events[1]).toMatchObject({ at: 1.15, words: [{ start: 0.9, end: 1.15 }] });
+});
+
+test("in demo mode the coach reads the demo takes, so a demo take is in its history", async () => {
+  const indexedDB = new IDBFactory();
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+  const backend = await Backend.open({ indexedDB });
+  try {
+    const { script } = await backend.scripts.create({ title: "Coach probe", body: "Good morning judges.", language: "en" });
+    const history = (agent: unknown) => (agent as { toolbox: { rehearsalHistory(limit: number): Promise<string> } }).toolbox.rehearsalHistory(5);
+    backend.setDemoMode(true);
+    const before = await history(backend.createCoachAgent(script));
+    const session = await backend.createRehearsalSession(script.id, TakeMode.fullRun);
+    await session.start();
+    await vi.advanceTimersByTimeAsync(2000);
+    vi.useRealTimers();
+    await backend.saveRehearsal(await session.finish());
+    const after = await history(backend.createCoachAgent(script));
+    expect(after).not.toBe(before);
+    backend.setDemoMode(false);
+    expect(await history(backend.createCoachAgent(script))).toBe(before);
+  } finally { vi.useRealTimers(); backend.close(); }
 });

@@ -139,13 +139,7 @@ export class SettingsData {
     if (days !== undefined && (!Number.isSafeInteger(days) || days < 0)) throw new Error("Invalid retention.");
     s.recordings.clearDeletedAfterDays = days;
   });
-  setProviderOrder = (ids: readonly ProviderID[]): Promise<void> => this.#update(s => { s.ai.providers = providerList(ids); });
   setJudgeDifficulty = (difficulty: JudgeDifficulty): Promise<void> => this.#update(s => { s.ai.judgeDifficulty = difficulty; });
-  setOpenRouterModel = (model: string): Promise<void> => this.#update(s => {
-    const value = model.trim();
-    if (!value || !value.includes("/") || /\s/.test(value)) throw new Error("Invalid model ID.");
-    s.ai.openRouterModel = value;
-  });
   /** Consent is independent of synced provider priority and of key presence. */
   setAllowedProviders = (ids: readonly ProviderID[]): void => {
     this.#live();

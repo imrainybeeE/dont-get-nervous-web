@@ -366,6 +366,8 @@ export class Backend extends Observable {
   }
 
   takeLibrary(demo: boolean): TakeLibrary { return demo ? this.#demoLibrary : this.#realLibrary; }
+  /** The takes the coach reads: the demo library's in demo mode, where demo takes are saved. */
+  get currentTakes(): TakeRepository { return this.takeLibrary(this.#demoMode).takes; }
 
   get router(): ProviderRouter { return this.#router ??= this.#makeRouter(); }
   /** A snapshot for UI selectors; make changes through settings.update. */
@@ -537,11 +539,13 @@ export class Backend extends Observable {
   }
 
   #makeRouter(): ProviderRouter {
-    // A device with no Claude key of its own uses the app's Claude, through the app's proxy.
-    const secretVault = this.#secretVault, builtIn = builtInKey;
+    // A device with no key of its own uses the app's Claude, through the app's proxy. One with a key never falls back
+    // to it, so the student's own choice is the only AI that answers.
+    const secretVault = this.#secretVault, builtIn = builtInKey, providers = DeviceSecretStore.providers;
     const keys: SecretStore = {
-      secret: id => secretVault.secret(id) ?? builtIn(id),
-      readSecret: async id => (await secretVault.readSecret(id)) ?? builtIn(id),
+      secret: id => secretVault.secret(id) ?? (providers.some(other => secretVault.secret(other)) ? undefined : builtIn(id)),
+      readSecret: async id => (await secretVault.readSecret(id))
+        ?? ((await Promise.all(providers.map(other => secretVault.readSecret(other)))).some(Boolean) ? undefined : builtIn(id)),
       setSecret: (value, id) => secretVault.setSecret(value, id),
     };
     return new (services().ProviderRouter)(AppSettings.AI.makeProviders(this.#settings.ai, keys, routeBuiltInClaude(this.#fetch)), this.#now, {
@@ -562,7 +566,7 @@ export class Backend extends Observable {
     const { CoachAgent, StoredCoachToolbox } = services();
     return new CoachAgent(this.router, new StoredCoachToolbox({
       scriptID: typeof script === "string" ? script : script.id, threadID,
-      scripts: this.scripts, takes: this.takes, chat: this.chat,
+      scripts: this.scripts, takes: this.currentTakes, chat: this.chat,
     }));
   }
 

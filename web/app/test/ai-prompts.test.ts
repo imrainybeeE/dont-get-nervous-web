@@ -27,3 +27,8 @@ test("the judge speaks to the student and credits only what they said", () => {
   expect(JudgePrompt.system).toContain('Speak to the student as "you"');
   expect(JudgePrompt.system).toContain("Credit only what the spoken answer contains");
 });
+
+test("the coach keeps take IDs to its tools and writes its advice once around a drill", () => {
+  expect(CoachPrompt.system).toContain("Sentence and paragraph labels (S1, P2) and take IDs are for tools only");
+  expect(CoachPrompt.system).toContain("call suggest_drill before you write your reply, and write the reply once");
+});

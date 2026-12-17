@@ -94,7 +94,8 @@ export const Recordings = {
 };
 
 export interface AI {
-  /** The AIs the coach and the judge may use, in the order they're tried. One without a key is skipped. */
+  /** The AIs the coach and the judge may use, in the order they're tried. One without a key is skipped. The app offers
+   *  Claude and Gemini; OpenRouter is kept for the command-line coach (CoachCLI) and for settings older devices wrote. */
   providers: ProviderID[];
   /** The free model the coach and judge ask first; OpenRouter falls back to its backups when it is busy. */
   openRouterModel: string;
@@ -102,7 +103,7 @@ export interface AI {
 }
 
 export const AI = {
-  make: (): AI => ({ providers: ["openRouter", "claude", "gemini"], openRouterModel: OpenRouterProvider.recommended, judgeDifficulty: "standard" }),
+  make: (): AI => ({ providers: ["claude", "gemini", "openRouter"], openRouterModel: OpenRouterProvider.recommended, judgeDifficulty: "standard" }),
 
   /** The providers to give `ProviderRouter`, in this order, each reading its key from `secrets` when it's used.
    *  `fetch` is injectable for tests. */

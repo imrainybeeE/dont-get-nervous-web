@@ -21,7 +21,6 @@ import type { Tab, Message } from "./types.ts";
 import { noticeName } from "../data/shortTitle.ts";
 import { durationMs } from "../motion/duration.ts";
 
-/** One rehearsal take as the workspace drives it: real (data/liveSession.ts) or replayed in demo mode. */
 /** A pace gap as the strip says it: "12 s", or past a minute "4 min 39 s". */
 export function gapText(seconds: number): string {
   const whole = Math.round(seconds);

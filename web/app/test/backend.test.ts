@@ -321,6 +321,24 @@ test("a device with no Claude key uses the app's Claude through its proxy, and i
   } finally { vi.unstubAllEnvs(); }
 });
 
+test("a device with a key of its own never falls back to the app's Claude when that key's usage runs out", async () => {
+  vi.stubEnv("VITE_CLAUDE_PROXY", "/api/claude");
+  try {
+    const urls: string[] = [];
+    const fetch: typeof globalThis.fetch = async input => {
+      urls.push(String(input));
+      return new Response(JSON.stringify({ error: { code: 402, message: "Insufficient credits" } }), { status: 402, headers: { "content-type": "application/json" } });
+    };
+    vi.stubGlobal("localStorage", { getItem: (key: string) => key === "dgn.allowedProviders" ? '["openRouter","claude"]' : null });
+    const backend = await open({ fetch });
+    await backend.setSecret("openRouter", "own-openrouter-credential");
+    const history = [ChatMessage.make({ role: "user", parts: [{ kind: "text", text: "Hello" }] })];
+    await collect(backend.router.respond("System", history, [], noTools)).catch(() => undefined);
+    expect(urls.length).toBeGreaterThan(0);
+    expect(urls.filter(url => url === "/api/claude")).toEqual([]);
+  } finally { vi.unstubAllEnvs(); }
+});
+
 test("provider router rebuilds on both settings and key changes, and uses only device credentials", async () => {
   const syntheticKey = "synthetic-test-credential";
   let authenticated = false;
