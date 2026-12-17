@@ -3,7 +3,7 @@
 import { frame } from "../motion/frame.ts";
 import { MOTION, sampleSpring } from "../motion/spring.ts";
 import { motionPreferences } from "../motion/preferences.ts";
-import { createPresence, EXIT } from "../motion/presence.ts";
+import { createPresence } from "../motion/presence.ts";
 import type { RehearsalSession } from "../../../src/Rehearsal/index.ts";
 import type { ScriptSession } from "../script/ScriptView.tsx";
 import { installDemoHooks, type LayoutName } from "./demoHooks.ts";
@@ -12,7 +12,8 @@ import { createCoachMascot } from "./coachMascot.ts";
 import { installTabDrag } from "./tabDrag.ts";
 import { installEdgeSwipe } from "./edgeSwipe.ts";
 import { installLogo } from "../shell/logo.ts";
-import { noticeMs } from "../components/Toast.tsx";
+import { installToast, type ToastActions } from "./toast.ts";
+import { installMenus } from "./menus.ts";
 import { messageForError } from "../data/messages.ts";
 import { playSound, unlockSounds, watchTakeSounds } from "../sound/sounds.ts";
 import { appearanceData } from "../data/appearance.ts";
@@ -45,9 +46,7 @@ export interface RehearsalRun extends ScriptSession {
   jump?(index: number): void;
   setSpeechConsent?(choice: "allowed" | "onDeviceOnly"): Promise<void>;
 }
-/** A toast's action, such as Undo. A question can carry two (the first is the answer that goes ahead). */
-export interface ToastAction { label: string; run(): void }
-export type ToastActions = ToastAction | readonly ToastAction[];
+export type { ToastAction, ToastActions } from "./toast.ts";
 export interface Rename { id: string; fresh: boolean; back?: string | undefined }
 export interface LayoutTarget { side: boolean; coach: boolean; covered: boolean }
 export type WorkspaceMode = "read" | "rehearse";
@@ -87,8 +86,6 @@ export interface WorkspaceView {
 }
 type Flag = number | boolean;
 type Layout = [Flag, Flag];
-type MenuInfo = {anchor: HTMLElement; align: "left" | "right"; armed: boolean};
-type Menu = HTMLElement;
 type Button = HTMLButtonElement;
 const layouts: Record<LayoutName, Layout> = { main: [1,1], side: [1,0], sheet: [0,0], coach: [0,1] };
 export function initialLayout(): LayoutTarget {
@@ -103,14 +100,9 @@ export function initialLayout(): LayoutTarget {
   const [s, a] = requested && layouts[requested] ? layouts[requested] : phone ? layouts.sheet : remembered;
   return {side: !!s, coach: !!a, covered: phone && !!(s || a)};
 }
-const POP = sampleSpring(MOTION.pop), MENU = sampleSpring(MOTION.menu), TOAST = sampleSpring(MOTION.toast);
-const MENU_IN = [{ opacity: 0, transform: "translateY(-6px) scale(0.86)" }, { opacity: 1, offset: .3 }, { opacity: 1, transform: "none" }];
-const MENU_OUT = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.92)" }];
-const TOAST_IN = [{ opacity: 0, transform: "translateY(24px) scale(0.96)" }, { opacity: 1, offset: .35 }, { opacity: 1, transform: "none" }];
-const TOAST_OUT = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(16px) scale(0.98)" }];
+const POP = sampleSpring(MOTION.pop);
 const STRIP_IN = [{ opacity: 0, transform: "translateY(-8px) scale(0.92)" }, { opacity: 1, transform: "none" }];
 const STRIP_OUT = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-6px) scale(0.96)" }];
-const focusable = "button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
 function query<T extends HTMLElement = HTMLElement>(selector: string, root: ParentNode = document): T {
   const element = root.querySelector<T>(selector);
   if (!element) throw new Error("Missing workspace element: " + selector);
@@ -138,8 +130,6 @@ export function installWorkspace(view: WorkspaceView) {
   let reduced = motionPreferences.reduced;
   const presence = createPresence<HTMLElement>({preferences: motionPreferences, readStyle: element => getComputedStyle(element), invalidate: frame.invalidate});
   const present = presence.present;
-  let openMenu: Menu | null = null;
-  const menuInfo = new Map<Menu, MenuInfo>();
   let run: RehearsalRun | undefined, before: Layout | undefined, ticker: ReturnType<typeof setInterval> | undefined;
   let inBlackout = false, blackoutFocus: HTMLElement | null = null;
   const blank = () => !view.tabs.find(t => t.id === view.current)?.document;
@@ -230,7 +220,7 @@ export function installWorkspace(view: WorkspaceView) {
     if (a && !wasAi) log.scrollTop = log.scrollHeight;
     if (into && a && !wasAi) { focusQuietly(log); return; }
     if (fromSide || fromAi) focusQuietly($(fromSide ? "#toggle-sidebar" : "#toggle-coach"));
-    syncMenu();
+    menus.sync();
   }
   function fit(s: Flag, a: Flag): Layout { return (phone.matches || tablet.matches) && s && a ? [0, 1] : [s, a]; }
   const open = {side: () => side.target === 1, ai: () => ai.target === 1};
@@ -416,101 +406,24 @@ export function installWorkspace(view: WorkspaceView) {
   // The account button opens into its menu as one piece of glass (iOS 26); other menus grow from their button.
   const accountMorph = createGlassMorph({button: account, panel: $("#account-menu"), host: app});
   cleanup.push(() => accountMorph.dispose());
-  const morphFor = (menu: Menu) => menu.id === "account-menu" && !reduced ? accountMorph : undefined;
+  const menus = installMenus({app, sidebar, sidebarToggle: () => $("#toggle-sidebar"), accountMorph, reduced: () => reduced,
+    changeMenu: id => view.changeMenu(id as OpenMenu), present, later, listen,
+    onPick: act => {
+      if (act === "rename") { renameCurrent(); return; }
+      if (act === "delete") { deleteCurrent(); return; }
+      if (act === "settings") { window.location.hash = "#/settings"; return; }
+      if (act === "sign-in") { window.location.hash = "#/settings/account"; return; }
+      if (blank() && (act === "drill" || act === "judge")) { toast(writeFirst); return; }
+      if (act && sheetKinds.includes(act)) view.openSheet(act as SheetKind);
+    }});
   // The account slides away under the open logo; opened by keyboard focus, it stays reachable so Tab moves on to it.
-  const logoControl = installLogo({logo, host: sbTop, reduced: () => reduced, onChange: (on, byFocus) => { account.inert = on && !byFocus; syncMenu(); }});
+  const logoControl = installLogo({logo, host: sbTop, reduced: () => reduced, onChange: (on, byFocus) => { account.inert = on && !byFocus; menus.sync(); }});
   cleanup.push(() => logoControl.dispose());
   const setLogo = logoControl.set;
 
-  // Measure the menu while visible before deriving its transform origin.
-  const INSET = 12;
-  function showMenu(menu: Menu, anchor: HTMLElement, align: MenuInfo["align"], {keyboard = false} = {}) {
-    if (openMenu && openMenu !== menu) hideMenu(openMenu);
-    const wasHidden = menu.hidden;
-    menu.hidden = false; menu.inert = false; menuInfo.set(menu,{armed:false,align,anchor});
-    const r = anchor.getBoundingClientRect(), {left} = placeMenu(menu), w = menu.offsetWidth;
-    menu.hidden = wasHidden;
-    menu.style.transformOrigin = `${Math.max(0,Math.min(w,r.left + r.width/2 - left))}px top`;
-    openMenu = menu; view.changeMenu(menu.id as OpenMenu);
-    const morph = morphFor(menu);
-    if (morph) { menu.hidden = false; morph.open(); }
-    else present(menu,true,{enter:MENU_IN,exit:MENU_OUT,timing:MENU});
-    (keyboard ? menu.querySelector("button") : menu)?.focus({preventScroll:true});
-  }
-  function placeMenu(menu: Menu) {
-    const info = menuInfo.get(menu);
-    if (!info) throw new Error("Menu has no anchor");
-    const r = info.anchor.getBoundingClientRect(), a = app.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
-    // A menu that morphs out of its button opens over the button's own place; others open below their button.
-    const cover = !!morphFor(menu);
-    const left = Math.max(INSET,Math.min(innerWidth-INSET-w,info.align === "right" ? r.right-w : r.left));
-    const top = Math.max(INSET,Math.min(innerHeight-INSET-h,cover ? r.top : r.bottom+8));
-    menu.style.right = ""; menu.style.left = `${left-a.left}px`; menu.style.top = `${top-a.top}px`;
-    return {left};
-  }
-  function syncMenu() {
-    if (!openMenu) return;
-    const menu = openMenu, anchor = menuInfo.get(menu)?.anchor;
-    if (!anchor) return;
-    const r = anchor.getBoundingClientRect();
-    const gone = anchor.closest("[inert]") || !r.width || r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight;
-    if (!gone) { placeMenu(menu); return; }
-    const lost = menu.contains(document.activeElement) || document.activeElement === document.body;
-    hideMenu(menu,{refocus:false});
-    const opener = sidebar.contains(anchor) ? $("#toggle-sidebar") : anchor;
-    if (lost && !opener.closest("[inert]")) opener.focus({preventScroll:true});
-  }
-  cleanup.push(frame.on("reconcile",syncMenu));
-  function hideMenu(menu: Menu | null, {refocus = true} = {}) {
-    if (!menu || menu.hidden || openMenu !== menu) return;
-    const anchor = menuInfo.get(menu)?.anchor;
-    openMenu = null; view.changeMenu(undefined);
-    const inside = menu.contains(document.activeElement) || document.activeElement === document.body;
-    if (refocus && inside) anchor?.focus({preventScroll:true});
-    menu.inert = true;
-    const morph = morphFor(menu);
-    if (morph) morph.close(() => { if (openMenu !== menu) menu.hidden = true; });
-    else present(menu,false,{enter:MENU_IN,exit:MENU_OUT});
-  }
-  function menuButton(btn: HTMLElement, menu: Menu, align: MenuInfo["align"]) {
-    let spent = false;
-    const toggle = (keyboard: boolean) => openMenu === menu ? hideMenu(menu) : showMenu(menu,btn,align,{keyboard});
-    listen(btn,"pointerdown",e => { if (e.button > 0 || btn.closest("[inert]")) return; spent = true; e.preventDefault(); toggle(false); });
-    listen(btn,"click",e => { e.stopPropagation(); if (e.detail !== 0 && spent) { spent = false; return; } spent = false; toggle(e.detail === 0); });
-  }
-  menuButton($("#more"),$("#more-menu"),"right");
-  menuButton(account,$("#account-menu"),"left");
-  listen(document,"pointerdown",e => {
-    if (!openMenu) return;
-    const anchor = menuInfo.get(openMenu)?.anchor;
-    if (!anchor || openMenu.contains(e.target as Node) || anchor.contains(e.target as Node)) return;
-    hideMenu(openMenu);
-    if (!closest(e.target,focusable)) later(() => { if (document.activeElement === document.body || !document.activeElement?.closest(focusable)) anchor.focus({preventScroll:true}); });
-  });
-  for (const m of app.querySelectorAll<HTMLElement>(".menu")) {
-    listen(m,"keydown",e => {
-      if (e.key === "Tab") { e.preventDefault(); hideMenu(m); return; }
-      if (!["ArrowDown","ArrowUp","Home","End"].includes(e.key)) return;
-      e.preventDefault();
-      const items = [...m.querySelectorAll("button")], i = items.indexOf(document.activeElement as Button), last = items.length-1;
-      const up = e.key === "ArrowUp" || e.key === "End";
-      const next = e.key === "Home" ? 0 : e.key === "End" ? last : i < 0 ? (up ? last : 0) : (i + (up ? -1 : 1) + items.length) % items.length;
-      items[next]?.focus();
-    });
-    listen(m,"focusout",e => { if (openMenu === m && e.relatedTarget && !m.contains(e.relatedTarget as Node)) hideMenu(m,{refocus:false}); });
-    listen(m,"pointerdown",() => { const info = menuInfo.get(m); if (info) info.armed = true; });
-    listen(m,"click",e => {
-      const b = closest<Button>(e.target,"button"); if (!b) return;
-      if (e.detail !== 0 && !menuInfo.get(m)?.armed) return;
-      hideMenu(m);
-      if (b.dataset.act === "rename") { renameCurrent(); return; }
-      if (b.dataset.act === "delete") { deleteCurrent(); return; }
-      if (b.dataset.act === "settings") { window.location.hash = "#/settings"; return; }
-      if (b.dataset.act === "sign-in") { window.location.hash = "#/settings/account"; return; }
-      if (blank() && (b.dataset.act === "drill" || b.dataset.act === "judge")) { toast(writeFirst); return; }
-      if (b.dataset.act && sheetKinds.includes(b.dataset.act)) view.openSheet(b.dataset.act as SheetKind);
-    });
-  }
+  menus.button($("#more"),$("#more-menu"),"right");
+  menus.button(account,$("#account-menu"),"left");
+  cleanup.push(frame.on("reconcile",menus.sync));
   function deleteCurrent() {
     if (view.tabs.length < 2) { toast("A speech needs at least one tab. Delete the whole speech from Home."); return; }
     if (run) stopRehearsal();
@@ -529,51 +442,7 @@ export function installWorkspace(view: WorkspaceView) {
     rename(tab);
   }
   const toastEl = $("#toast");
-  let toastTimer: ReturnType<typeof setTimeout> | undefined;
-  // leaving: its action was pressed or it was dismissed, so a pointer still over it no longer holds it.
-  let toastHeld = false, toastLeft = 0, toastLeaving = false;
-  const hideToast = (ms: number) => {
-    clearTimeout(toastTimer);
-    toastTimer = later(() => present(toastEl,false,{enter:TOAST_IN,exit:TOAST_OUT,exitTiming:{duration:200,easing:EXIT.easing}}),ms);
-  };
-  /** stay: a question the take waits on, shown until it is answered or the take ends. */
-  let current: { text: string; action: ToastActions | undefined; endsAt: number; stay: boolean } | undefined;
-  function toast(text: string, action?: ToastActions, {stay = false} = {}) {
-    // A notice whose Undo (or question) still has time moves up instead of being replaced.
-    const now = performance.now();
-    if (current?.action && !toastEl.hidden && (current.stay || toastHeld || current.endsAt - now > 600))
-      view.keepEarlierToast(current.text, current.action, current.stay ? undefined : Math.max(3000, current.endsAt - now));
-    view.toast(text, action);
-    present(toastEl,true,{enter:TOAST_IN,exit:TOAST_OUT,timing:TOAST});
-    toastLeft = noticeMs(!!action);
-    toastLeaving = false;
-    current = { text, action, endsAt: now + toastLeft, stay };
-    if (toastHeld || stay) clearTimeout(toastTimer); else hideToast(toastLeft);
-  }
-  /** The take a question was waiting on has ended: put the question away. */
-  function dropQuestion() {
-    view.clearEarlierToast();
-    if (current?.stay && !toastEl.hidden) { current = undefined; hideToast(0); }
-  }
-  // A toast stays while the pointer or focus is on it (its Undo can't run out under a hand), then gets its full time again.
-  const holdToast = (held: boolean) => {
-    if (held === toastHeld || (held && toastLeaving)) return;
-    toastHeld = held;
-    if (held) clearTimeout(toastTimer); else hideToast(toastLeft);
-  };
-  listen(toastEl,"pointerenter",() => holdToast(true));
-  listen(toastEl,"pointerleave",() => holdToast(toastEl.contains(document.activeElement)));
-  listen(toastEl,"focusin",() => holdToast(true));
-  listen(toastEl,"focusout",e => holdToast(e.relatedTarget instanceof Node && toastEl.contains(e.relatedTarget) || toastEl.matches(":hover")));
-  // Its action button goes away when pressed, which doesn't reliably blur it: the toast leaves soon after, and focus
-  // that had nowhere left to be goes back to the speech.
-  listen(toastEl,"click",e => {
-    const dismissed = !!closest(e.target,".toast-dismiss");
-    if (dismissed || closest(e.target,".toast-action")) {
-      toastHeld = false; toastLeaving = true; current = undefined; toastLeft = dismissed ? 0 : 300; hideToast(toastLeft);
-      later(refocus, toastLeft + 50);
-    }
-  });
+  const { toast, dropQuestion } = installToast({ element: toastEl, view, present, later, listen, refocus: () => refocus() });
   /** Focus with nowhere to be (its button removed) goes to the open tab in the sidebar, or else the script. */
   function refocus() {
     const f = document.activeElement;
@@ -663,7 +532,7 @@ export function installWorkspace(view: WorkspaceView) {
     const document = view.tabs.find(t => t.id === view.current)?.document;
     if (run || inBlackout) return;
     if (blank() || !document) { toast(writeFirst); return; }
-    before = [open.side(),open.ai()]; hideMenu(openMenu);
+    before = [open.side(),open.ai()]; menus.hideOpen();
     view.changeMode("rehearse");
     setLayout(0,0);
     const token = view.createRehearsal(view.current);
@@ -825,7 +694,7 @@ export function installWorkspace(view: WorkspaceView) {
     const documentModel = view.tabs.find(t => t.id === view.current)?.document;
     if (inBlackout || run) return;
     if (blank() || !documentModel) { toast(writeFirst); return; }
-    inBlackout = true; hideMenu(openMenu);
+    inBlackout = true; menus.hideOpen();
     blackoutFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     recede.set(1,{instant:reduced});
     view.createBlackout(view.current).then(session => {
@@ -851,7 +720,7 @@ export function installWorkspace(view: WorkspaceView) {
     if (inBlackout) return;
     const target = e.target instanceof HTMLElement ? e.target : null;
     if (e.key === "Escape") {
-      if (openMenu) { hideMenu(openMenu); return; }
+      if (menus.isOpen()) { menus.hideOpen(); return; }
       if (run) { stopRehearsal(); return; }
       if (open.side() && sidebar.contains(target)) { setLayout(0,open.ai(),{focus:true}); return; }
       if (open.ai() && coach.contains(target)) { setLayout(open.side(),0,{focus:true}); return; }
@@ -895,7 +764,7 @@ export function installWorkspace(view: WorkspaceView) {
   cleanup.push(installDemoHooks({
     layout: name => setLayout(...(layouts[name] || layouts.main)),
     rehearse: startRehearsal, blackout, logo:setLogo,
-    menu: () => showMenu($("#more-menu"),$("#more"),"right"),
+    menu: () => menus.show($("#more-menu"),$("#more"),"right"),
     send: (text = "How do I stop rushing the ending?") => { input.value = text; composer.requestSubmit(); },
     press: selector => { const s = $(selector); s.dataset.down = ""; lensTo(s,"press"); later(() => { delete s.dataset.down; lensTo(s,"off"); },220); },
     toast: text => toast(text),
