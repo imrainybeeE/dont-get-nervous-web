@@ -135,7 +135,7 @@ describe("RehearsalSession", () => {
     expect(result.take.events).toEqual([{ kind: "reachedEnd", at: 5 }]);
   });
 
-  test.each([0, 1, 2])("missing recording stretch %i never advertises a shifted recording", async (missing) => {
+  test.each([0, 1, 2])("missing recording stretch %i keeps only the stretches before it, so nothing plays shifted", async (missing) => {
     class PartialSpeech extends FakeSpeech {
       override async start(request: RecognitionRequest) {
         return super.start(this.requests.length === missing ? { ...request, recording: undefined } : request);
@@ -157,8 +157,8 @@ describe("RehearsalSession", () => {
     const result = await session.finish();
     expect(result.take.duration).toBe(6);
     expect(result.take.tokenTimes.slice(0, 3)).toEqual([0.5, 2.5, 4.5]);
-    expect(result.take.audioFileName).toBeUndefined();
-    expect(result.recordingSegments).toEqual([]);
+    expect(result.take.audioFileName).toBe(missing === 0 ? undefined : "take.m4a");
+    expect(result.recordingSegments).toHaveLength(missing);
   });
 
   test("timed runs track pace against the target", async () => {

@@ -255,7 +255,7 @@
 :is(.toast-earlier-stack .toast, .toast-earlier-stack ~ .toast) { text-align: start; }
 :is(.toast-earlier-stack .toast, .toast-earlier-stack ~ .toast) > button:first-of-type { margin-inline-start: auto; }
 
-/* Account menu: who is signed in, Settings, and the colour scheme (plan 4.9). */
+/* Account menu: who is signed in, Settings, and the colour scheme. */
 #account-menu .menu-note { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); color: var(--ink-2); overflow-wrap: anywhere; }
 #account-menu .menu-note b { display: block; color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-medium); }
 

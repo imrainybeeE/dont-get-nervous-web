@@ -10,8 +10,10 @@ import { AudioStore } from "../../src/Storage/index.ts";
 import { newUUID } from "../../src/Support/UUID.ts";
 import { FakeBrowser } from "../SpeechIO/FakeBrowser.ts";
 
-// Playwright's Chromium reports AAC as recordable, but its encoder fails to start; Chrome and Safari encode it.
-const encodesAAC = !navigator.userAgent.includes("Chrome");
+// Chrome and Safari on macOS encode AAC. Playwright's Chromium reports AAC as recordable, but its encoder fails to
+// start; Linux builds of both engines don't offer AAC at all.
+const offersAAC = TakeRecorder.mimeTypes.some(type => MediaRecorder.isTypeSupported(type));
+const encodesAAC = offersAAC && !navigator.userAgent.includes("Chrome");
 
 const tones: AudioContext[] = [];
 
@@ -94,7 +96,7 @@ describe("the microphone pipeline in this engine", () => {
       expect(seconds).toBeLessThan(2.5);
     } else {
       expect(recordings).toEqual([]);
-      expect(source.recordingError?.message).toMatch(/^Recording (failed|unavailable)/);
+      expect(source.recordingError?.message).toMatch(offersAAC ? /^Recording (failed|unavailable)/ : /^This browser cannot record audio/);
     }
   });
 

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { googleClientID } from "../data/account.ts";
 
 export const sections = [
   { id: "appearance", label: "Appearance" },
@@ -6,7 +7,7 @@ export const sections = [
   { id: "ai", label: "AI" },
   { id: "new-scripts", label: "New speeches" },
   { id: "recordings", label: "Recordings" },
-  { id: "account", label: "Account and sync" },
+  { id: "account", label: googleClientID ? "Account and sync" : "Your data" },
 ] as const;
 export type SectionID = typeof sections[number]["id"];
 

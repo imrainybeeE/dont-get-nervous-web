@@ -181,7 +181,7 @@ export class LiveSpeechSource extends Observable implements SpeechSource {
       } else if (recorded?.ok === true && run.recording && !this.#recordingError) {
         try {
           if (Array.isArray(recorded.value) && isCheckpointTarget(run.recording)) {
-            await run.recording.writeSegments(recorded.value);
+            await run.recording.writeSegments(recorded.value, checkpoint?.complete ?? true);
           } else if (recorded.value instanceof Blob) {
             await run.recording.write(recorded.value);
           }

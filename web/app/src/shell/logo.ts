@@ -1,4 +1,4 @@
-// The logo: "dgn!" opens to "don't get nervous!" on hover or keyboard focus (a width spring, plan 5), and pressing
+// The logo: "dgn!" opens to "don't get nervous!" on hover or keyboard focus (a width spring), and pressing
 // the open logo goes Home. The host carries --logo, 0 closed to 1 open, for the letters (workspace.css) and anything
 // that moves with them, such as the workspace's account circle.
 import { frame } from "../motion/frame.ts";
@@ -13,8 +13,12 @@ export interface LogoOptions {
 }
 export interface Logo { set(open: boolean): void; dispose(): void }
 
+// Home and the workspace each have a logo, and a route change shows both for a moment. Springs are shared by name, so
+// each logo needs its own: a shared one is retired by the screen that leaves, freezing the logo on the one that stays.
+let installs = 0;
+
 export function installLogo({ logo, host, reduced, onChange }: LogoOptions): Logo {
-  const spring = frame.spring("logo", { ...MOTION.logo, value: 0 });
+  const spring = frame.spring(`logo-${++installs}`, { ...MOTION.logo, value: 0 });
   const off: (() => void)[] = [frame.on("write", () => host.style.setProperty("--logo", Math.max(0, spring.value).toFixed(4)))];
   const listen = <K extends keyof HTMLElementEventMap>(target: EventTarget, type: K | string, handler: (event: HTMLElementEventMap[K]) => void, capture = false) => {
     target.addEventListener(type, handler as EventListener, capture);

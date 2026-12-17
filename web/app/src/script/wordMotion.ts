@@ -194,7 +194,7 @@ export function createWordMotion(col: HTMLElement) {
       return;
     }
     if (tag) {
-      // A wrong word shakes, ±4 px over three cycles in 260 ms (ui-plan 5), easing out.
+      // A wrong word shakes, ±4 px over three cycles in 260 ms, easing out.
       animate(word, word, [0, -4, 4, -3.5, 3, -2, 1, 0].map(x => ({ transform: `translateX(${x}px)` })),
         { duration: 260, easing: "ease-out" });
       animate(word, tag, [{ opacity: 0, transform: "translateY(0.4em)" }, { opacity: 1, transform: "none" }],

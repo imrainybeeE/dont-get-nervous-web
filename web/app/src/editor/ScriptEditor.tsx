@@ -8,7 +8,7 @@ import { ScriptLanguage, type ScriptDocument } from "../../../src/ScriptModel/in
 import { useDocumentActions } from "../data/documents.ts";
 import { scriptBlocks } from "../script/ScriptView.tsx";
 import { forgetTyping, keepTyping } from "../data/pendingTyping.ts";
-import { lineAt, lineKinds, offsetOf } from "./lines.ts";
+import { lineAt, lineKinds } from "./lines.ts";
 import "./editor.css";
 
 export interface ScriptEditorHandle {
@@ -68,24 +68,6 @@ function plainLines(field: HTMLElement): string[] | undefined {
     lines.push(text);
   }
   return lines.length ? lines : undefined;
-}
-/** Text length from the start of a line element to a point inside it. */
-function columnOf(line: Element, node: Node, offset: number): number {
-  if (node === line) return [...line.childNodes].slice(0, offset).reduce((sum, child) => sum + (child instanceof Text ? child.data.length : 0), 0);
-  let column = 0;
-  for (const child of line.childNodes) {
-    if (child === node || child.contains(node)) return column + (node instanceof Text ? offset : 0);
-    if (child instanceof Text) column += child.data.length;
-  }
-  return column;
-}
-function caretIn(field: HTMLElement, lines: readonly string[]): number | undefined {
-  const selection = getSelection();
-  if (!selection?.rangeCount || !field.contains(selection.focusNode)) return undefined;
-  const node = selection.focusNode!, offset = selection.focusOffset;
-  if (node === field) return offsetOf(lines, Math.min(offset, lines.length - 1), offset >= lines.length ? lines.at(-1)?.length ?? 0 : 0);
-  const line = [...field.children].findIndex(child => child === node || child.contains(node));
-  return line < 0 ? undefined : offsetOf(lines, line, columnOf(field.children[line]!, node, offset));
 }
 /** Puts the caret at `offset` and returns the line it is on. */
 function placeCaret(field: HTMLElement, lines: readonly string[], offset: number): Element | undefined {

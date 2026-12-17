@@ -19,6 +19,10 @@ test("the workspace coach knows the controls that exist and names no others", ()
   expect(CoachPrompt.system).toContain('"Drill this" button');
 });
 
+test("the coach's drill and edit reasons speak to the student", () => {
+  expect(CoachPrompt.system).toContain('every reason you give a tool, so speak to them as "you"');
+});
+
 test("the judge speaks to the student and credits only what they said", () => {
   expect(JudgePrompt.system).toContain('Speak to the student as "you"');
   expect(JudgePrompt.system).toContain("Credit only what the spoken answer contains");

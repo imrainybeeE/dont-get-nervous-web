@@ -119,7 +119,11 @@ describe("LiveSpeechSource events", () => {
       "ended@4",
     ]);
     const finals = events.filter((e) => e.kind === "final");
-    expect(finals[0]?.words[0]).toEqual({ text: "Good", confidence: 0.9 });
+    // Untimed words take the time they first appeared, and "judges", which no interim result showed, comes after.
+    expect(finals[0]?.words).toEqual([
+      { text: "Good", confidence: 0.9, start: 1, end: 1 }, { text: "morning", confidence: 0.9, start: 1, end: 1.5 },
+      { text: "judges", confidence: 0.9, start: 1.5, end: 2 },
+    ]);
     expect(finals[1]?.words[0]?.confidence).toBeUndefined();
     expect(events.filter((e) => e.kind === "volatile").every((e) => e.words.every((w) => w.confidence === undefined))).toBe(true);
   });
@@ -154,6 +158,25 @@ describe("LiveSpeechSource events", () => {
     await source.stop();
     await done;
     expect(transcript(events)).toEqual(["final[hello]@1.25", "ended@3"]);
+  });
+
+  test("without result times, a final's words take the times they first appeared in interim results", async () => {
+    const { browser, source, events, done } = await startLive();
+    const r = browser.recognition;
+    browser.now = 1;
+    r.results([{ transcript: "good" }]);
+    browser.now = 2.5;
+    r.results([{ transcript: "good morning" }]);
+    browser.now = 4;
+    r.results([{ transcript: "good morning judges" }]);
+    browser.now = 6;
+    r.results([{ transcript: "good morning judges", isFinal: true }]);
+    await source.stop();
+    await done;
+    const final = events.find((event) => event.kind === "final");
+    expect(final).toEqual({ kind: "final", at: 6, words: [
+      { text: "good", start: 1, end: 2.5 }, { text: "morning", start: 2.5, end: 4 }, { text: "judges", start: 4, end: 6 },
+    ] });
   });
 
   test("a session that ends by itself is restarted and the take timeline continues", async () => {

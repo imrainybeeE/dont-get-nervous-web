@@ -42,14 +42,14 @@ export const CoachTools = {
       description: "Propose a small local edit only; never apply it or replace the speech. The student accepts or rejects it.",
       inputSchema: schema({
         original: textField("Exact unique script words, without S numbers."), replacement: textField("Small replacement preserving the student's meaning."),
-        reason: textField("Why this local change helps recall or delivery."),
+        reason: textField("Why this local change helps recall or delivery, written to the student as you."),
       }, ["original", "replacement", "reason"]),
     }, {
       name: "suggest_drill",
       description: "Offer one focused drill per turn, grounded in this script or rehearsal evidence.",
       inputSchema: schema({
         start_sentence: integerField("First sentence number (S number)."), end_sentence: integerField("Last sentence number (S number)."),
-        reason: textField("Specific evidence and what to practise, in one short sentence."),
+        reason: textField("The evidence and what to practise, in one short sentence written to the student as you."),
       }, ["start_sentence", "end_sentence", "reason"]),
     },
   ] satisfies ToolSpec[],

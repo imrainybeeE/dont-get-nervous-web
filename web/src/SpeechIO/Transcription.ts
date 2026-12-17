@@ -50,6 +50,8 @@ export class Transcription {
   #finals = 0;
   /** Texts of the provisional suffix consumers currently hold. */
   #volatile: string[] = [];
+  /** When each word of the current session's interim results first appeared, by result index. */
+  #interims = new Map<number, number[]>();
   #usePhrases = true;
   #quickEnds = 0;
   #stopping: (() => void) | undefined;
@@ -154,6 +156,7 @@ export class Transcription {
     this.#sessionHeard = false;
     this.#voicedSamples = 0;
     this.#finals = 0;
+    this.#interims.clear();
     if (this.#options.continuousFile) {
       this.#readyTimer = setTimeout(() => this.#fileInterrupted(), 3000);
     } else {
@@ -190,16 +193,37 @@ export class Transcription {
           result.speechEndTime !== undefined && Number.isFinite(result.speechEndTime) && result.speechEndTime >= 0) {
         final.words[0].end = final.at;
       }
+      const heard = this.#interims.get(this.#finals) ?? [];
+      this.#interims.delete(this.#finals);
+      // Browsers time a result at most, not each word. Untimed words would all share the result's end, so
+      // a report would play each phrase from its end and find no pauses. Instead each word takes the time it first
+      // appeared in the interim results, which lags the voice by the recogniser's delay, as live words' times do.
+      if (final.kind === "final" && heard.length > 0 && final.words.every((word) => word.start === undefined && word.end === undefined)) {
+        const { words, at } = final;
+        const known = Math.min(heard.length, words.length);
+        const after = heard[known - 1]!;
+        // Words only the final has came after the interim ones.
+        words.forEach((word, index) => {
+          word.start = Math.min(at, index < known ? heard[index]! : after + (at - after) * (index - known + 1) / (words.length - known + 1));
+        });
+        words.forEach((word, index) => { word.end = words[index + 1]?.start ?? at; });
+      }
       emit(final);
       this.#finals += 1;
     }
     let text = "";
     let last: SpeechRecognitionResultLike | undefined;
+    const now = this.#stopAt ?? this.#options.clock();
     for (let index = this.#finals; index < results.length; index += 1) {
       const result = results[index];
       if (!result) continue;
-      text += result[0]?.transcript ?? "";
+      const transcript = result[0]?.transcript ?? "";
+      text += transcript;
       last = result;
+      const count = TranscriptMapping.wordsKeepingPunctuation(transcript, request.language).length;
+      const heard = (this.#interims.get(index) ?? []).slice(0, count);
+      while (heard.length < count) heard.push(now);
+      this.#interims.set(index, heard);
     }
     const live = TranscriptMapping.event({ text, end: this.#time(last), isFinal: false }, request.language);
     if (live.kind !== "volatile") return;

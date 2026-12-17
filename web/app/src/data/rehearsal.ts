@@ -1,4 +1,4 @@
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { LiveToken, type RehearsalSession, type RehearsalPhase, type RehearsalResult,
   type PaceStatus, type DrillProgress, type SpeechConsent, type LiveCaptureStatus } from "../../../src/Rehearsal/index.ts";
 import type { HintRecord } from "../../../src/Memorise/index.ts";
@@ -235,27 +235,6 @@ export class RehearsalController {
     this.#result = undefined;
     this.#discarded = true;
   });
-}
-
-/** Fixed inputs for one take. Key the workspace's controller owner by take
- * identity when starting a new take. Mounting/remounting views never starts it. */
-export function useRehearsal(scriptOrID: Script | string, mode?: TakeMode, options?: RehearsalOptions): RehearsalController {
-  const backend = useBackend();
-  const [controller] = useState(() => new RehearsalController(backend, scriptOrID, mode, options));
-  return controller;
-}
-
-/** Select a primitive or an existing snapshot field, not a newly allocated
- * object. Keep timer/meter consumers separate from the script's word views. */
-export function useRehearsalState<T>(controller: RehearsalController, select: (state: RehearsalState) => T): T {
-  const snapshot = () => select(controller.getSnapshot());
-  return useSyncExternalStore(controller.subscribe, snapshot, snapshot);
-}
-
-export function useRehearsalToken(controller: RehearsalController, index: number): LiveToken | undefined {
-  const subscribe = useCallback((listener: Listener) => controller.subscribeToken(index, listener), [controller, index]);
-  const snapshot = useCallback(() => controller.getToken(index), [controller, index]);
-  return useSyncExternalStore(subscribe, snapshot, snapshot);
 }
 
 export interface RecoveryState {

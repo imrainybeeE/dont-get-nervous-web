@@ -669,10 +669,16 @@ export class RehearsalSession extends Observable {
       }
     }
     const outcomes = this.#takeOutcomes(snapshot, furthest, drillRange);
-    // Dropping a missing stretch would shift the remaining audio away from the take's token times.
-    const recordingSegments = !recovery && !this.#recordingTimelineUncertain && this.#recordingSegments.every((segment) => segment.audio.length > 0 && segment.audio.every(audio => audio.size > 0))
-      ? this.#recordingSegments.flatMap((segment) => segment.audio)
-      : [];
+    // The stretches' recordings play one after another. Past a stretch with no recording, or one that stopped early,
+    // the rest would play at the wrong times against the take's word times, so the audio stops there.
+    const recordingSegments: Blob[] = [];
+    if (!recovery && !this.#recordingTimelineUncertain) {
+      for (const segment of this.#recordingSegments) {
+        if (segment.audio.length === 0 || segment.audio.some(audio => audio.size === 0)) break;
+        recordingSegments.push(...segment.audio);
+        if (!segment.complete) break;
+      }
+    }
     const take = TakeDetail.make({
       id: this.#takeID,
       scriptID: this.#script.id,
@@ -905,6 +911,8 @@ function frozen<T>(value: T): T {
 /** The recording of one stretch between pauses. The speech source writes it when that stretch's stream stops. */
 class RecordingSegment implements RecordingTarget {
   audio: Blob[] = [];
+  /** False when recording stopped early, so the audio covers only the stretch's start. */
+  complete = true;
 
   async write(audio: Blob): Promise<void> {
     this.audio = [audio];
@@ -929,8 +937,9 @@ class JournaledRecordingSegment extends RecordingSegment {
     return this.#journal.finalizePart(this.#identity, part, audio);
   }
 
-  async writeSegments(audio: Blob[]): Promise<void> {
+  async writeSegments(audio: Blob[], complete: boolean): Promise<void> {
     this.audio = [...audio];
+    this.complete = complete;
   }
 }
 

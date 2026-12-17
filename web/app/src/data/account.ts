@@ -370,16 +370,4 @@ export function useAccount(config?: GoogleAuthConfig): AccountSnapshot {
   return useSyncExternalStore(data.subscribe, data.getSnapshot, data.getSnapshot);
 }
 
-export function useSyncStatus(): SyncStatus {
-  const data = useController();
-  const read = () => data.getSnapshot().sync;
-  return useSyncExternalStore(data.subscribe, read, read);
-}
-
-export function useSyncError(): AccountError | undefined {
-  const data = useController();
-  const read = () => data.getSnapshot().lastError;
-  return useSyncExternalStore(data.subscribe, read, read);
-}
-
 export function useAccountActions(): AccountData { return useController(); }

@@ -26,7 +26,8 @@ export interface RecoveredRecording {
 export interface CheckpointRecordingTarget {
   checkpoint(part: number, sequence: number, audio: Blob): Promise<void>;
   finalizePart(part: number, audio: Blob): Promise<void>;
-  writeSegments(audio: Blob[]): Promise<void>;
+  /** `complete` is false when recording stopped early, so the audio covers only the stretch's start. */
+  writeSegments(audio: Blob[], complete: boolean): Promise<void>;
 }
 
 interface Row extends RecordingIdentity {

@@ -1,8 +1,10 @@
 # don't get nervous!
 
-A rehearsal coach that helps students learn a speech by heart, in English, Malay and Chinese.
+A rehearsal coach that helps students learn a speech by heart, in English, Malay and Mandarin.
 
-Try it at https://dont-get-nervous.pages.dev in Chrome, Edge or Safari, on a laptop, an iPad or a phone.
+Try it at https://dont-get-nervous.pages.dev in Chrome, Edge or Safari, on a laptop, an iPad or a phone. No microphone to hand? https://dont-get-nervous.pages.dev/?demo opens a sample speech and replays a recorded take when you press Rehearse, so you can watch the tracking, Blackout and the report without speaking.
+
+![A take in progress: each word lights up as it is said, and a misheard word shows what the app heard instead.](web/app/public/og.png)
 
 Reading a script over and over doesn't tell you which words you actually know. This app listens while you rehearse, follows you word by word, and fades out the words you've learned until you speak the whole speech from memory.
 
@@ -27,7 +29,7 @@ The app has no accounts, analytics or tracking. Scripts, recordings and rehearsa
 - Speech recognition uses the browser's Web Speech API, on the device where the browser supports it. A custom tracker matches what you said against the script. It handles skipped words, restarts, either/or words such as "morning/afternoon", and word splitting in Malay and Chinese.
 - The AI coach and judge use OpenRouter's free models, so the live demo needs no key. If you add your own keys, Claude and Gemini are the backups. When a free limit runs out, the app moves to the next provider.
 - Tesseract.js reads photos in English, Malay and Simplified Chinese, and pdf.js reads PDFs.
-- `web/src/` is the engine, and `web/app/` is the interface.
+- `web/src/` is the engine, and `web/app/` is the interface. [`web/README.md`](web/README.md) maps the modules and follows one take through them.
 - More than 1,600 tests run in Vitest, in Node and in real Chromium and WebKit browsers.
 
 ## Run it locally
@@ -43,4 +45,4 @@ The free AI needs an OpenRouter key in `web/app/.env.local`, written as `VITE_OP
 
 ## How it was made
 
-One student built it, with AI coding agents writing most of the code, mainly Claude Code. I decided what to build, designed the screens and interactions, tested it on my own devices and with friends and family, and reviewed and directed every change.
+One student built it, with AI coding agents (Claude and Codex) writing some of the code. I decided what to build, designed the screens and interactions, tested it on my own devices and with friends and family, and reviewed and directed every change. [`AGENTS.md`](AGENTS.md) is the brief those agents work from.

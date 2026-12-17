@@ -1,4 +1,4 @@
-// Home's account circle, as in the workspace (plan 4.9): the signed-in account's letter or a person, opening a menu
+// Home's account circle, as in the workspace: the signed-in account's letter or a person, opening a menu
 // with Sign in to sync (only where Drive sync is set up) and Settings, which holds the colour scheme.
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { accountInitial, googleClientID, useAccount } from "../data/account.ts";

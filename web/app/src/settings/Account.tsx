@@ -3,11 +3,10 @@ import { Button } from "../components/Button.tsx";
 import { Dialog } from "../components/Dialog.tsx";
 import { Toggle } from "../components/Toggle.tsx";
 import { useToast } from "../components/Toast.tsx";
-import { useAccount, useAccountActions, type AccountSnapshot, type AccountSwitchChoice } from "../data/account.ts";
+import { googleClientID, useAccount, useAccountActions, type AccountSnapshot, type AccountSwitchChoice } from "../data/account.ts";
 import { backupFileName, isSafari, persistenceRefusedText, persistenceText, restoreFailureText, restoredText, syncText } from "./accountText.ts";
 
-const clientID: string | undefined = import.meta.env.VITE_GOOGLE_CLIENT_ID || undefined;
-const config = clientID ? { clientID } : undefined;
+const config = googleClientID ? { clientID: googleClientID } : undefined;
 const errorText = (error: unknown) => error instanceof Error ? error.message : "Couldn't complete that.";
 
 function SwitchDialog({ state }: { state: NonNullable<AccountSnapshot["accountSwitch"]> }) {
@@ -26,12 +25,11 @@ function SwitchDialog({ state }: { state: NonNullable<AccountSnapshot["accountSw
   </Dialog>;
 }
 
-function Sync({ state }: { state: AccountSnapshot }) {
+function Sync({ state, config }: { state: AccountSnapshot; config: { clientID: string } }) {
   const data = useAccountActions();
   const toast = useToast();
   const run = (work: () => Promise<unknown>) => void work().catch(error => toast({ message: errorText(error) }));
-  useEffect(() => { if (config && !state.email) void data.prepare(config).catch(() => undefined); }, [data, state.email]);
-  if (!config) return <p className="settings-lede">Drive sync isn't set up in this copy of the app, so your speeches stay on this device.</p>;
+  useEffect(() => { if (!state.email) void data.prepare(config).catch(() => undefined); }, [data, state.email]);
   const reconnect = state.lastError && (state.lastError.reason === "notSignedIn" || state.lastError.reason === "unauthorized");
   if (!state.email) return <>
     <p className="settings-lede">Sign in to keep your speeches and takes in step on all your devices. The app can only see its own hidden folder in your Drive.</p>
@@ -79,14 +77,14 @@ export function Account() {
   });
   const persistence = persistenceText(state.persistence, { safari: isSafari(navigator.userAgent), sync: !!config });
   return <>
-    <section aria-labelledby="settings-sync-heading" data-setting="google-drive-sync">
+    {config && <section aria-labelledby="settings-sync-heading" data-setting="google-drive-sync">
       <h2 id="settings-sync-heading">Google Drive sync</h2>
-      <Sync state={state}/>
-      {config && <div className="settings-effect settings-gap" data-setting="upload-recordings">
+      <Sync state={state} config={config}/>
+      <div className="settings-effect settings-gap" data-setting="upload-recordings">
         <Toggle label="Upload recordings" checked={!!state.uploadRecordings} onChange={on => run(() => data.setUploadRecordings(on))}/>
         <p>Your takes' audio goes to your Drive, so your other devices can play it back.</p>
-      </div>}
-    </section>
+      </div>
+    </section>}
     <section aria-labelledby="settings-device-heading" data-setting="this-device">
       <h2 id="settings-device-heading">This device</h2>
       {persistence && <p className="settings-lede">{persistence}</p>}

@@ -1,6 +1,6 @@
 import type { TakeReport } from "../../../src/RehearsalAnalysis/index.ts";
 
-/** How the buddy answers a finished take (ui-plan 2.6 and 4.6): a happy squish for a clean run, jitters when the
+/** How the buddy answers a finished take: a happy squish for a clean run, jitters when the
  * student stumbled, and a gentle wobble for everything in between. */
 export type TakeReaction = "clean" | "stumble" | "wobble";
 

@@ -2,7 +2,6 @@ import { afterEach, expect, test, vi } from "vitest";
 import { ScriptDocument } from "../../src/ScriptModel/index.ts";
 import { ScriptTrackers, type RecognitionRequest, type TranscriptEvent } from "../../src/ScriptTracking/index.ts";
 import { ContextualStrings, FileSpeechSource, LiveSpeechSource, SpeechModels, TakeAudio, TakePlayer } from "../../src/SpeechIO/index.ts";
-import { TranscriptMapping } from "../../src/SpeechIO/TranscriptMapping.ts";
 import { browserSpeechPlatform } from "../../src/SpeechIO/SpeechPlatform.ts";
 import { FakeAudioContext, FakeBrowser, FakeStream } from "./FakeBrowser.ts";
 

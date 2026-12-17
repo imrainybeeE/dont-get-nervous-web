@@ -28,5 +28,3 @@ export function indices(r: Range): number[] {
   for (let i = r.lowerBound; i < r.upperBound; i++) result.push(i);
   return result;
 }
-/** A string key for Maps and Sets. */
-export const rangeKey = (r: Range): string => `${r.lowerBound}:${r.upperBound}`;

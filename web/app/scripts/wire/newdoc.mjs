@@ -26,12 +26,12 @@ await withApp(async base => {
   await openSheet();
   await page.getByRole("button", { name: "Write or paste" }).click();
   await page.waitForTimeout(400);
-  ok("an empty page offers Skip", await page.getByRole("button", { name: "Skip" }).count() === 1);
+  ok("an empty page offers Start blank", await page.getByRole("button", { name: "Start blank" }).count() === 1);
   await page.getByLabel("Your script").fill(malay);
   await page.waitForTimeout(300);
   const meta = await page.locator(".newdoc-meta").innerText();
   ok("as the student types, the page counts the words and names the language", /^14 words · Malay$/.test(meta.trim()), meta);
-  ok("Skip goes once there's something written", await page.getByRole("button", { name: "Skip" }).count() === 0);
+  ok("Start blank goes once there's something written", await page.getByRole("button", { name: "Start blank" }).count() === 0);
 
   await page.getByRole("button", { name: "Continue" }).click();
   await page.waitForSelector(".newdoc-language", { timeout: 5000 });
@@ -52,7 +52,7 @@ await withApp(async base => {
 
   await openSheet();
   await page.getByRole("button", { name: "Write or paste" }).click(); await page.waitForTimeout(400);
-  await page.getByRole("button", { name: "Skip" }).click();
+  await page.getByRole("button", { name: "Start blank" }).click();
   const skipped = await page.waitForFunction(() => /^#\/doc\//.test(location.hash), null, { timeout: 10000 }).then(() => true, () => false);
   await page.waitForTimeout(1200);
   ok("Skip opens a speech straight away", skipped);

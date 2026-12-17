@@ -17,7 +17,7 @@ import { messageForError } from "../data/messages.ts";
 import { playSound, unlockSounds, watchTakeSounds } from "../sound/sounds.ts";
 import { appearanceData } from "../data/appearance.ts";
 import { reactionForTake, type TakeReaction } from "../mascot/reactions.ts";
-import type { Tab, Message } from "./fixtures.ts";
+import type { Tab, Message } from "./types.ts";
 import { noticeName } from "../data/shortTitle.ts";
 import { durationMs } from "../motion/duration.ts";
 
@@ -81,8 +81,8 @@ export interface WorkspaceView {
   createRehearsal(tabID: string): RehearsalRun | undefined;
   /** A Blackout session on the open tab, not yet started. */
   createBlackout(tabID: string): Promise<RehearsalSession>;
-  /** Slides the saved take's report up over the script; demo picks the take's library (default: the current mode). */
-  /** reaction: the take just ended, and the report's buddy reacts to it. */
+  /** Slides the saved take's report up over the script; demo picks the take's library (default: the current mode), and
+   *  reaction, set when the take just ended, makes the report's buddy react to it. */
   showReport(takeID: string, demo?: boolean, reaction?: TakeReaction): void;
   openSheet(kind: SheetKind): void;
 }
@@ -104,7 +104,7 @@ export function initialLayout(): LayoutTarget {
   const [s, a] = requested && layouts[requested] ? layouts[requested] : phone ? layouts.sheet : remembered;
   return {side: !!s, coach: !!a, covered: phone && !!(s || a)};
 }
-const POP = sampleSpring(MOTION.pop), LENS = sampleSpring(MOTION.lens), MENU = sampleSpring(MOTION.menu), TOAST = sampleSpring(MOTION.toast);
+const POP = sampleSpring(MOTION.pop), MENU = sampleSpring(MOTION.menu), TOAST = sampleSpring(MOTION.toast);
 const MENU_IN = [{ opacity: 0, transform: "translateY(-6px) scale(0.86)" }, { opacity: 1, offset: .3 }, { opacity: 1, transform: "none" }];
 const MENU_OUT = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.92)" }];
 const TOAST_IN = [{ opacity: 0, transform: "translateY(24px) scale(0.96)" }, { opacity: 1, offset: .35 }, { opacity: 1, transform: "none" }];

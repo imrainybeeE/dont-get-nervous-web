@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Backend, type BackendOptions } from "./Backend.ts";
 
 const Context = createContext<Backend | undefined>(undefined);
@@ -51,10 +51,3 @@ export function useBackend(): Backend {
   return backend;
 }
 
-/** An editor route renders the current owner and recovery state rather than trusting its original document ID. */
-export function useTabEditor() {
-  const editor = useBackend().tabEditor;
-  const subscribe = useCallback((listener: () => void)=>editor.subscribe(listener),[editor]);
-  const state = useSyncExternalStore(subscribe,editor.getSnapshot,editor.getSnapshot);
-  return {editor,state};
-}

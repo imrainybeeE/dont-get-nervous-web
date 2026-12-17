@@ -5,7 +5,7 @@ import { useSlab } from "../slab/Slab.tsx";
 import { useLiquidGlass } from "../glass/useLiquidGlass.ts";
 import { ScriptView } from "../script/ScriptView.tsx";
 import { Blackout } from "../blackout/Blackout.tsx";
-import type { Tab } from "./fixtures.ts";
+import type { Tab } from "./types.ts";
 import { initialLayout, installWorkspace, type LayoutTarget, type WorkspaceMode, type OpenMenu, type WorkspaceView, type Rename, type ToastAction, type ToastActions, type SheetKind } from "./controller.ts";
 import { useDocumentActions, type DocumentView, type StoredScript } from "../data/documents.ts";
 import { workspaceMessages, workspaceTabs, type WorkspaceMessage } from "../data/workspaceTabs.ts";

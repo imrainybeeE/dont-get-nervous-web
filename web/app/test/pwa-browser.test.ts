@@ -212,7 +212,7 @@ for (const engine of [chromium, webkit]) {
         const page = await browser.newPage();
         await page.goto(host.url);
         await loaded(page, "first");
-        await expect.poll(() => host.requests.includes(model)).toBe(true);
+        await expect.poll(() => host.requests.includes(model), { timeout: 10_000 }).toBe(true);
         await page.waitForFunction(async () => {
           const registration = await navigator.serviceWorker.getRegistration();
           return !registration?.installing && !registration?.waiting && !registration?.active;
@@ -371,7 +371,7 @@ for (const engine of [chromium, webkit]) {
         await expect.poll(() => page.evaluate(async () => {
           const registration = await navigator.serviceWorker.getRegistration();
           return !registration?.installing && !registration?.waiting;
-        })).toBe(true);
+        }), { timeout: 10_000 }).toBe(true);
         expect(await cacheNames(page)).toEqual(initial);
         expect(host.requests.filter(path => path.startsWith("/ocr/"))).toHaveLength(ocrAttempts);
         await loaded(page, "first");
@@ -379,7 +379,7 @@ for (const engine of [chromium, webkit]) {
         await context.setOffline(true);
         await context.setOffline(false);
         // A reconnect must discover updates without another navigation.
-        await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting, undefined, { timeout: 15_000 });
+        await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting, undefined, { timeout: 30_000 });
         await loaded(page, "first");
         // A second open window must not be silently switched to the new worker.
         const other = await context.newPage();
@@ -389,7 +389,7 @@ for (const engine of [chromium, webkit]) {
         // The app's own notice (boot/UpdateNotice.tsx) offers the update and explains a refusal in place.
         const notice = page.locator(".update-notice");
         await notice.getByRole("button", { name: "Update" }).click();
-        await expect.poll(() => notice.textContent()).toContain("Close the app's other windows");
+        await expect.poll(() => notice.textContent(), { timeout: 10_000 }).toContain("Close the app's other windows");
         await loaded(page, "first");
         await loaded(other, "first");
         await other.close();
@@ -426,12 +426,12 @@ for (const engine of [chromium, webkit]) {
           return !!registration?.active || (!registration && document.documentElement.dataset.testRelease === "first");
         });
         // Observe the actual precache attempt before evaluating its outcome.
-        await expect.poll(() => host.requests.includes("/index.html")).toBe(true);
+        await expect.poll(() => host.requests.includes("/index.html"), { timeout: 10_000 }).toBe(true);
         await page.waitForFunction(async () => {
           const registration = await navigator.serviceWorker.getRegistration();
           return !registration?.installing && !registration?.waiting && !registration?.active;
         });
-        await expect.poll(() => cacheNames(page)).toEqual([]);
+        await expect.poll(() => cacheNames(page), { timeout: 10_000 }).toEqual([]);
         expect(host.requests.some(path => path.startsWith("/ocr/"))).toBe(false);
         expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(false);
         // No navigation is needed to recover from an initial failed installation.

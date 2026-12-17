@@ -74,7 +74,7 @@ export function NewDocument({ open, onClose, onSaved, onSample, addingSample }: 
     </>}</p>
     <div className="newdoc-actions">
       <Button type="submit" form="newdoc-write" variant="primary" disabled={!typed.trim()} busy={state.status === "importing"}>Continue</Button>
-      {!typed.trim() && <Button variant="quiet" onClick={() => void skip()}>Skip</Button>}
+      {!typed.trim() && <Button variant="quiet" onClick={() => void skip()}>Start blank</Button>}
     </div>
   </div> : reviewing ? <div className="newdoc-footer">
     {messageBlock}

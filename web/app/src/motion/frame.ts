@@ -185,8 +185,6 @@ export const frame = createFrame({
   slow: typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("slow")) : 1,
 });
 
-export function flushFrame() { frame.flush(); }
-
 if (typeof document !== "undefined" && typeof window !== "undefined" && typeof ResizeObserver !== "undefined") {
   const selector = "[data-surface], [data-part]";
   for (const event of ["transitionrun", "animationstart"]) document.addEventListener(event, frame.invalidate, true);

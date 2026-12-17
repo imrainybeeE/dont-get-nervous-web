@@ -1,4 +1,4 @@
-// Blackout keeps its buttons hidden until the pointer moves; then Pause and Exit both appear (plan 4.5), without
+// Blackout keeps its buttons hidden until the pointer moves; then Pause and Exit both appear, without
 // peeking at a word, and fade again a few seconds later. On touch, the first tap is what brings them back.
 // Usage: node app/scripts/wire/blackout-pointer.mjs [chromium|webkit]   (starts its own dev server)
 import { createRequire } from "node:module";

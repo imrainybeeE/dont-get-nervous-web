@@ -281,3 +281,46 @@ test("audio is checkpointed before stop, finalized in independent parts and reco
   await RehearsalSession.acknowledgeRecoveredTake(result.take.id, factory);
   expect(await RehearsalSession.recoverInterruptedTakes(factory)).toEqual([]);
 });
+
+function journaledSession(b: FakeBrowser) {
+  const script = Script.make({ title: "Test", body: "Hello there.", language: "en", localeIdentifier: "en-GB" });
+  const document = new ScriptDocument(script);
+  return new RehearsalSession({
+    script, document, mode: TakeMode.fullRun, mastery: MasterySnapshot.fresh(document),
+    fade: FadeSettings.default, hints: HintSettings.default, speech: new LiveSpeechSource({ platform: b.platform }),
+    contextualStrings: [], recordingFileName: "pending", recordingCheckpointFactory: new IDBFactory(),
+  });
+}
+
+test("an encoder that fails after a rotation keeps the take's audio up to that part", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
+  const b = new FakeBrowser();
+  const session = journaledSession(b);
+  await session.start();
+  await vi.advanceTimersByTimeAsync(10_000);
+  expect(b.recorders).toHaveLength(2);
+  b.recorders[1]!.fail("Encoder initialization failed");
+  await vi.advanceTimersByTimeAsync(20_000);
+  expect(b.recorders).toHaveLength(2);
+  const result = await session.finish();
+  expect(await Promise.all(result.recordingSegments.map(audio => audio.text()))).toEqual(["take audio"]);
+  expect(result.take.audioFileName).toBe("pending");
+});
+
+test("a stretch that stops recording early keeps the stretches before it and drops the ones after", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
+  const b = new FakeBrowser();
+  const session = journaledSession(b);
+  await session.start();
+  await session.pause();
+  await session.resume();
+  await vi.advanceTimersByTimeAsync(10_000);
+  expect(b.recorders).toHaveLength(3);
+  b.recorders[2]!.fail("Encoder initialization failed");
+  await session.pause();
+  await session.resume();
+  expect(b.recorders).toHaveLength(4);
+  const result = await session.finish();
+  expect(result.recordingSegments).toHaveLength(2);
+  expect(result.take.audioFileName).toBe("pending");
+});

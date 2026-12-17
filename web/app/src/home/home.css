@@ -158,7 +158,6 @@
   .home-card-slot:not([data-dragging]) .home-document, .home-new { transform: none !important; transition: none; }
   .home-document:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--slab), var(--ink) 4%); box-shadow: var(--shadow-home-card); }
 }
-.judge-face { width: 56px; height: 56px; }
 .home-links { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-5); margin-inline-start: calc(-1 * var(--space-3)); }
 .home-deleted { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-row); background: transparent; color: var(--ink-2); font: inherit; font-size: var(--text-xs); }
 .home-deleted-count { min-width: var(--space-5); padding: 0 var(--space-2); border-radius: var(--radius-row); background: var(--hover); color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -179,6 +178,6 @@
 .deleted-list .deleted-forever { color: var(--ink-2); }
 @media (max-width: 700px) { .deleted-content { padding: var(--space-2) var(--space-4) var(--space-6); } }
 
-/* The account circle opens into its menu over its own place, right-aligned (plan 4.9). */
+/* The account circle opens into its menu over its own place, right-aligned. */
 .home-account { position: relative; }
 .home-account-menu { right: 0; top: 0; }

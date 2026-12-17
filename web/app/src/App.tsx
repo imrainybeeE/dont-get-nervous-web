@@ -7,7 +7,7 @@ import { Button } from "./components/Button.tsx";
 import { useDocumentActions, useDocumentList, useDocumentRoute } from "./data/documents.ts";
 import { Home } from "./home/Home.tsx";
 import { settingsScreen, useLazyModule, workspaceScreen } from "./lazyModules.ts";
-import { initialTabs } from "./workspace/fixtures.ts";
+import { initialTabs } from "./workspace/demoSpeech.ts";
 import type { DocumentActions } from "./data/documents.ts";
 import { messageForError } from "./data/messages.ts";
 import { isSettingsHash } from "./settings/navigation.ts";

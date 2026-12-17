@@ -1,4 +1,4 @@
-import { useAccount } from "../data/account.ts";
+import { googleClientID, useAccount } from "../data/account.ts";
 import { useAppearance } from "../data/appearance.ts";
 import { useSettings } from "../data/settings.ts";
 import { builtInOpenRouterKey } from "../backend/builtInAI.ts";
@@ -28,7 +28,7 @@ function SettingsValue({ id }: { id: Exclude<SectionID, "appearance" | "account"
 }
 function AccountValue() {
   const { email } = useAccount();
-  return <>{email ?? "Not signed in"}</>;
+  return <>{email ?? (googleClientID ? "Not signed in" : "On this device")}</>;
 }
 
 /** How a section is set, in a few words, for the phone's list of sections. */

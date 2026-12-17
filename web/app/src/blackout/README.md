@@ -1,13 +1,14 @@
 # Blackout
 
 The approved Blackout (`app/prototypes/blackout-final/`) as a component the app mounts over the sheet. The room dims to
-black and the speech appears one confirmed word at a time on one sliding line (docs/ui-plan.md 2.4, 4.5).
+black and the speech appears one confirmed word at a time on one sliding line.
 
 ## Mounting it
 
 ```tsx
 const [take, setTake] = useState<RehearsalSession>();
-const enter = async () => setTake(await backend.createRehearsalSession(scriptID));
+// blackout: every word starts hidden, so peeks and hints work and the report counts words from memory.
+const enter = async () => setTake(await backend.createRehearsalSession(scriptID, TakeMode.fullRun, { blackout: true }));
 useBlackoutKey(() => void enter(), !take); // B, unless the student is typing
 
 {take && <Blackout
@@ -33,7 +34,7 @@ useBlackoutKey(() => void enter(), !take); // B, unless the student is typing
 
 ## What drives what
 
-Blackout subscribes to the session and diffs each change in `lineModel.ts` (tested in `lineModel.test.ts`):
+Blackout subscribes to the session and diffs each change in `lineModel.ts` (tested in `app/test/blackout-line-model.test.ts`):
 
 | Session change | On the line |
 |---|---|
@@ -69,14 +70,6 @@ through a real session with no microphone. Options: `?speed=3`, `?lang=ms|zh`, `
 
 ```sh
 cd web
-npx vitest run --config app/src/blackout/vitest.config.ts   # session changes to line events
+npx vitest run --project node app/test/blackout-line-model.test.ts   # session changes to line events
 node app/src/blackout/flows.mjs chromium                     # every interaction in a browser (temporary dev server)
 ```
-
-## Backend this needs
-
-`Backend.createRehearsalSession` takes the script's own fade settings, so every word the student hasn't faded yet
-starts `shown`: peeks and pause hints do nothing on it, and the report doesn't count it as said from memory, although
-Blackout shows no words. A Blackout take should treat every word as hidden
-(`FadeSettings.make({ cleanRoundsToInitial: 0, cleanRoundsToHidden: 0 })`, as the demo does), which needs an option
-on `createRehearsalSession`.

@@ -4,12 +4,10 @@ fixtures/private/
 dist-app/
 .vitest/
 app/prototypes/*
+!app/prototypes/README.md
 !app/prototypes/blackout-final/
 !app/prototypes/shared/
 !app/prototypes/look-v2/
-!app/prototypes/blob-v2/
-app/prototypes/blob-v2/evidence/
-app/prototypes/blob-v2/staging/
 app/prototypes/blackout-final/evidence/
 .certs/
 # Local environment, including the built-in AI key: never committed.

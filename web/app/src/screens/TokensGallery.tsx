@@ -46,7 +46,7 @@ function Workspace() {
     <aside className={styles.sidebar}>
       <div className={styles.heading}><OutlineIcon /> Outline</div>
       <div className="section-label">Documents</div>
-      <div className="row" aria-current="true">AI in Action pitch</div>
+      <div className="row" aria-current="true">Science fair pitch</div>
       <div className="row">Graduation speech</div>
       <hr className="divider" />
       <div className="section-label">Outline</div>
@@ -56,7 +56,7 @@ function Workspace() {
     </aside>
     <div className={styles.slab}>
       <article className={styles.script}>
-        <div className={styles.muted}>AI in Action · Opening</div>
+        <div className={styles.muted}>Science fair pitch · Opening</div>
         <p>Good morning, judges.</p>
         <p>Today I want to <span className={styles.live}>tell you</span> about a <span className={styles.wrong}>problem</span> every student has, but nobody talks about.</p>
         <p className={styles.cue}>(Take a breath.)</p>

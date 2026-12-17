@@ -559,7 +559,7 @@ describe("GoogleSync", () => {
     });
 
     test("a sign-in overtaken by another sign-in is discarded", async () => {
-      const { auth, identity, stub, storage } = makeAuth({ stub: new Stub([userinfo("second@example.com"), userinfo("first@example.com")]) });
+      const { auth, identity, storage } = makeAuth({ stub: new Stub([userinfo("second@example.com"), userinfo("first@example.com")]) });
       const first = caught(auth.signIn());
       await settle();
       identity.enqueue([tokenResponse("access-2")]);

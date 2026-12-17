@@ -14,6 +14,7 @@ import { FakeBrowser } from "../../test/SpeechIO/FakeBrowser.ts";
 import { chromium, webkit } from "playwright";
 import { createServer } from "vite";
 import { fileURLToPath } from "node:url";
+import { reactAliases } from "../reactAliases.ts";
 import { Tokens } from "../../src/GoogleSync/GoogleAuth.ts";
 
 const opened: Backend[] = [];
@@ -451,7 +452,8 @@ test("a blocked journal deletion holds the wipe and prevents opening a fresh fac
 test.each([{name: "Chromium", engine: chromium}, {name: "WebKit", engine: webkit}])("real $name tabs cannot restore private work after an interrupted, blocked wipe", async ({engine}) => {
   const server = await createServer({
     configFile: false, root: fileURLToPath(new URL("../..", import.meta.url)),
-    logLevel: "error", server: {host: "127.0.0.1", port: 0},
+    // The app's React-to-Preact aliases: the facade's modules import "react", which a clean install doesn't have.
+    logLevel: "error", server: {host: "127.0.0.1", port: 0}, resolve: {alias: reactAliases},
     plugins: [{name: "account-isolation-probe", configureServer(server) {
       server.middlewares.use((request, response, next) => {
         if (request.url !== "/isolation-probe") { next(); return; }

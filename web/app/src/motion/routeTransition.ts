@@ -45,8 +45,6 @@ export function markOpening(card: HTMLElement) {
   stale = setTimeout(clearOpening, 1000);
 }
 
-export const isOpening = () => !!opening;
-
 /** Runs `update` (which must change the DOM synchronously) inside a view transition of the given kind. `landing`
  * finds, after the update, the element the speech's page returns into when closing; a Home that hasn't drawn it yet
  * gets a moment to, while the old screen holds. */

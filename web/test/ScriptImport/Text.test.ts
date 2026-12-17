@@ -102,6 +102,13 @@ describe("Text", () => {
     expect(ScriptImporter.fromText("Terima kasih kerana sudi mendengar ucapan saya pada pagi yang indah ini.").language).toBe("ms");
   });
 
+  test("English words that start like Malay prefixes stay English", () => {
+    expect(LanguageDetector.detect("Members, mentors, medical students: remember this message. Meaningful methods matter.")).toBe("en");
+    expect(LanguageDetector.detect("Membership numbers mentioned in meetings measure belonging, berries and pelicans.")).toBe("en");
+    // Malay told only by its verb prefixes, with no word from the small vocabulary.
+    expect(LanguageDetector.detect("Pelajar membaca buku, menulis surat, menyanyikan lagu, mengambil gambar, berjalan pulang.")).toBe("ms");
+  });
+
   test("a title line leaves the speech even without a blank line", () => {
     const draft = ScriptImporter.fromText("Title: Tear the paper\nGood morning everyone, thank you for coming.");
     expect(draft.title).toBe("Tear the paper");

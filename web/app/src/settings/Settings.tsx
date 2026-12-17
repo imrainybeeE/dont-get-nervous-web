@@ -3,7 +3,8 @@ import { motionPreferences } from "../motion/preferences.ts";
 import { FADE } from "../motion/presence.ts";
 import { sampleSpring } from "../motion/spring.ts";
 import { ToastProvider } from "../components/Toast.tsx";
-import { BackIcon, ChatIcon, CloseIcon, ForwardIcon, MicIcon, NewScriptIcon, PaletteIcon, SyncIcon, WaveIcon } from "../icons/Icons.tsx";
+import { googleClientID } from "../data/account.ts";
+import { ArchiveIcon, BackIcon, ChatIcon, CloseIcon, ForwardIcon, MicIcon, NewScriptIcon, PaletteIcon, SyncIcon, WaveIcon } from "../icons/Icons.tsx";
 import { SectionValue } from "./SectionValue.tsx";
 import { Appearance } from "./Appearance.tsx";
 import { AISettings } from "./AISettings.tsx";
@@ -25,10 +26,10 @@ const screens: Record<SectionID, ComponentType> = {
   appearance: Appearance, rehearsal: Rehearsal, ai: AISettings, "new-scripts": NewScripts, recordings: Recordings, account: Account,
 };
 const icons: Record<SectionID, ComponentType> = {
-  appearance: PaletteIcon, rehearsal: MicIcon, ai: ChatIcon, "new-scripts": NewScriptIcon, recordings: WaveIcon, account: SyncIcon,
+  appearance: PaletteIcon, rehearsal: MicIcon, ai: ChatIcon, "new-scripts": NewScriptIcon, recordings: WaveIcon, account: googleClientID ? SyncIcon : ArchiveIcon,
 };
 
-// Settings' own spring (plan 5: stiffness 360, damping 36): the slab travels the whole width, so the panel spring's
+// Settings' own spring (stiffness 360, damping 36): the slab travels the whole width, so the panel spring's
 // critically damped tail would creep for half a second.
 const SLIDE = sampleSpring({ k: 360, c: 36 });
 const playing = (el: Element) => el.getAnimations().some(animation => animation.playState === "running");
@@ -183,7 +184,7 @@ function SettingsScreen({ open: routed = true, over = false, opener, onClosed }:
     </div>
   </main>;
 }
-/** Settings, over the app (plan 4.9): it slides in from the right over the screen it was opened from and slides away
+/** Settings, over the app: it slides in from the right over the screen it was opened from and slides away
  * again; with Calm or reduced motion it fades. */
 export function Settings(props: LayerProps) {
   return <ToastProvider><SettingsScreen {...props}/></ToastProvider>;

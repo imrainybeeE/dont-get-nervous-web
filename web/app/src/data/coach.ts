@@ -34,7 +34,7 @@ export function coachProblem(error: CoachError | undefined): CoachProblem | unde
 
 // The coach's tools number sentences S1, S2… (CoachToolbox); a reply that still uses them gets the words instead.
 // A label the AI already follows with the sentence's words in brackets is replaced by those words alone.
-const sentenceLabel = /(?<![\p{L}\p{N}_])S(\d{1,5})(?:\s*(?:→|->|–|—|-)\s*S?(\d{1,5}))?(?![\p{L}\p{N}_])(?:\s*\(\s*([“"][^”"\n]*[”"])\s*\))?/gu;
+const sentenceLabel = /(?<![\p{L}\p{N}_])S(\d{1,5})(?:(?:\s*(?:→|->|–|—|-)\s*S?|\s+to\s+S)(\d{1,5}))?(?![\p{L}\p{N}_])(?:\s*\(\s*([“"][^”"\n]*[”"])\s*\))?/gu;
 const openingWords = 6;
 
 /** Sentence `index` (zero-based) as its first few words in quotes, or undefined when there is no such sentence. */
@@ -83,8 +83,9 @@ export function drillPart(document: ScriptDocument, sentences: Range): string {
 /** Rewrites sentence labels in AI text for the student: with the script, as the sentence's opening words; without
  *  one (Home), as "sentence 3". */
 export function withoutSentenceLabels(text: string, document?: ScriptDocument): string {
-  return text.replace(sentenceLabel, (_match, first: string, last: string | undefined, quoted: string | undefined) => {
+  return text.replace(sentenceLabel, (_match, first: string, to: string | undefined, quoted: string | undefined) => {
     if (quoted) return quoted;
+    const last = to === undefined || Number(to) === Number(first) ? undefined : to;
     if (!document) return last === undefined ? `sentence ${Number(first)}` : `sentences ${Number(first)} to ${Number(last)}`;
     const name = (number: string) => sentenceOpening(document, Number(number) - 1) ?? `sentence ${Number(number)}`;
     return last === undefined ? name(first) : `${name(first)} to ${name(last)}`;

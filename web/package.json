@@ -2,7 +2,7 @@
   "name": "dontgetnervous",
   "version": "0.1.0",
   "private": true,
-  "description": "The non-UI engine of don't get nervous!, for the web.",
+  "description": "don't get nervous!, a rehearsal coach for school speeches: the web app and its engine.",
   "type": "module",
   "engines": {
     "node": ">=24"

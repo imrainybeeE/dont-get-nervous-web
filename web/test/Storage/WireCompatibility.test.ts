@@ -1,4 +1,4 @@
-// Recorded wire fixture.
+// Checks the wire format against a fixture of synced files.
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { ChatMessage, ScriptEditProposal } from "../../src/CoachAgent/index.ts";

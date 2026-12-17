@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { FadeSettings, HintSettings, MasterySnapshot } from "../../../src/Memorise/index.ts";
-import { ManualSessionClock, RehearsalSession } from "../../../src/Rehearsal/index.ts";
-import { TakeMode } from "../../../src/RehearsalAnalysis/index.ts";
-import { Script, ScriptDocument } from "../../../src/ScriptModel/index.ts";
-import { heard, FakeSpeech } from "../../../test/Rehearsal/Fakes.ts";
-import { LineModel, outcomeOf, reachedEnd, type LineWord, type LineUpdate } from "./lineModel.ts";
+import { FadeSettings, HintSettings, MasterySnapshot } from "../../src/Memorise/index.ts";
+import { ManualSessionClock, RehearsalSession } from "../../src/Rehearsal/index.ts";
+import { TakeMode } from "../../src/RehearsalAnalysis/index.ts";
+import { Script, ScriptDocument } from "../../src/ScriptModel/index.ts";
+import { heard, FakeSpeech } from "../../test/Rehearsal/Fakes.ts";
+import { LineModel, outcomeOf, reachedEnd, type LineWord, type LineUpdate } from "../src/blackout/lineModel.ts";
 
 const script = Script.make({
   title: "Practice",

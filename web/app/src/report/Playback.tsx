@@ -13,7 +13,7 @@ export function clockText(seconds: number) {
 
 const kinds: readonly { kind: WordKind; label: string; spoken?: string }[] = [
   { kind: "memory", label: "From memory" },
-  { kind: "read", label: "Read" },
+  { kind: "read", label: "Read off the script" },
   { kind: "hinted", label: "Hinted", spoken: "hinted: " },
   { kind: "missed", label: "Missed", spoken: "missed: " },
   { kind: "unheard", label: "Not heard", spoken: "not heard: " },

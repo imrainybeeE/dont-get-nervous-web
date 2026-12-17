@@ -10,7 +10,9 @@ interface Part {
 }
 
 /** Periodically close a container and start the next on the same microphone track. A crash can leave the newest
- * container incomplete, but earlier independently finalized parts are recoverable. Raw timeslices are journaled too. */
+ * container incomplete, but earlier independently finalized parts are recoverable. Raw timeslices are journaled too.
+ * A later part's encoder can fail where the first one worked (Chromium sometimes fails to start a new AAC encoder).
+ * The parts before it still record the stretch's start, so recording stops there and keeps them. */
 export class CheckpointRecorder {
   static readonly partMilliseconds = 10_000;
   readonly #stream: MediaStreamLike;
@@ -24,7 +26,7 @@ export class CheckpointRecorder {
   #nextPart = 0;
   #timer: ReturnType<typeof setInterval> | undefined;
   #closed = false;
-  #startFailure: unknown;
+  #stoppedEarly = false;
 
   constructor(stream: MediaStreamLike, platform: SpeechPlatform, target: CheckpointRecordingTarget,
     failure: (error: unknown) => void, checkpointFailure: (error: unknown) => void) {
@@ -37,12 +39,17 @@ export class CheckpointRecorder {
     this.#timer = setInterval(() => this.#rotate(), CheckpointRecorder.partMilliseconds);
   }
 
+  /** False once a part after the first has failed: the recording covers only the stretch's start. */
+  get complete(): boolean {
+    return !this.#stoppedEarly;
+  }
+
   #begin(): Part {
     const index = this.#nextPart++;
     let writes = Promise.resolve();
     const part: Part = {
       index, writes,
-      recorder: new TakeRecorder(this.#stream, this.#platform, this.#failure, (audio, sequence) => {
+      recorder: new TakeRecorder(this.#stream, this.#platform, error => this.#partFailed(index, error), (audio, sequence) => {
         writes = writes.then(() => this.#target.checkpoint(index, sequence, audio)).catch(this.#checkpointFailure);
         part.writes = writes;
       }),
@@ -58,8 +65,22 @@ export class CheckpointRecorder {
       try { await this.#target.finalizePart(part.index, audio); }
       catch (error) { this.#checkpointFailure(error); }
     }, async () => { await part.writes; }));
-    void finished.catch(this.#failure);
+    void finished.catch(error => this.#partFailed(part.index, error));
     this.#parts.push(finished);
+  }
+
+  #partFailed(index: number, error: unknown): void {
+    if (index === 0) this.#failure(error);
+    else this.#stopEarly();
+  }
+
+  #stopEarly(): void {
+    this.#stoppedEarly = true;
+    clearInterval(this.#timer);
+    if (!this.#current) return;
+    this.#current.recorder.cancel();
+    this.#journalWrites.push(this.#current.writes);
+    this.#current = undefined;
   }
 
   #rotate(): void {
@@ -68,11 +89,7 @@ export class CheckpointRecorder {
     this.#current = undefined;
     if (this.#closed) return;
     try { this.#current = this.#begin(); }
-    catch (error) {
-      this.#startFailure = error;
-      clearInterval(this.#timer);
-      this.#failure(error);
-    }
+    catch { this.#stopEarly(); }
   }
 
   async finish(): Promise<Blob[]> {
@@ -82,11 +99,13 @@ export class CheckpointRecorder {
     this.#current = undefined;
     // A failing part must not bypass shutdown of any other encoder.
     const settled = await Promise.allSettled(this.#parts);
-    if (this.#startFailure) throw this.#startFailure;
-    const parts = settled.map(part => {
-      if (part.status === "rejected") throw part.reason;
-      return part.value;
-    });
+    const parts: Blob[] = [];
+    for (const part of settled) {
+      if (part.status === "fulfilled") { parts.push(part.value); continue; }
+      if (parts.length === 0) throw part.reason;
+      this.#stoppedEarly = true;
+      break;
+    }
     if (parts.length === 0) throw new SpeechIOError({ kind: "audioEngine", message: "Recording unavailable: no audio parts." });
     return parts;
   }

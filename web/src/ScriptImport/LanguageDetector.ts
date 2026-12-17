@@ -25,7 +25,7 @@ export const LanguageDetector = {
     for (const word of sample.toLowerCase().match(/\p{L}+/gu) ?? []) {
       if (englishWords.has(word)) english += 1;
       if (malayWords.has(word)) malay += 1;
-      else if (!englishWords.has(word) && (malayAffix.test(word) || malayPassive.test(word))) malay += 1;
+      else if (!englishWords.has(word) && !looksEnglish.test(word) && (malayAffix.test(word) || malayPassive.test(word))) malay += 1;
     }
     return malay > english ? "ms" : "en";
   },
@@ -47,8 +47,13 @@ const malayWords = new Set(
 );
 
 // Common Malay morphology provides evidence even for words absent from the small vocabulary.
-// Require a substantial stem; an isolated short prefix is not a language signal.
-const malayAffix = /^(?:(?:meny|meng|mem|men|me|ber)[a-z]{4,}|(?:ke|pe|per|pen|pem|peng|peny)[a-z]{3,}an|[a-z]{4,}(?:kan|nya))$/u;
+// Require a substantial stem; an isolated short prefix is not a language signal. meN- takes the form the next sound
+// allows (membaca, menulis, mengambil, menyanyi, melihat), so English me- words (message, medical) don't match it.
+const malayAffix = /^(?:(?:me[lmnrwy]|mem[abefiopu]|men[acdeijotuz]|meng[aeioughk]|meny[aeiou]|ber[a-z])[a-z]{3,}|(?:ke|pe|per|pen|pem|peng|peny)[a-z]{3,}an|[a-z]{4,}(?:kan|nya))$/u;
+
+// Spellings Malay doesn't use: these digraphs and letters, -tion and -ed, and a final pair of consonants other than ng
+// (members, membership, mentioned).
+const looksEnglish = /th|ph|sh|ch|ck|wh|ee|oo|ie|tion|[qx]|ed$|(?!ng$)[b-df-hj-np-tv-z]{2}$/u;
 
 // Unlike ber- and meng-, di- is also common in English. Match familiar Malay verb stems
 // instead of treating words such as digital, discussion and divide as Malay evidence.

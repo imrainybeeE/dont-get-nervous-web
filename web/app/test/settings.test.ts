@@ -5,7 +5,7 @@ import { deleteWithUndo, themeError } from "../src/settings/actions.ts";
 import { modeThemes, selectTheme } from "../src/settings/modeThemes.ts";
 import { keyProblem, modelChoice, modelChoices, modelFallbackText, providerOrder, providerStatus } from "../src/settings/ai.ts";
 import { OpenRouterProvider } from "../../src/CoachAgent/index.ts";
-import { isSettingsHash, sectionFromHash } from "../src/settings/navigation.ts";
+import { isSettingsHash, sectionFromHash, sections } from "../src/settings/navigation.ts";
 import { accentValue, retentionDays, retentionOptions, retentionValue } from "../src/settings/scriptDefaults.ts";
 import { backupFileName, isSafari, persistenceText, restoreFailureText, restoredText, syncText } from "../src/settings/accountText.ts";
 
@@ -118,6 +118,11 @@ test("settings hashes name a section, and anything else falls back", () => {
   expect(sectionFromHash("#/settings")).toBeUndefined();
   expect(sectionFromHash("#/settings/nope")).toBeUndefined();
   expect(isSettingsHash("#/settings/ai") && isSettingsHash("#/settings") && !isSettingsHash("#/settingsx")).toBe(true);
+});
+
+test("a copy of the app without Drive sync names its data section for what it holds", () => {
+  expect(import.meta.env.VITE_GOOGLE_CLIENT_ID).toBeFalsy();
+  expect(sections.find(section => section.id === "account")?.label).toBe("Your data");
 });
 
 test("accents fall back to each language's default recognition locale", () => {

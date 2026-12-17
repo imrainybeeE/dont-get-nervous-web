@@ -20,6 +20,13 @@ test("ranges become two openings joined by to", () => {
   expect(withoutSentenceLabels("Look at **S4**", document)).toBe("Look at **“Thank you.”**");
 });
 
+test("a range of one sentence names it once", () => {
+  // The drill tool tells the coach "a Drill this button for S2–S2", and the coach may say it back.
+  expect(withoutSentenceLabels("I've set up a drill for S2–S2.", document)).toBe("I've set up a drill for “Every day our canteen throws away…”");
+  expect(withoutSentenceLabels("Practise S1 to S1 again.", document)).toBe("Practise “Good morning, everyone.” again.");
+  expect(withoutSentenceLabels("Practise S3→S3.")).toBe("Practise sentence 3.");
+});
+
 test("a label with no such sentence, and every label on Home, become sentence numbers", () => {
   expect(withoutSentenceLabels("S9 is missing", document)).toBe("sentence 9 is missing");
   expect(withoutSentenceLabels("In Refill, S3 slips. Practise S1→S2.")).toBe("In Refill, sentence 3 slips. Practise sentences 1 to 2.");
