@@ -324,3 +324,14 @@ test("a stretch that stops recording early keeps the stretches before it and dro
   expect(result.recordingSegments).toHaveLength(2);
   expect(result.take.audioFileName).toBe("pending");
 });
+
+test("a browser that refuses its own speech service says so, instead of blaming the connection", async () => {
+  // A browser without the system's speech permission, or with speech recognition turned off for it.
+  const b = new FakeBrowser({ noAvailabilityAPI: true });
+  const s = new LiveSpeechSource({ platform: b.platform, allowCloud: true });
+  const stream = await s.start(request);
+  const outcome = (async () => { for await (const _event of stream) { /* drain */ } })().catch(e => e);
+  b.recognition.error("service-not-allowed");
+  expect(await outcome).toMatchObject({ reason: { kind: "serviceNotAllowed" } });
+  await s.stop();
+});

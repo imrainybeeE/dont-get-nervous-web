@@ -1,8 +1,10 @@
-// The coach with a saved key, against a stand-in for OpenRouter (a fake key; replies canned at the network edge): the
+// The coach with a saved key, against a stand-in for Claude (a fake key; replies canned at the network edge): the
 // buddy thinks while it waits, a proposed edit leaves the script alone until the student picks "Use this", Undo puts
 // their words back, "Keep mine" changes nothing, and a refused key or too many requests say what to do.
 import { createRequire } from "node:module";
 import { launchOptions } from "../browsers.mjs";
+import { saveKey } from "../review.mjs";
+import { anthropicRoute, claudeError, claudeStream, standInClaudeKey } from "../builtInAI.mjs";
 const require = createRequire(new URL("../../../package.json", import.meta.url));
 const { chromium, webkit } = require("playwright");
 const engine = process.argv[2] === "webkit" ? webkit : chromium;
@@ -17,21 +19,12 @@ let fails = 0;
 const ok = (label, pass, detail = "") => { if (!pass) fails++; console.log(`${pass ? "ok  " : "FAIL"} ${label}${detail ? "  " + detail : ""}`); };
 
 const cors = { "access-control-allow-origin": "*" };
-const stream = chunks => ({ status: 200, headers: { "content-type": "text/event-stream", ...cors },
-  body: chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("") + "data: [DONE]\n\n" });
-const text = (words) => stream([...words.map(word => ({ choices: [{ index: 0, delta: { content: word }, finish_reason: null }] })),
-  { choices: [{ index: 0, delta: {}, finish_reason: "stop" }] }]);
-const propose = (original, replacement, reason) => {
-  const args = JSON.stringify({ original, replacement, reason }), cut = Math.floor(args.length / 2);
-  return stream([
-    { choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: "call_1", type: "function", function: { name: "propose_script_edit", arguments: args.slice(0, cut) } }] }, finish_reason: null }] },
-    { choices: [{ index: 0, delta: { tool_calls: [{ index: 0, function: { arguments: args.slice(cut) } }] }, finish_reason: "tool_calls" }] },
-  ]);
-};
-const failure = (status, message) => ({ status, headers: { "content-type": "application/json", ...cors }, body: JSON.stringify({ error: { code: status, message } }) });
+const text = words => claudeStream([{ text: words }]);
+const propose = (original, replacement, reason) => claudeStream([{ tool: "propose_script_edit", input: { original, replacement, reason } }]);
+const failure = claudeError;
 const replies = [];
 let hold = 0, always;
-await page.route("https://openrouter.ai/**", async route => {
+await page.route(anthropicRoute, async route => {
   if (route.request().method() !== "POST") return route.fulfill({ status: 204, headers: { ...cors, "access-control-allow-headers": "*" } });
   const reply = always ?? replies.shift() ?? failure(500, "No reply planned");
   if (hold) await new Promise(resolve => setTimeout(resolve, hold));
@@ -41,15 +34,7 @@ await page.route("https://openrouter.ai/**", async route => {
 await page.goto(`${base}/?demo`);
 await page.waitForSelector("#script p", { timeout: 15000 });
 const doc = await page.evaluate(() => location.hash);
-await page.goto(`${base}/?demo#/settings/ai`);
-await page.waitForTimeout(1200);
-const use = page.getByRole("switch", { name: /^OpenRouter/ });
-if (await use.getAttribute("aria-checked") !== "true") await use.click();
-await page.waitForTimeout(300); if (!await page.locator('[data-setting="openrouter"] details[open]').count()) await page.locator('[data-setting="openrouter"] summary').click();
-await page.getByLabel(/OpenRouter key/).fill("sk-or-v1-stand-in-key-for-checks");
-await page.getByRole("button", { name: "Save", exact: true }).first().click();
-const ready = await page.waitForFunction(() => document.querySelector('.settings-ai-status[data-ready="true"]'), null, { timeout: 8000 }).then(() => true, () => false);
-ok("the key is saved and OpenRouter is ready", ready);
+ok("the key is saved", await saveKey(page, base, standInClaudeKey));
 await page.goto(`${base}/?demo${doc}`);
 await page.waitForSelector("#script p", { timeout: 15000 });
 await page.waitForTimeout(800);
@@ -151,12 +136,11 @@ ok("Try again gets the answer and clears the error", /Here you go\./.test(await 
 ok("Try again doesn't repeat the student's message", (await thread()).split(" | ").filter(line => line === "And again").length === 1, await thread());
 // A reply that offers a drill and an edit, then can't finish (rate limited): using the edit leaves the drill offer and
 // the error with its Try again, instead of "no reply yet".
-const drillOffer = stream([{ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: "call_drill", type: "function", function: { name: "suggest_drill",
-  arguments: JSON.stringify({ start_sentence: 1, end_sentence: 1, reason: "This line slipped." }) } }] }, finish_reason: "tool_calls" }] }]);
+const drillOffer = claudeStream([{ tool: "suggest_drill", input: { start_sentence: 1, end_sentence: 1, reason: "This line slipped." } }]);
 const opening2 = (await firstLine()).split(/(?<=\.)\s/)[0];
 replies.push(drillOffer, propose(opening2, "Hello to the whole room.", "Greets everyone."));
 let limitedAfter = false;
-await page.route("https://openrouter.ai/**", async route => {
+await page.route(anthropicRoute, async route => {
   if (route.request().method() !== "POST" || replies.length || !limitedAfter) return route.fallback();
   await route.fulfill(failure(429, "Rate limit exceeded"));
 });

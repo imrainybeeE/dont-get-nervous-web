@@ -8,6 +8,7 @@ import { useSettings, useSettingsActions } from "../data/settings.ts";
 import { UpIcon } from "../icons/Icons.tsx";
 import "../components/coachThread.css";
 import "./homeCoach.css";
+import { freeAIProviders } from "../backend/builtInAI.ts";
 
 export function HomeCoach({ onError, onOpenSettings = hash => { window.location.hash = hash; } }: {
   onError?(message: string): void;
@@ -33,7 +34,7 @@ export function HomeCoach({ onError, onOpenSettings = hash => { window.location.
     void store.send(text);
   };
   const allowFreeAI = () => {
-    try { settingsActions.setAllowedProviders([...settings.allowedProviders, "openRouter"]); }
+    try { settingsActions.setAllowedProviders([...settings.allowedProviders, ...freeAIProviders()]); }
     catch (error) { onError?.(error instanceof Error ? error.message : "Couldn't turn on the AI on this device."); return; }
     void store.retry();
   };

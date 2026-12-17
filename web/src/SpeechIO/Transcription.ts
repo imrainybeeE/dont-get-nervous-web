@@ -259,7 +259,7 @@ export class Transcription {
         return this.#fail(
           this.#options.recognizer.processLocally
             ? new SpeechIOError({ kind: "onDeviceUnavailable", locale })
-            : new SpeechIOError({ kind: "recognizer", message: `Speech recognition was refused${detail}` }),
+            : new SpeechIOError({ kind: "serviceNotAllowed" }),
         );
       case "language-not-supported":
         return this.#fail(new SpeechIOError({ kind: "unsupportedLocale", locale }));

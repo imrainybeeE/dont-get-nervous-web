@@ -1,26 +1,22 @@
 // How the coach and the judge talk to students: Markdown renders, sentence labels become the sentences' own words, a
 // drill the coach offers opens Drill on that part, turning on the free AI is an offer rather than an error, a slow free AI says so, a dropped connection isn't blamed on the AI, Undo brings a coach's edit back, the Home coach
-// sheet gets out of the way of Settings, and the judge sheet fits its content. OpenRouter is a stand-in.
+// sheet gets out of the way of Settings, and the judge sheet fits its content. Claude, with a student's key or through the app's proxy for the free AI, is a stand-in.
 // Usage: node app/scripts/wire/ai-voice.mjs [chromium|webkit]   (starts its own dev server)
 import { createRequire } from "node:module";
-import { withApp } from "../review.mjs";
+import { withApp, saveKey } from "../review.mjs";
 import { launchOptions } from "../browsers.mjs";
-import { hasBuiltInKey } from "../builtInKey.mjs";
+import { anthropicRoute, claudeError, claudeReply, claudeStream, hasBuiltInAI, proxyRoute, standInClaudeKey } from "../builtInAI.mjs";
 const { chromium, webkit } = createRequire(new URL("../../../package.json", import.meta.url))("playwright");
 const engine = process.argv[2] === "webkit" ? webkit : chromium;
 const shots = process.env.SHOTS ?? "";
 let failed = 0;
 const ok = (name, pass, detail = "") => { if (!pass) failed++; console.log(`${pass ? "ok  " : "FAIL"} ${name}${detail === "" ? "" : "  " + JSON.stringify(detail)}`); };
-const builtIn = hasBuiltInKey();
+const builtIn = hasBuiltInAI();
 
 const cors = { "access-control-allow-origin": "*" };
-const stream = (chunks, done = true) => ({ status: 200, headers: { "content-type": "text/event-stream", ...cors },
-  body: chunks.map(c => `data: ${JSON.stringify(c)}\n\n`).join("") + (done ? "data: [DONE]\n\n" : "") });
-const say = (text, finish = "stop") => stream([{ choices: [{ index: 0, delta: { content: text }, finish_reason: finish }] }]);
-const drill = (start_sentence, end_sentence, reason) => stream([{ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: "call_drill",
-  function: { name: "suggest_drill", arguments: JSON.stringify({ start_sentence, end_sentence, reason }) } }] }, finish_reason: "tool_calls" }] }]);
-const propose = (original, replacement, reason) => stream([{ choices: [{ index: 0, delta: { tool_calls: [{ index: 0, id: "call_1",
-  function: { name: "propose_script_edit", arguments: JSON.stringify({ original, replacement, reason }) } }] }, finish_reason: "tool_calls" }] }]);
+const say = claudeReply;
+const drill = (start_sentence, end_sentence, reason) => claudeStream([{ tool: "suggest_drill", input: { start_sentence, end_sentence, reason } }]);
+const propose = (original, replacement, reason) => claudeStream([{ tool: "propose_script_edit", input: { original, replacement, reason } }]);
 
 await withApp(async base => {
   const browser = await engine.launch(launchOptions(engine));
@@ -31,7 +27,7 @@ await withApp(async base => {
     catch (error) { ok("the section ran to the end", false, String(error?.message ?? error).split("\n")[0]); }
     finally { for (const context of contexts.splice(0)) await context.close().catch(() => {}); }
   };
-  /** A page whose OpenRouter requests go to `answer(request number, route)`; the free AI is on unless `freeAI` is false. */
+  /** A page whose Claude requests go to `answer(request number, route)`, with a saved key unless `freeAI` is false. */
   const open = async (viewport, answer, { freeAI = true, hash = "" } = {}) => {
     const context = await browser.newContext({ viewport });
     contexts.push(context);
@@ -39,20 +35,13 @@ await withApp(async base => {
     const errors = [];
     let calls = 0;
     page.on("pageerror", e => errors.push(e.message));
-    if (freeAI) await page.addInitScript(() => { if (!localStorage.getItem("dgn.allowedProviders")) localStorage.setItem("dgn.allowedProviders", '["openRouter"]'); });
-    await page.route("https://openrouter.ai/**", async route => {
+    await page.route(anthropicRoute, async route => {
       if (route.request().method() !== "POST") return route.fulfill({ status: 204, headers: { ...cors, "access-control-allow-headers": "*" } });
       await answer(++calls, route, context);
     });
-    if (freeAI && !builtIn) {
-      // Without the app's own key, a stand-in key saved in Settings stands for it.
-      await page.goto(base + "?demo#/settings/ai"); await page.waitForTimeout(1200);
-      const use = page.getByRole("switch", { name: /^OpenRouter/ });
-      if (await use.getAttribute("aria-checked") !== "true") await use.click();
-      await page.waitForTimeout(300); if (!await page.locator('[data-setting="openrouter"] details[open]').count()) await page.locator('[data-setting="openrouter"] summary').click();
-      await page.getByLabel(/OpenRouter key/).fill("sk-or-v1-stand-in-key-for-checks");
-      await page.getByRole("button", { name: "Save", exact: true }).first().click();
-      await page.waitForSelector('.settings-ai-status[data-ready="true"]', { timeout: 8000 }).catch(() => {});
+    if (freeAI) {
+      // A stand-in Claude key saved in Settings.
+      ok("the stand-in key is saved", await saveKey(page, base, standInClaudeKey));
     }
     await page.goto(base + hash);
     return { page, context, errors };
@@ -162,6 +151,7 @@ await withApp(async base => {
     const offer = await page.evaluate(() => ({ offer: !!document.querySelector("#thread .coach-offer"), alert: !!document.querySelector("#thread .coach-error, #thread [role=alert]") }));
     ok("the free-AI offer is a calm note with its button, not an alert", offer.offer && !offer.alert, offer);
     if (builtIn) {
+      await page.route(proxyRoute, route => route.fulfill(claudeReply("Hello.")));
       await page.getByRole("button", { name: "Turn on the free AI" }).click();
       await page.waitForFunction(() => /Hello\./.test(document.querySelector("#thread")?.textContent ?? ""), null, { timeout: 10000 }).catch(() => {});
       ok("turning it on answers the waiting message", /Hello\./.test(await coachText(page)));
@@ -170,14 +160,13 @@ await withApp(async base => {
     await page.context().close();
   });
 
-  // A slow free AI says so, then tries another model; a dropped connection is named as one.
+  // A slow AI says so; a dropped connection is named as one.
   await section(async () => {
     let release;
     const { page, context, errors } = await workspace({ width: 1440, height: 900 }, async (call, route, context) => {
-      if (call === 1) return new Promise(resolve => { release = () => resolve(route.abort("timedout").catch(() => {})); });
-      if (call === 2) return route.fulfill(say("Sorry for the wait."));
-      if (call === 3) return route.abort("internetdisconnected");
-      if (call === 4) { await context.setOffline(true); return route.fulfill(stream([{ choices: [{ index: 0, delta: { content: "Half a rep" }, finish_reason: null }] }], false)); }
+      if (call === 1) return new Promise(resolve => { release = () => resolve(route.fulfill(say("Sorry for the wait.")).catch(() => {})); });
+      if (call === 2) return route.abort("internetdisconnected");
+      if (call === 3) { await context.setOffline(true); return route.fulfill(claudeStream([{ text: "Half a rep" }], { done: false })); }
       return route.fulfill(say("Back again."));
     });
     await ask(page, "Help me with the ending.");
@@ -186,10 +175,9 @@ await withApp(async base => {
       verb: getComputedStyle(document.querySelector(".coach-thinking .thinking-verb")).display }));
     ok("after 10 s with no text the thinking line says the free AI can be slow", slow.shown && slow.wait === "Still thinking. The free AI can be slow." && slow.verb === "none", slow);
     if (shots) await page.screenshot({ path: `${shots}/coach-slow-${engine.name()}-1440.png` });
-    await page.locator(".coach-thinking .thinking-wait", { hasText: "Trying another free model…" }).waitFor({ timeout: 15_000 }).catch(() => {});
-    await page.waitForFunction(() => /Sorry for the wait\./.test(document.querySelector("#thread")?.textContent ?? ""), null, { timeout: 15_000 }).catch(() => {});
-    ok("a silent model gives way to the next, which answers", /Sorry for the wait\./.test(await coachText(page)));
     release?.();
+    await page.waitForFunction(() => /Sorry for the wait\./.test(document.querySelector("#thread")?.textContent ?? ""), null, { timeout: 15_000 }).catch(() => {});
+    ok("the slow answer still arrives", /Sorry for the wait\./.test(await coachText(page)));
 
     await ask(page, "And now?");
     await page.getByRole("button", { name: "Try again" }).waitFor({ timeout: 10000 }).catch(() => {});
@@ -230,12 +218,16 @@ await withApp(async base => {
   await section(async () => {
     const { page, errors } = await open({ width: 390, height: 844 }, async (call, route) => {
       if (call === 1) return route.fulfill(say("Your **Refill** speech is close. In its first tab, S3 slips most often, so practise that line slowly before the opening."));
-      return route.fulfill({ status: 401, headers: { "content-type": "application/json", ...cors }, body: JSON.stringify({ error: { message: "nope", code: 401 } }) });
+      return route.fulfill(claudeError(401, "nope"));
     }, { freeAI: false, hash: "#/home" });
     await page.waitForSelector("#account", { timeout: 20000 }); await page.waitForTimeout(800);
     await page.getByRole("button", { name: "Ask your coach" }).click(); await page.waitForTimeout(700);
     await page.fill(".home-coach-sheet .composer input", "What next?"); await page.press(".home-coach-sheet .composer input", "Enter");
     if (builtIn) {
+    let proxyCalls = 0;
+    await page.route(proxyRoute, route => ++proxyCalls === 1
+      ? route.fulfill(claudeReply("Your **Refill** speech is close. In its first tab, S3 slips most often, so practise that line slowly before the opening."))
+      : route.fulfill({ status: 401, headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "error", error: { type: "authentication_error", message: "nope" } }) }));
     await page.getByRole("button", { name: "Turn on the free AI" }).waitFor({ timeout: 8000 }).catch(() => {});
     const offer = await page.evaluate(() => ({ alert: !!document.querySelector(".home-coach [role=alert]"), error: !!document.querySelector(".home-coach .coach-error"),
       offer: document.querySelector(".home-coach .coach-offer")?.textContent ?? "" }));
@@ -257,7 +249,7 @@ await withApp(async base => {
     await page.getByRole("button", { name: "Open AI settings" }).waitFor({ timeout: 8000 }).catch(() => {});
     await page.getByRole("button", { name: "Open AI settings" }).click(); await page.waitForTimeout(1000);
     const after = await page.evaluate(() => ({ hash: location.hash, sheetOpen: !!document.querySelector("dialog.modal-sheet-layer[open] .home-coach") }));
-    ok("Open AI settings closes the coach sheet before showing Settings", after.hash === "#/settings/ai/openrouter" && !after.sheetOpen, after);
+    ok("Open AI settings closes the coach sheet before showing Settings", after.hash === "#/settings/ai/mode" && !after.sheetOpen, after);
     if (shots) await page.screenshot({ path: `${shots}/home-coach-settings-${engine.name()}-390.png` });
     ok("no page errors in the Home coach", errors.length === 0, errors);
     await page.context().close();

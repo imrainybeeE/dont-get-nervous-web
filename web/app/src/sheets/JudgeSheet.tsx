@@ -11,6 +11,7 @@ import { toughness } from "../settings/ai.ts";
 import { CheckIcon, CloseIcon, PartlyIcon } from "../icons/Icons.tsx";
 import type { LiquidState } from "../mascot/liquid.ts";
 import { Sheet } from "./Sheet.tsx";
+import { freeAIProviders } from "../backend/builtInAI.ts";
 
 const coverage: Record<JudgeFeedback["coverage"], string> = { strong: "Strong answer", partial: "Partly there", missing: "Missed it" };
 const verdictMark: Record<JudgeFeedback["coverage"], React.ReactNode> = { strong: <CheckIcon/>, partial: <PartlyIcon/>, missing: <CloseIcon/> };
@@ -76,7 +77,7 @@ export function JudgeSheet({ scriptID, open, onClose, onShowSentence }: {
   const settingsButton = errorSettings && <Button key="settings" variant={canRetry ? "quiet" : undefined} className={canRetry ? undefined : "glass--tint sheet-primary"}
     onClick={() => { close(); window.location.hash = errorSettings; }}>{errorSettings.startsWith("#/settings/ai") ? "Open AI settings" : "Open settings"}</Button>;
   const turnOn = allowFreeAI && <Button key="allow" className="glass--tint sheet-primary" onClick={() => {
-    settingsData.setAllowedProviders([...settings.allowedProviders, "openRouter"]);
+    settingsData.setAllowedProviders([...settings.allowedProviders, ...freeAIProviders()]);
     void round.retry();
   }}>Turn on the free AI</Button>;
   const footer = error

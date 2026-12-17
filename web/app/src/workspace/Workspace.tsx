@@ -47,6 +47,7 @@ import "./sentence.css";
 import "../components/coachThread.css";
 import "./workspace.css";
 import { useKeepFocus } from "../components/keepFocus.ts";
+import { freeAIProviders } from "../backend/builtInAI.ts";
 
 function Symbols() { return (
 <svg width="0" height="0" style={{position:"absolute"}} aria-hidden="true">
@@ -371,7 +372,7 @@ export function Workspace({document: doc, tab: openTab}: {document: DocumentView
       flushSync(() => setSheet({kind: "drill", scriptID: openTab.script.id, open: true, pick: coachDrill.sentences}));
     },
     onAllowFreeAI: () => {
-      try { settingsData.setAllowedProviders([...settingsState.allowedProviders, "openRouter"]); }
+      try { settingsData.setAllowedProviders([...settingsState.allowedProviders, ...freeAIProviders()]); }
       catch (error) { controller.current?.toast(error instanceof Error ? error.message : "Couldn't turn on the AI on this device."); return; }
       void coach.retry();
     },

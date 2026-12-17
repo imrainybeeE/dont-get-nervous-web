@@ -296,29 +296,6 @@ await withApp(async base => {
     await page.waitForTimeout(800);
     ok("9 a damaged backup keeps the damaged-data message", /invalid or damaged/.test(await note()), await note());
 
-    await go(page, "#/settings/ai");
-    // The model sits in OpenRouter's details.
-    const details = async () => { if (!await page.locator('[data-setting="openrouter"] details[open]').count()) await page.locator('[data-setting="openrouter"] summary').click(); await page.waitForTimeout(200); };
-    await details();
-    const model = await page.evaluate(() => {
-      const row = document.querySelector('[data-setting="model"]');
-      return { options: row ? [...row.querySelectorAll("label")].map(label => label.textContent.trim()) : [], chosen: row?.querySelector("input:checked")?.closest("label")?.textContent,
-        field: !!row?.querySelector("input[type=text], input:not([type])"), raw: /nvidia\//.test(row?.textContent ?? "") };
-    });
-    ok("14 the model is a choice of free models by name, plus Other", JSON.stringify(model.options) === JSON.stringify(["Nemotron 3.5 Super", "Nemotron 3 Ultra", "Any free model", "Other"]) && model.chosen === "Nemotron 3.5 Super" && !model.field && !model.raw, model);
-    if (model.options.length === 4) {
-      await page.locator('[data-setting="model"] label', { hasText: "Nemotron 3 Ultra" }).click(); await page.waitForTimeout(500);
-      await page.reload(); await page.waitForSelector(".settings-desk", { timeout: 20000 }); await page.waitForTimeout(800);
-      ok("14 a chosen model is kept", await page.evaluate(() => document.querySelector('[data-setting="model"] input:checked')?.closest("label")?.textContent) === "Nemotron 3 Ultra");
-      await details();
-      await page.locator('[data-setting="model"] label', { hasText: "Other" }).click(); await page.waitForTimeout(300);
-      const field = page.locator('[data-setting="model"]').getByLabel("Model ID");
-      ok("14 Other reveals a field for the model's ID", await field.count() === 1);
-      await field.fill("meta-llama/llama-4:free"); await field.press("Enter"); await page.waitForTimeout(500);
-      await page.reload(); await page.waitForSelector(".settings-desk", { timeout: 20000 }); await page.waitForTimeout(800);
-      const kept = await page.evaluate(() => ({ chosen: document.querySelector('[data-setting="model"] input:checked')?.closest("label")?.textContent, value: document.querySelector('[data-setting="model"] .dgn-field-input')?.value }));
-      ok("14 a typed model ID is kept, under Other", kept.chosen === "Other" && kept.value === "meta-llama/llama-4:free", kept);
-    }
     await context.close();
   }
 

@@ -173,6 +173,7 @@ const speechFailures: { [K in SpeechIOErrorReason["kind"]]: Extract<SpeechIOErro
   noRecognizer: { kind: "noRecognizer" },
   onDeviceUnavailable: { kind: "onDeviceUnavailable", locale: "zh-CN" },
   needsConsent: { kind: "needsConsent", locale: "en-SG" },
+  serviceNotAllowed: { kind: "serviceNotAllowed" },
   unsupported: { kind: "unsupported", message: "Unsupported capture." },
   undecodableRecording: { kind: "undecodableRecording", message: "Cannot decode recording." },
 };

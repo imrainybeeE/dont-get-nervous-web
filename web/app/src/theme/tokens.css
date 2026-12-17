@@ -467,8 +467,6 @@
   --space-settings-badge-offset: -6px;
   --shadow-settings-mini: 0 2px 6px rgb(0 0 0 / .14);
   --settings-nav-width: 224px;
-  --space-settings-ai-rank: 20px;
-  --space-settings-ai-rule: calc(var(--space-4) + var(--space-settings-ai-rank));   /* an AI row's divider starts at its name */
   --settings-key-min: 220px;
 }
 

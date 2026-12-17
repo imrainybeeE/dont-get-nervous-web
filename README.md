@@ -21,13 +21,13 @@ Reading a script over and over doesn't tell you which words you actually know. T
 
 ## Privacy
 
-The app has no accounts, analytics or tracking. Scripts, recordings and rehearsal results stay in your browser's storage. Text leaves the device only when you use the AI coach or the judge, and it goes to the AI provider you turn on, which is OpenRouter's free models by default. Safari can only recognise speech online, so on Safari the app asks once before it uses the browser's online speech service.
+The app has no accounts, analytics or tracking. Scripts, recordings and rehearsal results stay in your browser's storage. Text leaves the device only when you use the AI coach or the judge, and it goes to Anthropic (Claude) unless you add a Gemini key of your own. Safari can only recognise speech online, so on Safari the app asks once before it uses the browser's online speech service.
 
 ## How it's built
 
-- The app is TypeScript and Preact, built with Vite. It is a static site with no backend server, and you can install it as a PWA.
+- The app is TypeScript and Preact, built with Vite. It is a static site, plus one small Cloudflare Pages Function, and you can install it as a PWA.
 - Speech recognition uses the browser's Web Speech API, on the device where the browser supports it. A custom tracker matches what you said against the script. It handles skipped words, restarts, either/or words such as "morning/afternoon", and word splitting in Malay and Chinese.
-- The AI coach and judge use OpenRouter's free models, so the live demo needs no key. If you add your own keys, Claude and Gemini are the backups. When a free limit runs out, the app moves to the next provider.
+- The AI coach and judge use Claude Haiku 5.5 at low effort. The live site's free AI goes through a Cloudflare Pages Function ([`web/functions/api/claude.ts`](web/functions/api/claude.ts)) that holds the owner's Anthropic key on the server, so nobody needs a key and the key never reaches the browser. It allows only that model, caps answer length, and limits requests per visitor and per day. Settings also takes a Claude or Gemini key of your own, which stays on the device.
 - Tesseract.js reads photos in English, Malay and Simplified Chinese, and pdf.js reads PDFs.
 - `web/src/` is the engine, and `web/app/` is the interface. [`web/README.md`](web/README.md) maps the modules and follows one take through them.
 - More than 1,600 tests run in Vitest, in Node and in real Chromium and WebKit browsers.
@@ -41,7 +41,7 @@ npm run app          # dev server
 npm run check        # typecheck, module graph, tests in Node, Chromium and WebKit
 ```
 
-The free AI needs an OpenRouter key in `web/app/.env.local`, written as `VITE_OPENROUTER_KEY=...`. Without one, add a key in Settings → AI.
+The free AI is Claude, through a small server function (`web/functions/api/claude.ts`) that holds the key, so no key ever reaches the browser. The dev server doesn't run it, so locally add your own key in Settings → AI.
 
 ## How it was made
 

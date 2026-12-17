@@ -1,24 +1,17 @@
 // The coach on Home: tapping the buddy opens it (in the buddy's column on a wide screen, as a sheet in the portrait and
 // phone layouts and on first run), a question goes out with every speech in it, the answer shows, and closing gives
-// the buddy back with the conversation kept. OpenRouter is a stand-in; the built-in key is never printed.
+// the buddy back with the conversation kept. The app's Claude proxy is a stand-in.
 // Usage: node app/scripts/wire/home-coach.mjs [chromium|webkit]   (starts its own dev server)
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
 import { withApp } from "../review.mjs";
+import { claudeReply, hasBuiltInAI, proxyRoute } from "../builtInAI.mjs";
 import { launchOptions } from "../browsers.mjs";
 const { chromium, webkit } = createRequire(new URL("../../../package.json", import.meta.url))("playwright");
 const engine = process.argv[2] === "webkit" ? webkit : chromium;
 let failed = 0;
 const ok = (name, pass, detail = "") => { if (!pass) failed++; console.log(`${pass ? "ok  " : "FAIL"} ${name}${detail === "" ? "" : "  " + JSON.stringify(detail)}`); };
 
-let builtIn;
-try { builtIn = /^VITE_OPENROUTER_KEY=(.+)$/m.exec(readFileSync(new URL("../../.env.local", import.meta.url), "utf8"))?.[1]?.trim(); } catch {}
-if (!builtIn) { console.log("skipped: no VITE_OPENROUTER_KEY in app/.env.local"); process.exit(0); }
-
-const cors = { "access-control-allow-origin": "*" };
-const reply = words => ({ status: 200, headers: { "content-type": "text/event-stream", ...cors },
-  body: [...words.map(w => ({ choices: [{ index: 0, delta: { content: w }, finish_reason: null }] })), { choices: [{ index: 0, delta: {}, finish_reason: "stop" }] }]
-    .map(c => `data: ${JSON.stringify(c)}\n\n`).join("") + "data: [DONE]\n\n" });
+if (!hasBuiltInAI()) { console.log("skipped: no VITE_CLAUDE_PROXY in app/.env.local"); process.exit(0); }
 
 await withApp(async base => {
   const browser = await engine.launch(launchOptions(engine));
@@ -26,10 +19,9 @@ await withApp(async base => {
     const page = await browser.newPage({ viewport });
     const errors = [], sent = [];
     page.on("pageerror", e => errors.push(e.message));
-    await page.route("https://openrouter.ai/**", async route => {
-      if (route.request().method() !== "POST") return route.fulfill({ status: 204, headers: { ...cors, "access-control-allow-headers": "*" } });
+    await page.route(proxyRoute, async route => {
       sent.push(JSON.stringify(route.request().postDataJSON()));
-      await route.fulfill(reply(["Practise ", "the science ", "pitch next."]));
+      await route.fulfill(claudeReply("Practise the science pitch next."));
     });
     await page.goto(base + "#/home");
     await page.waitForSelector("#account", { timeout: 20000 }); await page.waitForTimeout(800);

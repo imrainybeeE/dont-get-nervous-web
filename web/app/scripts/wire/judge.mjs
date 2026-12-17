@@ -1,9 +1,10 @@
-// Judge round with demo speech for the answer. AI=stub answers OpenRouter in the browser (a fake key, canned question and
+// Judge round with demo speech for the answer. AI=stub answers for Claude in the browser (a fake key, canned question and
 // feedback); AI=real uses the key in KEY_FILE (read here, never printed). Without AI it checks the no-AI path.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { launchOptions } from "../browsers.mjs";
-import { hasBuiltInKey } from "../builtInKey.mjs";
+import { saveKey } from "../review.mjs";
+import { anthropicRoute, claudeReply, hasBuiltInAI, standInClaudeKey } from "../builtInAI.mjs";
 const require = createRequire(new URL("../../../package.json", import.meta.url));
 const { chromium, webkit } = require("playwright");
 const engine = process.argv[2] === "webkit" ? webkit : chromium;
@@ -32,10 +33,9 @@ const stubReplies = [
 ];
 let stubCalls = 0;
 if (process.env.AI === "stub") {
-  await page.route("https://openrouter.ai/**", route => {
-    const reply = stubReplies[stubCalls++ % 2];
-    route.fulfill({ status: 200, headers: { "content-type": "text/event-stream", "access-control-allow-origin": "*" },
-      body: "data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }) + "\n\ndata: [DONE]\n\n" });
+  await page.route(anthropicRoute, route => {
+    if (route.request().method() !== "POST") return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" } });
+    route.fulfill(claudeReply(JSON.stringify(stubReplies[stubCalls++ % 2])));
   });
 }
 if (!process.env.AI) {
@@ -43,8 +43,8 @@ if (!process.env.AI) {
   ok("Judge opens", /Judge round/.test(await sheetText()));
   await page.getByRole("button", { name: "Ask me a question" }).click();
   await page.waitForSelector(".slab-sheet .sheet-error", { timeout: 8000 }).catch(() => {});
-  // With the app's own key, AI that is off offers one tap (wire/builtin-ai.mjs covers it); without, AI settings.
-  const builtIn = hasBuiltInKey(), action = builtIn ? "Turn on the free AI" : "Open AI settings";
+  // With the app's built-in AI, AI that is off offers one tap (wire/builtin-ai.mjs covers it); without, AI settings.
+  const builtIn = hasBuiltInAI(), action = builtIn ? "Turn on the free AI" : "Open AI settings";
   ok("with no AI the judge explains why", (builtIn ? /The AI is off on this device/ : /No AI service is turned on/).test(await sheetText()), await sheetText());
   if (out) await page.screenshot({ path: `${out}/judge-no-ai-${name}.png` });
   ok("it offers no Try again that can't help", await page.locator(".slab-sheet").getByRole("button", { name: "Try again" }).count() === 0);
@@ -53,18 +53,10 @@ if (!process.env.AI) {
     await page.getByRole("button", { name: "Open AI settings" }).click(); await page.waitForTimeout(400);
     await page.waitForTimeout(600);
     const landed = await page.evaluate(() => ({ hash: location.hash, focus: document.activeElement?.closest("[data-setting]")?.getAttribute("data-setting") }));
-    ok("Open AI settings lands on OpenRouter in the AI section, with focus there", landed.hash === "#/settings/ai/openrouter" && landed.focus === "openrouter", landed);
+    ok("Open AI settings lands on the AI choice, with focus there", landed.hash === "#/settings/ai/mode" && landed.focus === "mode", landed);
   }
 } else {
-  await page.goto(`${base}/?demo#/settings/ai`);
-  await page.waitForTimeout(1200);
-  const use = page.getByRole("switch", { name: /^OpenRouter/ });
-  if (await use.getAttribute("aria-checked") !== "true") await use.click();
-  await page.waitForTimeout(300); if (!await page.locator('[data-setting="openrouter"] details[open]').count()) await page.locator('[data-setting="openrouter"] summary').click();
-  await page.getByLabel(/OpenRouter key/).fill(process.env.AI === "real" ? readFileSync(process.env.KEY_FILE, "utf8").trim() : "sk-or-v1-stand-in-key-for-checks");
-  await page.getByRole("button", { name: "Save", exact: true }).first().click();
-  await page.waitForFunction(() => document.querySelector('.settings-ai-status[data-ready="true"]'), null, { timeout: 8000 }).catch(() => {});
-  ok("the key is saved and OpenRouter is ready", await page.locator('.settings-ai-status[data-ready="true"]').count() === 1);
+  ok("the key is saved", await saveKey(page, base, process.env.AI === "real" ? readFileSync(process.env.KEY_FILE, "utf8").trim() : standInClaudeKey));
   await page.goto(`${base}/?demo${docHash}`);
   await page.waitForSelector("#script p", { timeout: 15000 }); await page.waitForTimeout(800);
   await openJudge();

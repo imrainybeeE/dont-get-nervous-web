@@ -73,3 +73,12 @@ export async function settle(page) {
     await frame();
   });
 }
+
+/** Saves `key` as the device's own AI key in Settings → AI; whether it was saved. */
+export async function saveKey(page, base, key) {
+  await page.goto(`${base.replace(/\/$/, "")}/?demo#/settings/ai`);
+  await page.getByText("Your own key", { exact: true }).click({ timeout: 15000 });
+  await page.getByLabel("Your key").fill(key);
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  return page.waitForSelector(".settings-key-saved", { timeout: 8000 }).then(() => true, () => false);
+}

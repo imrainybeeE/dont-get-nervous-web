@@ -196,7 +196,7 @@ test("a speech error reaches the workspace in the app's words, with the fix", as
   const session = new LiveWorkspaceSession(fake as unknown as RehearsalController, document);
   const { record, handlers } = callbacks();
   await session.start(handlers);
-  expect(record.errors).toEqual(["Speech recognition didn't work as expected. Try again. Check your internet connection if you're using online recognition."]);
+  expect(record.errors).toEqual(["Speech recognition didn't work as expected. Try again, and check your internet connection. If it keeps failing, rehearse in Safari or Chrome."]);
   state = { ...state, errorMessage: "Microphone access was denied." };
   for (const l of listeners) l();
   expect(record.errors[1]).toBe("Microphone access was denied. Allow the microphone for this site in your browser's settings. On an iPad: Settings › Apps › Safari › Microphone.");

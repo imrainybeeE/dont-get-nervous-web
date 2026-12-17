@@ -295,28 +295,29 @@ test("coach factory reads the current stored script through its toolbox", async 
   expect(calls).toBe(2);
 });
 
-test("a device with no OpenRouter key uses the app's built-in one, and its own key wins", async () => {
-  vi.stubEnv("VITE_OPENROUTER_KEY", "built-in-test-credential");
+test("a device with no Claude key uses the app's Claude through its proxy, and its own key goes straight to Anthropic", async () => {
+  vi.stubEnv("VITE_CLAUDE_PROXY", "/api/claude");
   try {
-    let authorization: string | null = null;
-    let models: unknown;
-    const fetch: typeof globalThis.fetch = async (_input, init) => {
-      authorization = new Headers(init?.headers).get("authorization");
-      if (typeof init?.body === "string") models = (JSON.parse(init.body) as { models?: unknown }).models;
-      return new Response('data: {"id":"gen-1","choices":[{"index":0,"delta":{"content":"OK"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n', {
-        headers: { "content-type": "text/event-stream" },
-      });
+    const sent: { url: string; key: string | null }[] = [];
+    const fetch: typeof globalThis.fetch = async (input, init) => {
+      sent.push({ url: String(input), key: new Headers(init?.headers).get("x-api-key") });
+      return new Response([
+        { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+        { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "OK" } },
+        { type: "content_block_stop", index: 0 },
+        { type: "message_delta", delta: { stop_reason: "end_turn" } },
+        { type: "message_stop" },
+      ].map(event => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
     };
-    vi.stubGlobal("localStorage", { getItem: (key: string) => key === "dgn.allowedProviders" ? '["openRouter"]' : null });
+    vi.stubGlobal("localStorage", { getItem: (key: string) => key === "dgn.allowedProviders" ? '["claude"]' : null });
     const backend = await open({ fetch });
     const history = [ChatMessage.make({ role: "user", parts: [{ kind: "text", text: "Hello" }] })];
     await collect(backend.router.respond("System", history, [], noTools));
-    expect(authorization).toBe("Bearer built-in-test-credential");
-    expect(models).toEqual(["nvidia/nemotron-3.5-super-vl:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "openrouter/free"]);
-    expect(await backend.secrets.readSecret("openRouter")).toBeUndefined();
-    await backend.setSecret("openRouter", "own-test-credential");
+    expect(sent).toEqual([{ url: "/api/claude", key: null }]);
+    expect(await backend.secrets.readSecret("claude")).toBeUndefined();
+    await backend.setSecret("claude", "own-test-credential");
     await collect(backend.router.respond("System", history, [], noTools));
-    expect(authorization).toBe("Bearer own-test-credential");
+    expect(sent[1]).toEqual({ url: "https://api.anthropic.com/v1/messages", key: "own-test-credential" });
   } finally { vi.unstubAllEnvs(); }
 });
 

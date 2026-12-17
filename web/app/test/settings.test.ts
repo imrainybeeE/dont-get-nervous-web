@@ -3,8 +3,7 @@ import { AppearanceData, copyName } from "../src/data/appearance.ts";
 import { quietDesk, lime, night } from "../src/theme/themes.ts";
 import { deleteWithUndo, themeError } from "../src/settings/actions.ts";
 import { modeThemes, selectTheme } from "../src/settings/modeThemes.ts";
-import { keyProblem, modelChoice, modelChoices, modelFallbackText, providerOrder, providerStatus } from "../src/settings/ai.ts";
-import { OpenRouterProvider } from "../../src/CoachAgent/index.ts";
+import { aiMode, keyProblem, providerForKey } from "../src/settings/ai.ts";
 import { isSettingsHash, sectionFromHash, sections } from "../src/settings/navigation.ts";
 import { accentValue, retentionDays, retentionOptions, retentionValue } from "../src/settings/scriptDefaults.ts";
 import { backupFileName, isSafari, persistenceText, restoreFailureText, restoredText, syncText } from "../src/settings/accountText.ts";
@@ -86,30 +85,26 @@ test("Malformed and unreadable imports produce plain-language errors and leave p
   expect(data.getSnapshot()).toBe(before);
 });
 
-test("every AI service is listed, in the synced order first", () => {
-  expect(providerOrder(["claude"])).toEqual(["claude", "openRouter", "gemini"]);
-  expect(providerOrder(["gemini", "openRouter", "claude"])).toEqual(["gemini", "openRouter", "claude"]);
+test("the AI is free, on the device's own key, or off, read from what the device allows and holds", () => {
+  const none = { openRouter: false, claude: false, gemini: false };
+  expect(aiMode([], none, true)).toBe("off");
+  expect(aiMode(["claude"], none, true)).toBe("free");
+  expect(aiMode(["claude"], none, false)).toBe("off");
+  expect(aiMode(["claude"], { ...none, claude: true }, true)).toBe("own");
+  expect(aiMode(["gemini"], { ...none, gemini: true }, true)).toBe("own");
+  // A key kept while the AI is off doesn't turn it on, and the old free AI (OpenRouter with no key) reads as off.
+  expect(aiMode([], { ...none, gemini: true }, true)).toBe("off");
+  expect(aiMode(["openRouter"], none, true)).toBe("off");
 });
 
-test("a service's status says what the student must do next", () => {
-  expect(providerStatus(false, true)).toBe("Off on this device.");
-  expect(providerStatus(false, false)).toBe("Off on this device. Add a key to switch it on.");
-  expect(providerStatus(true, false, true)).toBe("Ready. It's free, and no key is needed.");
-  expect(providerStatus(false, false, true)).toBe("Off on this device. Switch it on to use it free, with no key.");
-  expect(providerStatus(true, true, true)).toBe(providerStatus(true, true));
-  expect(providerStatus(true, false)).toBe("Add a key to use it.");
-  expect(providerStatus(true, true)).toBe("Saved. It's tried the first time the coach or judge needs it.");
-});
-
-test("a pasted key is checked by its shape alone and says what is wrong in words", () => {
-  expect(keyProblem("openRouter", "sk-or-v1-" + "a".repeat(64))).toBeUndefined();
-  expect(keyProblem("claude", "sk-ant-api03-" + "b".repeat(80))).toBeUndefined();
-  expect(keyProblem("gemini", "AIza" + "c".repeat(35))).toBeUndefined();
-  expect(keyProblem("openRouter", "hello this is not a key")).toBe("That doesn't look like a key for OpenRouter. OpenRouter keys start with sk-or-");
-  expect(keyProblem("gemini", "nonsense")).toBe("That doesn't look like a key for Gemini. Gemini keys start with AIza");
-  expect(keyProblem("openRouter", "sk-ant-api03-" + "b".repeat(80))).toBe("That key is for Claude. Paste it under Claude, or paste your OpenRouter key here.");
-  expect(keyProblem("claude", "sk-ant-abc")).toBe("That key is too short. Copy the whole key.");
-  expect(keyProblem("claude", "sk-ant-api03 " + "b".repeat(40))).toBe("A key has no spaces. Copy it again from the page where you made it.");
+test("a pasted key is checked by its shape alone, names its service, and says what is wrong in words", () => {
+  expect(providerForKey("sk-ant-api03-" + "b".repeat(80))).toBe("claude");
+  expect(providerForKey("AIza" + "c".repeat(35))).toBe("gemini");
+  for (const key of ["sk-ant-api03-" + "b".repeat(80), "AIza" + "c".repeat(35)]) expect(keyProblem(key)).toBeUndefined();
+  expect(providerForKey("sk-or-v1-" + "a".repeat(64))).toBeUndefined();
+  for (const key of ["hello this is not a key", "sk-or-v1-" + "a".repeat(64)]) expect(keyProblem(key)).toBe("That doesn't look like a Claude or Gemini key. Claude keys start with sk-ant-");
+  expect(keyProblem("sk-ant-abc")).toBe("That key is too short. Copy the whole key.");
+  expect(keyProblem("sk-ant-api03 " + "b".repeat(40))).toBe("A key has no spaces. Copy it again from the page where you made it.");
 });
 
 test("settings hashes name a section, and anything else falls back", () => {
@@ -185,18 +180,6 @@ test("a file that isn't a backup is called that; a damaged backup keeps its own 
   expect(restoreFailureText('{"format":"dontgetnervous-backup","version":1,"records":[{"id', damaged)).toBe(damaged.message);
   expect(restoreFailureText('{\n  "format": "dontgetnervous-backup",\n  "version": 2', new Error("This backup version is not supported.")))
     .toBe("This backup version is not supported.");
-});
-
-test("the OpenRouter model is chosen by name among the free models the app knows, or typed under Other", () => {
-  const ids = modelChoices.map(choice => choice.value);
-  expect(ids).toEqual([OpenRouterProvider.recommended, ...OpenRouterProvider.backups, "other"]);
-  expect(modelChoices.every(choice => !choice.label.includes("/"))).toBe(true);
-  expect(modelChoice(OpenRouterProvider.recommended)).toBe(OpenRouterProvider.recommended);
-  expect(modelChoice(OpenRouterProvider.freeRouter)).toBe(OpenRouterProvider.freeRouter);
-  expect(modelChoice("meta-llama/llama-4:free")).toBe("other");
-  expect(modelFallbackText(OpenRouterProvider.recommended)).toBe("When it's busy, OpenRouter tries Nemotron 3 Ultra, then any free model.");
-  expect(modelFallbackText(OpenRouterProvider.freeRouter)).toBe("When it's busy, OpenRouter tries Nemotron 3 Ultra.");
-  expect(modelFallbackText("meta-llama/llama-4:free")).toBe("When it's busy, OpenRouter tries Nemotron 3 Ultra, then any free model.");
 });
 
 test("theme copies are named as speech copies are, counting from the original's name", () => {

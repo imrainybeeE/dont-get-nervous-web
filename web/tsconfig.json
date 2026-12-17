@@ -33,6 +33,7 @@
     "src",
     "test",
     "app",
+    "functions",
     "vitest.config.ts"
   ],
   "exclude": ["app/prototypes"]

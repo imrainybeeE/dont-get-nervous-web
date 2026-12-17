@@ -7,7 +7,7 @@ import {
 import { ImportError, type ImportErrorReason } from "../../../src/ScriptImport/index.ts";
 import { GoogleAuthError, GoogleTimeoutError, type GoogleAuthErrorReason } from "../../../src/GoogleSync/index.ts";
 import type { AccountSwitchState } from "../backend/Backend.ts";
-import { builtInOpenRouterKey } from "../backend/builtInAI.ts";
+import { freeAIProviders } from "../backend/builtInAI.ts";
 
 /** The view binds these to its own controls. No action is performed by this module. */
 export type MessageAction =
@@ -19,8 +19,7 @@ export type MessageAction =
 /** The Settings screen an action sends the student to, or undefined when it isn't a settings action. */
 export function settingsHash(action: MessageAction): string | undefined {
   switch (action) {
-    // The AI messages are about a service and its key; the link lands on OpenRouter, the service the app uses first.
-    case "openSettings.ai": return "#/settings/ai/openrouter";
+    case "openSettings.ai": return "#/settings/ai/mode";
     case "openSettings.speech": return "#/settings/rehearsal/speech";
     case "signIn": case "reviewAccountSwitch": return "#/settings/account";
     default: return undefined;
@@ -49,7 +48,7 @@ function unhandled(kind: never): never {
  *  anything else gets the generic recognition message, never the raw text. */
 export function rehearsalErrorMessage(description: string): StudentMessage {
   const placeholder = "\u0000";
-  for (const kind of ["microphonePermissionDenied", "modelNotInstalled", "unsupportedLocale", "noRecognizer", "onDeviceUnavailable", "needsConsent"] as const) {
+  for (const kind of ["microphonePermissionDenied", "modelNotInstalled", "unsupportedLocale", "noRecognizer", "onDeviceUnavailable", "needsConsent", "serviceNotAllowed"] as const) {
     const [before, after = ""] = new SpeechIOError({ kind, locale: placeholder } as SpeechIOErrorReason).message.split(placeholder);
     const matches = after ? description.startsWith(before!) && description.endsWith(after) : description === before;
     if (matches) return speechMessage({ kind, locale: "" } as SpeechIOErrorReason);
@@ -64,9 +63,10 @@ export function speechMessage(reason: SpeechIOErrorReason): StudentMessage {
     case "modelNotInstalled": return { text: "Speech recognition for this language isn't installed.", fix: "Download it to practise on this device.", action: "installSpeechModel" };
     case "unsupportedLocale": return { text: "This browser can't recognise speech in this language.", fix: "Try another browser that supports your language.", action: "dismiss" };
     case "audioEngine": return { text: "Something went wrong with the audio.", fix: "Check your microphone or speakers, then try again.", action: "retry" };
-    case "recognizer": return { text: "Speech recognition didn't work as expected.", fix: "Try again. Check your internet connection if you're using online recognition.", action: "retry" };
+    case "recognizer": return { text: "Speech recognition didn't work as expected.", fix: "Try again, and check your internet connection. If it keeps failing, rehearse in Safari or Chrome.", action: "retry" };
     case "noRecognizer": return { text: "This browser can't recognise speech.", fix: "Try a browser that supports speech recognition.", action: "dismiss" };
     case "onDeviceUnavailable": return { text: "This browser can't recognise this language on your device.", fix: "Review your speech settings, or try another browser.", action: "openSettings.speech" };
+    case "serviceNotAllowed": return { text: "This browser isn't allowed to recognise speech.", fix: "Rehearse in Safari or Chrome. If Safari says this too, allow it in System Settings › Privacy & Security › Speech Recognition.", action: "dismiss" };
     case "needsConsent": return { text: "Speech recognition on this device isn't available.", fix: "Choose whether to use your browser's online speech service. Audio may go to Apple or Google.", action: "openSettings.speech" };
     case "unsupported": return { text: "This browser doesn't support this audio feature.", fix: "Try another browser.", action: "dismiss" };
     case "undecodableRecording": return { text: "This browser couldn't play the recording.", fix: "Try opening the recording in another browser or on another device.", action: "dismiss" };
@@ -77,18 +77,19 @@ export function speechMessage(reason: SpeechIOErrorReason): StudentMessage {
 export function providerMessage(reason: ProviderErrorReason): StudentMessage {
   const kind = reason.kind;
   switch (kind) {
-    case "missingKey": return { text: "The AI needs an access key.", fix: "Add a key in AI settings.", action: "openSettings.ai" };
-    case "invalidKey": return builtInOpenRouterKey()
+    case "missingKey": return freeAIProviders().length ? providerMessage({ kind: "noneEnabled" })
+      : { text: "The AI needs an access key.", fix: "Add a key in AI settings.", action: "openSettings.ai" };
+    case "invalidKey": return freeAIProviders().length
       ? { text: "The AI service couldn't sign in.", fix: "If you added your own key, check it in AI settings. If not, the free AI should be back soon.", action: "openSettings.ai" }
       : { text: "The AI service didn't accept the access key.", fix: "Check the key in AI settings.", action: "openSettings.ai" };
-    case "noneEnabled": return builtInOpenRouterKey()
-      ? { text: "The AI is off on this device.", fix: "Turn on the free AI to use it. Your script and messages go to OpenRouter's free models to answer.", action: "allowFreeAI" }
+    case "noneEnabled": return freeAIProviders().length
+      ? { text: "The AI is off on this device.", fix: "Turn on the free AI to use it. Your script and messages go to Anthropic's Claude to answer.", action: "allowFreeAI" }
       : { text: "No AI service is turned on.", fix: "Choose an AI service in settings.", action: "openSettings.ai" };
     case "offline": return { text: "The AI needs an internet connection.", fix: "Check your connection, then try again.", action: "retry" };
     case "connectionLost": return { text: "The connection dropped.", fix: "Check your internet and try again.", action: "retry" };
     case "noPrivateEndpoint": return { text: "This AI service couldn't answer within your privacy settings.", fix: "Try again later or choose another AI service in settings.", action: "openSettings.ai" };
     case "providerNotAllowed": return { text: "This AI service is no longer allowed on this device.", fix: "Review which AI services are allowed in settings.", action: "openSettings.ai" };
-    case "usageExhausted": return builtInOpenRouterKey()
+    case "usageExhausted": return freeAIProviders().length
       ? { text: "The free AI has used up today's turns.", fix: "It's free again tomorrow. To keep going now, add your own key in AI settings.", action: "openSettings.ai" }
       : { text: "Your AI usage allowance has run out.", fix: "Check your AI usage limits or choose another AI service in settings.", action: "openSettings.ai" };
     case "refused": return { text: "The AI couldn't help with that request.", fix: "Try asking a different question about your speech.", action: "dismiss" };

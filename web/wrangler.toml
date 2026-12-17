@@ -1,0 +1,9 @@
+# The live site, a Cloudflare Pages project: the built app plus functions/ (the built-in AI's proxy).
+# Deploy with `npm run app:build && npx wrangler pages deploy`. The proxy's ANTHROPIC_API_KEY is a Pages secret.
+name = "dont-get-nervous"
+pages_build_output_dir = "dist-app"
+compatibility_date = "2026-12-17"
+
+[[kv_namespaces]]
+binding = "AI_LIMITS"
+id = "df968f570e2e4e3faba45d8f5d1626b5"

@@ -11,8 +11,8 @@ import { newUUID } from "../../src/Support/UUID.ts";
 import { FakeBrowser } from "../SpeechIO/FakeBrowser.ts";
 
 // Chrome and Safari on macOS encode AAC. Playwright's Chromium reports AAC as recordable, but its encoder fails to
-// start; Linux builds of both engines don't offer AAC at all.
-const offersAAC = TakeRecorder.mimeTypes.some(type => MediaRecorder.isTypeSupported(type));
+// start; Linux builds of both engines don't offer AAC at all, and Linux WebKit has no MediaRecorder.
+const offersAAC = typeof MediaRecorder !== "undefined" && TakeRecorder.mimeTypes.some(type => MediaRecorder.isTypeSupported(type));
 const encodesAAC = offersAAC && !navigator.userAgent.includes("Chrome");
 
 const tones: AudioContext[] = [];

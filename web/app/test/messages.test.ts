@@ -29,6 +29,7 @@ const speech = {
   noRecognizer: [{ kind: "noRecognizer" }, "dismiss"],
   onDeviceUnavailable: [{ kind: "onDeviceUnavailable", locale: privateDetail }, "openSettings.speech"],
   needsConsent: [{ kind: "needsConsent", locale: privateDetail }, "openSettings.speech"],
+  serviceNotAllowed: [{ kind: "serviceNotAllowed" }, "dismiss"],
   unsupported: [{ kind: "unsupported", message: privateDetail }, "dismiss"],
   undecodableRecording: [{ kind: "undecodableRecording", message: privateDetail }, "dismiss"],
 } satisfies Cases<SpeechIOErrorReason>;
@@ -236,13 +237,23 @@ test("storage the browser refuses is explained, not 'something went wrong'", () 
   expect(messageForError(new Error("anything else")).text).toBe("Something went wrong.");
 });
 
-test("with the app's built-in AI key, AI that is off offers a one-tap turn-on, and a spent allowance says it comes back", () => {
-  vi.stubEnv("VITE_OPENROUTER_KEY", "built-in-test-credential");
+test("with the app's built-in AI, AI that is off offers a one-tap turn-on, and a spent allowance says it comes back", () => {
+  vi.stubEnv("VITE_CLAUDE_PROXY", "/api/claude");
   try {
     const off = providerMessage({ kind: "noneEnabled" });
     expect(off.action).toBe("allowFreeAI");
-    expect(off.fix).toContain("OpenRouter");
+    expect(off.fix).toContain("Anthropic's Claude");
+    // A device left with the old free AI (OpenRouter on, no key) is offered the new one, not sent to find a key.
+    expect(providerMessage({ kind: "missingKey" })).toEqual(off);
     expect(providerMessage({ kind: "usageExhausted" } as Parameters<typeof providerMessage>[0]).fix).toContain("free again tomorrow");
   } finally { vi.unstubAllEnvs(); }
   expect(providerMessage({ kind: "noneEnabled" }).action).toBe("openSettings.ai");
+});
+
+test("a refused speech service and a failing recogniser both point to a browser that works", () => {
+  const refused = rehearsalErrorMessage(new SpeechIOError({ kind: "serviceNotAllowed" }).message);
+  expect(refused.text).toBe("This browser isn't allowed to recognise speech.");
+  expect(refused.fix).toContain("Safari or Chrome");
+  expect(refused.fix).toContain("System Settings › Privacy & Security › Speech Recognition");
+  expect(speechMessage({ kind: "recognizer", message: "" }).fix).toContain("Safari or Chrome");
 });

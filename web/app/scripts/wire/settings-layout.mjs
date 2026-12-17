@@ -39,9 +39,8 @@ async function run(base) {
           const widths = await page.evaluate(() => {
             const content = document.querySelector(".settings-content");
             const inner = content.getBoundingClientRect().width - parseFloat(getComputedStyle(content).paddingLeft) - parseFloat(getComputedStyle(content).paddingRight);
-            // Every control, note, preview and card is a block of the column, so all share its width (inside a card, the card's).
-            const blocks = [...content.querySelectorAll(".dgn-segmented, .dgn-slider, .settings-script-sample, .settings-ai-card, .settings-theme-grid, .settings-scheme-cards, .settings-effect, .settings-note, .settings-lede, .settings-key, .settings-choices")]
-              .filter(el => !el.parentElement.closest(".settings-ai-card"))
+            // Every control, note and preview is a block of the column, so all share its width.
+            const blocks = [...content.querySelectorAll(".dgn-segmented, .dgn-slider, .settings-script-sample, .settings-theme-grid, .settings-scheme-cards, .settings-effect, .settings-note, .settings-lede, .settings-key, .settings-choices")]
               .map(el => [el.className.split(" ")[0], Math.round(el.getBoundingClientRect().width)]).filter(([, w]) => w > 0);
             return { inner: Math.round(inner), off: blocks.filter(([, w]) => Math.abs(w - inner) > 1), count: blocks.length };
           });

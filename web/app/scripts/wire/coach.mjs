@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { launchOptions } from "../browsers.mjs";
-import { hasBuiltInKey } from "../builtInKey.mjs";
+import { hasBuiltInAI } from "../builtInAI.mjs";
 const require = createRequire(new URL("../../../package.json", import.meta.url));
 const { chromium, webkit } = require("playwright");
 const engine = process.argv[2] === "webkit" ? webkit : chromium;
@@ -23,10 +23,10 @@ console.log("after reload", JSON.stringify(await thread()));
 await page.fill("#composer input", "And the opening?");
 await page.press("#composer input", "Enter");
 await page.waitForTimeout(3000);
-// With the app's own key, AI that is off offers one tap (wire/builtin-ai.mjs covers it); without, AI settings.
-const action = hasBuiltInKey() ? "Turn on the free AI" : "Open AI settings";
+// With the app's built-in AI, AI that is off offers one tap (wire/builtin-ai.mjs covers it); without, AI settings.
+const action = hasBuiltInAI() ? "Turn on the free AI" : "Open AI settings";
 const link = page.getByRole("button", { name: action });
 console.log(await link.count() ? `ok   the error offers ${action}` : `FAIL no ${action} button`);
-if (await link.count() && !hasBuiltInKey()) { await link.click(); await page.waitForTimeout(300); console.log("hash after click", await page.evaluate(() => location.hash)); }
+if (await link.count() && !hasBuiltInAI()) { await link.click(); await page.waitForTimeout(300); console.log("hash after click", await page.evaluate(() => location.hash)); }
 console.log("errors:", JSON.stringify(errors));
 await browser.close();

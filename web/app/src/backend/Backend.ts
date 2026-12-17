@@ -1,5 +1,5 @@
 import type { CoachAgent, Judge, ProviderRouter, ProviderID, SecretStore } from "../../../src/CoachAgent/index.ts";
-import { builtInOpenRouterKey } from "./builtInAI.ts";
+import { builtInKey, routeBuiltInClaude } from "./builtInAI.ts";
 import type { GoogleAuth, GoogleAccount, GoogleAuthConfig } from "../../../src/GoogleSync/index.ts";
 import { FadeSettings, MasterySnapshot } from "../../../src/Memorise/index.ts";
 import { LocalRehearsalCheckpointStore, SessionClock, type AnswerSession, type RecoveredRehearsal, type RehearsalResult, type RehearsalSession } from "../../../src/Rehearsal/index.ts";
@@ -537,14 +537,14 @@ export class Backend extends Observable {
   }
 
   #makeRouter(): ProviderRouter {
-    // A device with no OpenRouter key of its own uses the app's built-in one.
-    const secretVault = this.#secretVault, builtIn = (id: ProviderID) => id === "openRouter" ? builtInOpenRouterKey() : undefined;
+    // A device with no Claude key of its own uses the app's Claude, through the app's proxy.
+    const secretVault = this.#secretVault, builtIn = builtInKey;
     const keys: SecretStore = {
       secret: id => secretVault.secret(id) ?? builtIn(id),
       readSecret: async id => (await secretVault.readSecret(id)) ?? builtIn(id),
       setSecret: (value, id) => secretVault.setSecret(value, id),
     };
-    return new (services().ProviderRouter)(AppSettings.AI.makeProviders(this.#settings.ai, keys, this.#fetch), this.#now, {
+    return new (services().ProviderRouter)(AppSettings.AI.makeProviders(this.#settings.ai, keys, routeBuiltInClaude(this.#fetch)), this.#now, {
       allowedProviders: () => this.#deviceRemoved ? [] : readAllowedProviders(this.#documentStorage),
     });
   }
