@@ -141,6 +141,8 @@ async function count(request: Request, env: ClaudeProxyEnv, secret: string, now:
 /** An IPv4 address whole; an IPv6 address as its /64, which one visitor's device can move around in. */
 export function visitorAddress(address: string): string {
   if (!address.includes(":")) return address;
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(address);
+  if (mapped) return mapped[1]!;
   const [head = "", tail] = address.toLowerCase().split("::");
   const left = head ? head.split(":") : [], right = tail ? tail.split(":") : [];
   const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];

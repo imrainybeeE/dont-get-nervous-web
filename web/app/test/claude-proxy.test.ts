@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { expect, test, vi } from "vitest";
 import { ClaudeProvider, CoachTools } from "../../src/CoachAgent/index.ts";
-import { ClaudeProxy, type ClaudeProxyEnv, type CountDatabase, type CountStatement } from "../../functions/api/claude.ts";
+import { ClaudeProxy, visitorAddress, type ClaudeProxyEnv, type CountDatabase, type CountStatement } from "../../functions/api/claude.ts";
 import { providerMessage } from "../src/data/messages.ts";
 
 /** D1 is SQLite: the proxy's own SQL runs here, each batch in one transaction as D1 runs it. */
@@ -186,4 +186,10 @@ test("a request Anthropic doesn't answer (busy, rate limited, down) gives its co
   const busy = vi.fn(async () => new Response(JSON.stringify({ type: "error", error: { type: "overloaded_error", message: "Overloaded" } }), { status: 529 }));
   expect((await ClaudeProxy.handle(post(appBody(), "198.51.100.40"), limits, busy)).status).toBe(529);
   expect((await ClaudeProxy.handle(post(appBody(), "198.51.100.40"), limits, upstream())).status).toBe(200);
+});
+
+test("an IPv4 address written as IPv6 counts as that IPv4 address, not as one shared /64", () => {
+  expect(visitorAddress("::ffff:198.51.100.7")).toBe("198.51.100.7");
+  expect(visitorAddress("::FFFF:203.0.113.9")).toBe("203.0.113.9");
+  expect(visitorAddress("2001:db8:0:5::1")).toBe("2001:db8:0:5::/64");
 });
