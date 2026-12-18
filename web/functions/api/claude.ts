@@ -47,12 +47,16 @@ export const ClaudeProxy = {
     if (problem || !body) return error(400, "invalid_request_error", problem ?? "The request isn't JSON.");
 
     // A 402 tells the app this provider has used up its day, so it moves on instead of retrying.
-    let limited: string | undefined;
-    try { limited = await count(request, env, key, now); }
+    let counted: Counted;
+    try { counted = await count(request, env, key, now); }
     catch { return error(503, "api_error", "The app's Claude couldn't check today's limit. Try again soon."); }
-    if (limited) return error(402, "billing_error", limited);
+    if ("limited" in counted) return error(402, "billing_error", counted.limited);
+    // A request Anthropic doesn't answer (busy, rate limited, down) gives its count back, so the app's retries don't
+    // use up the student's day.
+    const refund = () => counted.refund().catch(() => {});
 
-    const response = await upstream(ClaudeProxy.upstream, {
+    let response: Response;
+    try { response = await upstream(ClaudeProxy.upstream, {
       method: "POST",
       headers: {
         "x-api-key": key,
@@ -65,7 +69,8 @@ export const ClaudeProxy = {
         max_tokens: Math.min(Number(body.max_tokens) || ClaudeProxy.maxTokens, ClaudeProxy.maxTokens),
         output_config: { effort: ClaudeProxy.effort },
       }),
-    });
+    }); } catch { await refund(); return error(502, "api_error", "The app's Claude couldn't reach Anthropic."); }
+    if (!response.ok) await refund();
     const headers = new Headers({ "content-type": response.headers.get("content-type") ?? "application/json", "cache-control": "no-store" });
     const retryAfter = response.headers.get("retry-after");
     if (retryAfter) headers.set("retry-after", retryAfter);
@@ -109,9 +114,11 @@ function contentAllowed(content: unknown): boolean {
   });
 }
 
-async function count(request: Request, env: ClaudeProxyEnv, secret: string, now: Date): Promise<string | undefined> {
+type Counted = { limited: string } | { refund(): Promise<unknown> };
+
+async function count(request: Request, env: ClaudeProxyEnv, secret: string, now: Date): Promise<Counted> {
   const db = env.AI_COUNTS;
-  if (!db) return "The app's Claude has no daily limit set up, so it is off.";
+  if (!db) return { limited: "The app's Claude has no daily limit set up, so it is off." };
   const day = now.toISOString().slice(0, 10);
   const visitor = `visitor:${day}:${await digest(secret, `${day}:${visitorAddress(request.headers.get("cf-connecting-ip") ?? "unknown")}`)}`;
   const limit = (value: string | undefined, fallback: number) => Number(value) > 0 ? Math.floor(Number(value)) : fallback;
@@ -126,9 +133,9 @@ async function count(request: Request, env: ClaudeProxyEnv, secret: string, now:
     db.prepare("INSERT INTO ai_counts (key, day, n) SELECT ?1, ?2, 1 WHERE changes() > 0 ON CONFLICT (key) DO UPDATE SET n = n + 1 WHERE n < CAST(?3 AS INTEGER) RETURNING n")
       .bind(`total:${day}`, day, String(limit(env.DAILY_LIMIT, ClaudeProxy.dailyLimit))),
   ]);
-  if (!visitorRow?.results?.length) return "You've used up today's turns with the app's Claude.";
-  if (!totalRow?.results?.length) return "The app's Claude has used up today's turns.";
-  return undefined;
+  if (!visitorRow?.results?.length) return { limited: "You've used up today's turns with the app's Claude." };
+  if (!totalRow?.results?.length) return { limited: "The app's Claude has used up today's turns." };
+  return { refund: () => db.batch([db.prepare("UPDATE ai_counts SET n = n - 1 WHERE key IN (?1, ?2) AND n > 0").bind(visitor, `total:${day}`)]) };
 }
 
 /** An IPv4 address whole; an IPv6 address as its /64, which one visitor's device can move around in. */

@@ -180,3 +180,10 @@ test("a request another site's page could send without asking the browser first 
   expect(fetch).not.toHaveBeenCalled();
   expect(counter.keys()).toEqual([]);
 });
+
+test("a request Anthropic doesn't answer (busy, rate limited, down) gives its count back", async () => {
+  const limits = env({ VISITOR_LIMIT: "1" });
+  const busy = vi.fn(async () => new Response(JSON.stringify({ type: "error", error: { type: "overloaded_error", message: "Overloaded" } }), { status: 529 }));
+  expect((await ClaudeProxy.handle(post(appBody(), "198.51.100.40"), limits, busy)).status).toBe(529);
+  expect((await ClaudeProxy.handle(post(appBody(), "198.51.100.40"), limits, upstream())).status).toBe(200);
+});
