@@ -1,4 +1,4 @@
-// The sync wire format. Records sync through Google Drive files, so every type that is
+// The wire format. Records sync through Google Drive as this JSON, so every type the app
 // persisted encodes here to the wire JSON, and decodes what any device
 // wrote. Rules:
 // - record: object keyed by property name; an undefined optional is left out; missing or null decodes as undefined.

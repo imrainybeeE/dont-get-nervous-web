@@ -2,12 +2,10 @@ import { describeError, SpeechIOError } from "./SpeechIOError.ts";
 import type { MediaRecorderLike, MediaStreamLike, SpeechPlatform } from "./SpeechPlatform.ts";
 
 /** Records a take as small mono speech audio with MediaRecorder. Opus at 16 kHz would be smallest, but browsers
- *  differ in what they record, so this picks the first container the browser can record, preferring MP4, which every
- *  accepts and plays. */
+ *  don't all play it back, so this records AAC in MP4, the one format every browser plays. */
 export class TakeRecorder {
-  /** Only AAC in MP4: synced recordings must be ones every browser accepts (.m4a, .mp4, .wav) and plays, and
-   *  Opus-in-MP4 or WebM may not play there. A browser that cannot record AAC (Firefox) records no audio, as when
-   *  recordings are turned off. */
+  /** Only AAC in MP4: a recording synced to another device must play in its browser, and Safari doesn't play every
+   *  WebM or Opus file. A browser that cannot record AAC (Firefox) records no audio, as when recordings are turned off. */
   static readonly mimeTypes = ["audio/mp4;codecs=mp4a.40.2"];
   /** The encoder bit rate. Browsers clamp it to what their encoder supports. */
   static readonly bitsPerSecond = 16_000;

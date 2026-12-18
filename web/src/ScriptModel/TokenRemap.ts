@@ -26,7 +26,7 @@ export const TokenRemap = {
 };
 
 // A Myers diff, kept step for step so that, when several minimal diffs exist, it always picks the same
-// one: a linear-space Myers diff, which trims the
+// one on every device: it trims the
 // shared start and end, then splits around a middle snake found by searching from both ends.
 
 interface Rect {
