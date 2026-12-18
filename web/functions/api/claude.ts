@@ -26,7 +26,7 @@ export const ClaudeProxy = {
   maxTokens: 4000,
   maxBodyBytes: 256 * 1024,
   dailyLimit: 500,
-  visitorLimit: 40,
+  visitorLimit: 80,
   upstream: "https://api.anthropic.com/v1/messages",
   fields: new Set(["model", "max_tokens", "stream", "system", "messages", "output_config", "cache_control", "tools"]),
   /** The content blocks the app sends (ClaudeProvider.messages) and replays from Claude's own replies. */
