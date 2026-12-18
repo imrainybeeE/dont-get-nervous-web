@@ -52,6 +52,14 @@ function tokenIndex(body: string, word: string, occurrence = 0, language: Script
 }
 
 describe("VerbatimTracker", () => {
+  test("a heard word spells a dotted abbreviation: PM is p.m., US is U.S.", () => {
+    const body = "We meet at 11:30 p.m. in the U.S. office.";
+    const feeder = new Feeder(body);
+    feeder.final("we meet at 11:30 PM in the US office");
+    feeder.end();
+    expect(feeder.statuses.map(status => status.kind)).toEqual(feeder.statuses.map(() => "correct"));
+  });
+
   test("clean reading in phrases", () => {
     const feeder = new Feeder(speech);
     feeder.final("Good morning judges");

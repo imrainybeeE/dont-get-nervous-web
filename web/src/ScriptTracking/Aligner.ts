@@ -145,6 +145,16 @@ export class Aligner {
             }
           }
         }
+        // One heard word that spells a dotted abbreviation's letters: "PM" for "p.m.", "US" for "U.S.".
+        const letters = this.spelledLength(heardUnit.unit, column);
+        if (letters > 0) {
+          const before = score[previous + column - letters]!;
+          if (before > -Infinity && before + Scoring.exact * letters > best) {
+            best = before + Scoring.exact * letters;
+            step = Step.spell;
+            jumpSource[row + column] = letters;
+          }
+        }
         score[row + column] = best;
         back[row + column] = step;
       }
@@ -185,6 +195,14 @@ export class Aligner {
           column--;
           break;
         }
+        case Step.spell: {
+          positions[rowIndex] = column;
+          const letters = jumpSource[index]!;
+          for (let unit = column - 1; unit >= column - letters; unit--) ops.push({ kind: "match", heard: rowIndex - 1, unit, similarity: 1 });
+          rowIndex--;
+          column -= letters;
+          break;
+        }
         case Step.insert:
           positions[rowIndex] = column;
           ops.push({ kind: "insert", heard: rowIndex - 1, position: column });
@@ -204,6 +222,19 @@ export class Aligner {
     }
     ops.reverse();
     return { ops, positionAfterHeard: positions, score: bestEnd };
+  }
+
+  /** How many one-letter units ending at `column` the heard word spells (2 to 4), or 0. The script's tokenizer splits
+   *  "p.m." into "p" and "m", and stored takes index into those tokens, so a recogniser's "PM" has to cover both. */
+  private spelledLength(heard: MatchUnit, column: number): number {
+    if (heard.kind !== "word" || !/^\p{L}{2,4}$/u.test(heard.key)) return 0;
+    const letters = [...heard.key];
+    if (column < letters.length) return 0;
+    const spelled = letters.every((letter, i) => {
+      const unit = this.units[column - letters.length + i]!;
+      return unit.kind === "word" && unit.key === letter;
+    });
+    return spelled ? letters.length : 0;
   }
 
   // Scoring
@@ -262,7 +293,7 @@ export class Aligner {
   }
 }
 
-const Step = { none: 0, start: 1, diagonal: 2, insert: 3, delete: 4, jump: 5 } as const;
+const Step = { none: 0, start: 1, diagonal: 2, insert: 3, delete: 4, jump: 5, spell: 6 } as const;
 
 export const Scoring = {
   matchThreshold: 0.75,
