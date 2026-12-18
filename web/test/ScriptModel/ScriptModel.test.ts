@@ -89,6 +89,25 @@ describe("Unitizer", () => {
     expect(keys(["RM8", "42%"], "en")).toEqual(["#8", "<myr>", "#42", "<pct>"]);
   });
 
+  test("titles, times, split prices and hyphenated numbers match the way they are said or written", () => {
+    // Script text and heard words both go through the tokenizer, then the unitizer; the tracker compares units by
+    // similarity, where 1 is the same word.
+    const units = (text: string, language: ScriptLanguage) => Unitizer.units(WordTokenizer.words(text, language).map(w => w.text), language);
+    const same = (a: string, b: string, language: ScriptLanguage = "en") => {
+      const written = units(a, language), said = units(b, language);
+      expect(said).toHaveLength(written.length);
+      expect(said.map((u, i) => MatchUnit.similarity(written[i] as MatchUnit, u))).toEqual(written.map(() => 1));
+    };
+    same("7:30 pm", "seven thirty pm");
+    same("Mr. Lee", "mister Lee");
+    same("Mrs. Lee", "missus Lee");
+    same("Dr. Tan", "doctor Tan");
+    same("Prof. Tan", "professor Tan");
+    same("RM3.50", "RM 3.50");
+    same("50-50", "fifty fifty");
+    same("Dr. Tan", "doktor Tan", "ms");
+  });
+
   test("Chinese characters, numbers and percent", () => {
     expect(keys(["二〇二六年"], "zh")).toEqual(["#2026", "年"]);
     expect(keys(["2026", "年"], "zh")).toEqual(["#2026", "年"]);

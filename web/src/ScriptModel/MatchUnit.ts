@@ -53,6 +53,7 @@ function ownSimilarity(unit: MatchUnit, other: MatchUnit): number {
     return 0;
   }
   if (unit.kind === "word" && other.kind === "word") {
+    if (spokenForm(unit.key) === spokenForm(other.key)) return 1;
     if (unit.sound !== "" && unit.sound === other.sound) return 0.85;
     const ratio = EditDistance.similarity(unit.key, other.key);
     return ratio >= 0.75 ? ratio * 0.9 : 0;
@@ -61,6 +62,14 @@ function ownSimilarity(unit: MatchUnit, other: MatchUnit): number {
   if (unit.kind === "word" && other.kind === "number") return ambiguousNumberWords.get(unit.key) === other.key ? 1 : 0;
   return 0;
 }
+
+/** Titles are written short and said in full, in English or Malay. */
+const titles = new Map([
+  ["mr", "mister"], ["mrs", "missus"], ["dr", "doctor"], ["doktor", "doctor"], ["prof", "professor"], ["profesor", "professor"],
+]);
+/** A word as it is said: "dr" is "doctor". Units keep the written form
+ *  (fixtures/script-model.json); only comparison reads them this way. */
+const spokenForm = (key: string): string => titles.get(key) ?? key;
 
 // Unitizer
 
@@ -200,6 +209,8 @@ function appendLatinPieces(raw: string, source: Range, language: ScriptLanguage,
     pieces.push(piece(ordinal, "number", source));
   } else if (text !== "") {
     for (const part of splitNonEmpty(text, CharClass.isHyphen)) {
+      const partNumber = numericValue(part);
+      if (partNumber !== undefined) { pieces.push(piece(partNumber, "number", source)); continue; }
       for (const word of expandContraction(part, language)) {
         const symbol = symbolWords.get(word);
         if (symbol !== undefined) {
@@ -373,7 +384,18 @@ const centWords = new Set(["cent", "cents", "sen", "pence"]);
  *  are 3.5 and the currency, like "$3.50" and "RM3.50". Amounts drop trailing zeros, so "$3.00" is "three dollars".
  *  Cents need their word: a number straight after a price is often its own ("RM8, 42%"). The currency unit takes the
  *  cents words' source range, so ranges stay in order. */
-function canonicalisePrices(pieces: Piece[]): Piece[] {
+function canonicalisePrices(split: Piece[]): Piece[] {
+  // "RM" the recogniser wrote apart from its number ("RM 3.50") joins it, as written; both units cover both words, as
+  // a written price's units share its one word.
+  const pieces: Piece[] = [];
+  for (let i = 0; i < split.length; i++) {
+    const p = split[i] as Piece, next = split[i + 1], before = pieces[pieces.length - 1];
+    if (p.kind === "word" && p.text === "rm" && next?.kind === "number" && !next.text.startsWith("ord") && before?.kind !== "number") {
+      const source = { lowerBound: p.source.lowerBound, upperBound: next.source.upperBound };
+      pieces.push(piece(next.text, "number", source), piece("<myr>", "symbol", source));
+      i += 1;
+    } else pieces.push(p);
+  }
   const out: Piece[] = [];
   for (let i = 0; i < pieces.length; i++) {
     const amount = pieces[i] as Piece, currency = pieces[i + 1];
