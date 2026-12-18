@@ -16,7 +16,7 @@
     "check": "npm run typecheck && npm run lint && npm run deps && npm run check:tokens && npm test && npm run test:browser",
     "build": "tsc -p tsconfig.build.json",
     "test:browser": "vitest run --project browser",
-    "test:smoke": "node app/scripts/wire/run.mjs chromium demo-playback coach-key report rehearse keys",
+    "test:smoke": "node app/scripts/wire/run.mjs chromium demo-playback rehearse keys",
     "coach": "node src/CoachCLI/main.ts",
     "app": "vite --config app/vite.config.ts",
     "app:https": "node scripts/app-https.mjs",

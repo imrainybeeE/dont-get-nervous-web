@@ -88,7 +88,7 @@ function Sidebar({title, tabs, current, rename, layout, menu, keyFor, initial}: 
   </aside>
 ); }
 // Shortcuts take ⌘ on Apple devices and Ctrl elsewhere (Chromebooks, Windows); the tooltips name the right one.
-const modifier = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+";
+const modifier = /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl+";
 function Toolbar({layout, menu, mode, blank}: {layout: LayoutTarget; menu: OpenMenu; mode: WorkspaceMode; blank: boolean}) { const rehearsing = mode === "rehearse"; return <>
 <div className="toolbar glass glass--dense" id="toolbar" inert={layout.covered} role="toolbar" aria-label="Script actions" data-liquid="" data-liquid-bezel="14" data-liquid-strength="15.4" data-liquid-frost="3">
       <span className="press-lens" aria-hidden="true"></span>

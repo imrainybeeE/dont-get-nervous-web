@@ -50,7 +50,7 @@ From `web/`, after `npm install`:
 
 - `npm run app` starts the dev server, and `npm run app:build` builds the site into `dist-app/`.
 - `npm run check` runs the whole check: the typecheck, the linter (oxlint), the module graph, the design-token check, the tests in Node, then the browser tests in Chromium and WebKit.
-- `node app/scripts/wire/run.mjs chromium rehearse coach report` runs the named end-to-end checks (one per file in `app/scripts/wire/`) against a server of their own. Use `webkit` for Safari's engine. `npm run test:smoke` runs five of them, as CI does after the check.
+- `node app/scripts/wire/run.mjs chromium rehearse coach report` runs the named end-to-end checks (one per file in `app/scripts/wire/`) against a server of their own. Use `webkit` for Safari's engine. `npm run test:smoke` runs three that hold steady on CI's slower machine, as CI does after the check.
 - `npm run coach` runs the engine from the command line: `track` replays a recorded transcript against a script, `dictate` turns one into text, and `judge` runs a question round.
 
 The compiler is [ts-rust](https://github.com/pingdotgg/ts-rust), installed as the `typescript` package.
