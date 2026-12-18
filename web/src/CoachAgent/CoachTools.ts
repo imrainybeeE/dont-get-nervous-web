@@ -49,7 +49,7 @@ export const CoachTools = {
       description: "Offer one focused drill per turn, grounded in this script or rehearsal evidence.",
       inputSchema: schema({
         start_sentence: integerField("First sentence number (S number)."), end_sentence: integerField("Last sentence number (S number)."),
-        reason: textField("The evidence and what to practise, in one short sentence written to the student as you."),
+        reason: textField("What slipped, in a few words written to the student as you (\"You missed the numbers here twice.\"). Your reply gives the advice; don't repeat it here."),
       }, ["start_sentence", "end_sentence", "reason"]),
     },
   ] satisfies ToolSpec[],

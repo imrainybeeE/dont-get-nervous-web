@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { CoachPrompt } from "../../src/CoachAgent/index.ts";
+import { CoachPrompt, CoachTools } from "../../src/CoachAgent/index.ts";
 import { JudgePrompt } from "../../src/CoachAgent/Judge.ts";
 import { homeCoachPrompt } from "../src/data/homeCoach.ts";
 
@@ -31,4 +31,13 @@ test("the judge speaks to the student and credits only what they said", () => {
 test("the coach keeps take IDs to its tools and writes its advice once around a drill", () => {
   expect(CoachPrompt.system).toContain("Sentence and paragraph labels (S1, P2) and take IDs are for tools only");
   expect(CoachPrompt.system).toContain("call suggest_drill before you write your reply, and write the reply once");
+});
+
+test("the coach doesn't restate in its reply what its drill card already says", () => {
+  expect(CoachPrompt.system).toContain("appears under your reply with a \"Drill this\" button, showing your reason, so don't repeat that reason in your reply");
+});
+
+test("a drill's reason only names what slipped; the reply gives the advice, so the card and the reply don't say it twice", () => {
+  const drill = CoachTools.specs.find(spec => spec.name === "suggest_drill");
+  expect(JSON.stringify(drill)).toContain("Your reply gives the advice; don't repeat it here.");
 });
