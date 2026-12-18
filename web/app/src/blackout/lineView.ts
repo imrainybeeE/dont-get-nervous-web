@@ -224,7 +224,7 @@ export class LineView {
     if (!document || !range) return "";
     const text = document.body;
     let start = range.lowerBound, end = range.upperBound;
-    while (start > 0 && /[“‘"'(\[「『]/u.test(text[start - 1]!)) start--;
+    while (start > 0 && /[“‘"'([「『]/u.test(text[start - 1]!)) start--;
     while (end < text.length && /[^\s\p{L}\p{N}]/u.test(text[end]!)) end++;
     return text.slice(start, end);
   }

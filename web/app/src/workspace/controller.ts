@@ -683,7 +683,7 @@ export function installWorkspace(view: WorkspaceView) {
       else if (run.requestHint?.() === false) nothingToHint();
       return;
     }
-    if (e.key === "r" || e.key === "R") run ? stopRehearsal() : startRehearsal();
+    if (e.key === "r" || e.key === "R") { if (run) stopRehearsal(); else startRehearsal(); }
     if ((e.key === "b" || e.key === "B") && !run) blackout();
   });
   const relayout = () => {

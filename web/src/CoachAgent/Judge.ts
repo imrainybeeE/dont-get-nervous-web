@@ -44,7 +44,7 @@ export class Judge {
       const prompt = `${await abortable(JudgePrompt.context(script, difficulty, earlier), signal)}
 
 Ask one new competition question grounded in the speech. Return only JSON:
-{"question": "<question to the student as \"you\", in the script language>", "sentences": [<relevant S numbers>]}`;
+{"question": "<question to the student as "you", in the script language>", "sentences": [<relevant S numbers>]}`;
       const [question, provider] = await this.request(prompt, "The judge sent no question.", (json) => {
         const text = trimmingWhitespacesAndNewlines(string(subscript(json, "question")) ?? "");
         const sentences = Judge.sentences(subscript(json, "sentences"), document);
@@ -79,7 +79,7 @@ The student's spoken answer, from speech-to-text (${measures.join(", ")}):
 ${answer.text}
 
 Assess in the script language. Return only these four JSON fields:
-{"coverage": "strong" | "partial" | "missing", "strengths": "<one evidenced strength as a full sentence to \"you\", empty if none>", "nextTime": "<one practice instruction as a full sentence to \"you\", no answer wording>", "sentences": [<at least one relevant S number>]}`;
+{"coverage": "strong" | "partial" | "missing", "strengths": "<one evidenced strength as a full sentence to "you", empty if none>", "nextTime": "<one practice instruction as a full sentence to "you", no answer wording>", "sentences": [<at least one relevant S number>]}`;
       const [feedback, provider] = await this.request(prompt, "The judge's feedback was incomplete.", (json) => {
         const coverage = fullLowercased(trimmingWhitespacesAndNewlines(string(subscript(json, "coverage")) ?? ""));
         if (coverage !== "strong" && coverage !== "partial" && coverage !== "missing") return undefined;

@@ -46,7 +46,7 @@ Before calling a change done, check each entry that applies and say which did:
 
 ## Verifying
 
-- Web: `cd web && npm run check` (ts-rust typecheck, the module graph, Vitest in Node, then Chromium and WebKit).
+- Web: `cd web && npm run check` (ts-rust typecheck, oxlint, the module graph, Vitest in Node, then Chromium and WebKit).
 - Every fix gets a test that fails on the code before it. Tests that need the microphone, live API keys, or a Google sign-in are opt-in: say which ones you could not run.
 
 ## Where things live

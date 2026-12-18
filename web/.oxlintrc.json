@@ -1,0 +1,18 @@
+{
+  // Rules off here flag patterns this code uses on purpose.
+  "rules": {
+    // Listeners are copied before the loop so one that unsubscribes mid-loop can't skip another.
+    "unicorn/no-useless-spread": "off",
+    // new Array(n).fill(x) builds the tracker's score rows.
+    "unicorn/no-new-array": "off",
+    // while (true) loops end by return or break.
+    "no-constant-condition": "off",
+    // Imported text is cleaned of control characters on purpose.
+    "no-control-regex": "off",
+    // XML 1.0's NameChar ranges, copied from the spec, include combining marks.
+    "no-misleading-character-class": "off",
+    // AsyncStream's iterator closes over its stream.
+    "typescript/no-this-alias": "off",
+    "no-unused-vars": ["warn", { "ignoreRestSiblings": true, "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }]
+  }
+}

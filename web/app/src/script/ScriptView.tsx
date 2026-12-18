@@ -55,7 +55,7 @@ export function scriptBlocks(document: ScriptDocument): Block[] {
       for (let i = 0; i < tokens.length; i++) {
         const token = tokens[i]!;
         const range = token.utf16Range;
-        const opening = /[“‘"'(\[「『]/u;
+        const opening = /[“‘"'([「『]/u;
         let start = range.lowerBound, stop = range.upperBound;
         const priorCue = cues.filter(c => c.upperBound <= start).at(-1);
         const lower = Math.max(cursor, priorCue?.upperBound ?? cursor);

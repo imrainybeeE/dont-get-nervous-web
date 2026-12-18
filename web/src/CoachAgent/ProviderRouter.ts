@@ -122,9 +122,9 @@ export class ProviderRouter {
             : event });
         }, signal);
         return;
-      } catch (error) {
+      } catch (caught) {
         signal.throwIfAborted();
-        error = redactProviderError(error, redactionKeys);
+        const error = redactProviderError(caught, redactionKeys);
         if (!(error instanceof ProviderError)) throw error;
         if (error.reason.kind === "timeout" || error.reason.kind === "tryAgainLater") {
           if (answering) throw error;

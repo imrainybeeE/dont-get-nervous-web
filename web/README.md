@@ -49,7 +49,7 @@ A module imports another only through its `index.ts`, and only from a module it 
 From `web/`, after `npm install`:
 
 - `npm run app` starts the dev server, and `npm run app:build` builds the site into `dist-app/`.
-- `npm run check` runs the whole check: the typecheck, the module graph, the design-token check, the tests in Node, then the browser tests in Chromium and WebKit.
+- `npm run check` runs the whole check: the typecheck, the linter (oxlint), the module graph, the design-token check, the tests in Node, then the browser tests in Chromium and WebKit.
 - `node app/scripts/wire/run.mjs chromium rehearse coach report` runs the named end-to-end checks (one per file in `app/scripts/wire/`) against a server of their own. Use `webkit` for Safari's engine.
 - `npm run coach` runs the engine from the command line: `track` replays a recorded transcript against a script, `dictate` turns one into text, and `judge` runs a question round.
 

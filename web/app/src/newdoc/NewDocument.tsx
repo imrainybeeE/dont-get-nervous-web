@@ -15,7 +15,7 @@ import { DictateIcon, OpenFileIcon, PasteTypeIcon, PhotoIcon, WarningIcon } from
 import { fileAccept, hasUnsavedWork, languageName, languageOptions, screenFor, scriptCount, workingText, type Step } from "./logic.ts";
 import "./newdoc.css";
 
-type Pending = { then: () => void } | undefined;
+type Pending = { proceed: () => void } | undefined;
 
 export function NewDocument({ open, onClose, onSaved, onSample, addingSample }: {
   open: boolean; onClose(): void; onSaved?(route: string): void;
@@ -40,7 +40,7 @@ export function NewDocument({ open, onClose, onSaved, onSample, addingSample }: 
 
   const clear = () => { setStep("choose"); setTyped(""); setDictating(false); setChangingLanguage(false); };
   const reset = async () => { await controller.cancel(); clear(); };
-  const guard = (then: () => void) => unsaved ? setPending({ then }) : then();
+  const guard = (proceed: () => void) => unsaved ? setPending({ proceed }) : proceed();
   const requestClose = () => guard(() => { void controller.cancel(); onClose(); });
   const back = () => guard(() => void reset());
   const openSpeech = (route: string) => { if (onSaved) onSaved(route); else window.location.hash = route; };
@@ -175,7 +175,7 @@ export function NewDocument({ open, onClose, onSaved, onSample, addingSample }: 
           {screen !== "choose" && screen !== "write" && notice}
         </div>
     <Dialog open={!!pending} onClose={() => setPending(undefined)} title="Discard this speech?"
-      actions={[{ label: "Discard", variant: "primary", onClick: () => { const next = pending; setPending(undefined); next?.then(); } }]}>
+      actions={[{ label: "Discard", variant: "primary", onClick: () => { const next = pending; setPending(undefined); next?.proceed(); } }]}>
       <p data-destructive="">What you've written or imported so far will be lost.</p>
     </Dialog>
   </ModalSheet>;
