@@ -17,7 +17,7 @@ const expectedPolicy = [
   "default-src 'none'",
   "script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client",
   "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
-  "connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com https://openidconnect.googleapis.com https://openrouter.ai https://api.anthropic.com https://generativelanguage.googleapis.com",
+  "connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com https://openidconnect.googleapis.com https://api.anthropic.com https://generativelanguage.googleapis.com",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self' blob:",
@@ -40,7 +40,6 @@ const globalHeaders = {
 };
 const models = ["eng", "msa", "chi_sim"].map(lang => "/ocr/v7/" + lang + ".traineddata.gz");
 const providerURLs = [
-  "https://openrouter.ai/api/v1/chat/completions",
   "https://api.anthropic.com/v1/messages",
   "https://generativelanguage.googleapis.com/v1beta/interactions",
 ];
@@ -82,7 +81,7 @@ beforeAll(async () => {
         if (!id.endsWith("/app/src/main.tsx")) return undefined;
         return source + `
 import { ScriptImporter } from "../../src/ScriptImport/index.ts";
-import { OpenRouterProvider, ClaudeProvider, GeminiProvider } from "../../src/CoachAgent/index.ts";
+import { ClaudeProvider, GeminiProvider } from "../../src/CoachAgent/index.ts";
 import { browserSpeechPlatform } from "../../src/SpeechIO/index.ts";
 import { loadGoogleIdentityServices } from "../../src/GoogleSync/index.ts";
 Object.assign(window, { cspProbe: {
@@ -96,7 +95,7 @@ Object.assign(window, { cspProbe: {
   google: async () => !!(await loadGoogleIdentityServices()),
   providers: async () => {
     const results = [];
-    for (const factory of [OpenRouterProvider, ClaudeProvider, GeminiProvider]) {
+    for (const factory of [ClaudeProvider, GeminiProvider]) {
       const provider = factory.make({apiKey: () => "synthetic-test-key"});
       try {
         for await (const event of provider.respond("Test", [], [], {execute: async () => ({content: "", isError: false})})) {
@@ -289,7 +288,6 @@ for (const engine of [chromium, webkit]) {
         expect(await page.evaluate(() => (window as unknown as { microphoneResult: Promise<unknown> }).microphoneResult)).toEqual([{ kind: "audio", state: "live" }]);
         expect(await page.evaluate(() => window.cspProbe.google())).toBe(true);
         expect(await page.evaluate(() => window.cspProbe.providers())).toEqual([
-          { provider: "openRouter", error: "invalidKey" },
           { provider: "claude", error: "invalidKey" },
           { provider: "gemini", error: "invalidKey" },
         ]);

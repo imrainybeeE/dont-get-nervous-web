@@ -1,6 +1,6 @@
 # The web app
 
-Everything that ships lives here. `src/` holds the app's logic and `app/` holds its interface, both in TypeScript. The app is a static site, built with Vite and Preact, with no server of its own. Data stays in the browser's IndexedDB. The app goes online only for three things: the AI provider the student turns on, Google Drive if they sign in, and the browser's speech service where the browser has no on-device recogniser.
+Everything that ships lives here. `src/` holds the app's logic and `app/` holds its interface, both in TypeScript. The app is a static site, built with Vite and Preact, plus one Cloudflare Pages Function (`functions/api/claude.ts`) that holds the owner's Anthropic key for the free AI. Data stays in the browser's IndexedDB. The app goes online only for three things: the AI the student turns on (the free AI through that function, or the service of their own key), Google Drive if they sign in, and the browser's speech service where the browser has no on-device recogniser.
 
 `src/` is the engine. Each module keeps its own tests, and `fixtures/` holds recorded output (parsed scripts, tracker runs on recognised speech and the exact sync files) that the tests reproduce.
 
