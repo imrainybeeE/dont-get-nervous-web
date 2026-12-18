@@ -1,4 +1,4 @@
-// Port of blackout-final/sparks.ts. Only live particles request a frame.
+// A copy of the app's blackout/sparks.ts. Only live particles request a frame.
 export class Sparks {
   #canvas;
   #ctx;

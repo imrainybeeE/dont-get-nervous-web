@@ -83,7 +83,6 @@ async function appInventory() {
     'src', 'package.json', 'package-lock.json', 'tsconfig.json',
     // Explicit public inputs imported by the app; never traverse samples/private.
     '../samples/pitch-en.txt', '../samples/pitch-ms.txt', '../samples/pitch-zh.txt',
-    'app/prototypes/blackout-final/scene.ts',
   ]) await visit(name);
   const manifest = [...files].map(([name, bytes]) => ({ name, sha256: digest(bytes), bytes: bytes.length })).sort((a,b) => a.name.localeCompare(b.name));
   return { revision: { sha256: digest(JSON.stringify(manifest)), manifest } };

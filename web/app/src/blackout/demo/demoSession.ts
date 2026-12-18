@@ -6,7 +6,7 @@ import { RehearsalSession } from "../../../../src/Rehearsal/index.ts";
 import { TakeMode } from "../../../../src/RehearsalAnalysis/index.ts";
 import { Script, ScriptDocument, type ScriptLanguage } from "../../../../src/ScriptModel/index.ts";
 import { ContextualStrings } from "../../../../src/SpeechIO/index.ts";
-import { blackoutScene } from "../../../prototypes/blackout-final/scene.ts";
+import { blackoutScene } from "./scene.ts";
 import { DemoSpeechSource } from "../../backend/DemoSpeechSource.ts";
 
 export const demoTitle = "Science fair pitch";

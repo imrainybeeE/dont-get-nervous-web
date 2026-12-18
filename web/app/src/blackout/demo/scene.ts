@@ -2,9 +2,9 @@
 // ("puzzle" for "problem"), a filler, a skipped sentence, a restart (the speaker backs up to the start of a sentence)
 // and a seven-second pause mid-sentence, long enough for both hint levels. Other languages get a plain run with
 // one wrong word and the same pause.
-import type { Script, ScriptDocument } from "../../../src/ScriptModel/index.ts";
-import type { TranscriptEvent } from "../../../src/ScriptTracking/index.ts";
-import { buildDemoTranscript, type DemoTranscriptOptions } from "../../src/backend/DemoSpeechSource.ts";
+import type { Script, ScriptDocument } from "../../../../src/ScriptModel/index.ts";
+import type { TranscriptEvent } from "../../../../src/ScriptTracking/index.ts";
+import { buildDemoTranscript, type DemoTranscriptOptions } from "../../backend/DemoSpeechSource.ts";
 
 export const stuckSeconds = 7;
 

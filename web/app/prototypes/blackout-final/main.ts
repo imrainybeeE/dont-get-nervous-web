@@ -8,8 +8,8 @@ import { LiveToken, type RehearsalResult } from "../../../src/Rehearsal/index.ts
 import { Script, ScriptDocument, type ScriptLanguage } from "../../../src/ScriptModel/index.ts";
 import { graphemes } from "../../../src/Support/Text.ts";
 import { startDemoRehearsal, type DemoRehearsal } from "../shared/demoRehearsal.ts";
-import { blackoutScene } from "./scene.ts";
-import { Sparks } from "./sparks.ts";
+import { blackoutScene } from "../../src/blackout/demo/scene.ts";
+import { Sparks } from "../../src/blackout/sparks.ts";
 
 type Kind = "said" | "close" | "unsure" | "held" | "miss" | "skip";
 interface Word {
