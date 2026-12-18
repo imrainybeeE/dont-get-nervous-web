@@ -1,4 +1,4 @@
-// A demo take's report says at once that demo takes have no recording; it never shows or announces
+// The demo says once that Rehearse plays a recorded take. A demo take's report says at once that demo takes have no recording; it never shows or announces
 // "Loading the recording…" first.
 // Usage: node app/scripts/wire/demo-playback.mjs [chromium|webkit]   (starts its own dev server)
 import { createRequire } from "node:module";
@@ -23,6 +23,10 @@ await withApp(async base => {
   });
   await page.goto(base + "?demo");
   await page.waitForSelector("#script p", { timeout: 20000 }); await page.waitForTimeout(1000);
+  const hint = await page.evaluate(() => document.querySelector("#toast:not([hidden])")?.textContent ?? "");
+  ok("the demo says Rehearse plays a recorded take and the microphone stays off", /Rehearse plays a recorded take/.test(hint) && /microphone/.test(hint), hint);
+  await page.reload(); await page.waitForSelector("#script p", { timeout: 20000 }); await page.waitForTimeout(1000);
+  ok("and says it once per visit", !(await page.evaluate(() => /recorded take/.test(document.querySelector("#toast:not([hidden])")?.textContent ?? ""))));
   await page.click("#rehearse");
   await page.waitForFunction(() => /Listening/.test(document.querySelector("#listening")?.textContent ?? ""), null, { timeout: 15000 });
   await page.waitForTimeout(4500);

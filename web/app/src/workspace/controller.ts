@@ -699,6 +699,12 @@ export function installWorkspace(view: WorkspaceView) {
   const start = initialLayout();
   setLayout(start.side,start.coach,{instant:true});
   placeLens(); frame.flush();
+  // Someone trying the demo learns once per visit that Rehearse replays a take, so they needn't fear the microphone.
+  if (params.has("demo")) {
+    let told = false;
+    try { told = sessionStorage.getItem("dgn.demoTold") === "1"; sessionStorage.setItem("dgn.demoTold", "1"); } catch { /* Private browsing: tell them. */ }
+    if (!told) later(() => toast("This is a demo: Rehearse plays a recorded take, so your microphone stays off."), 600);
+  }
   if (params.get("scroll")) {
     const id = requestAnimationFrame(() => { script.scrollTop = Number(params.get("scroll")); });
     cleanup.push(() => cancelAnimationFrame(id));
